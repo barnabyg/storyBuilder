@@ -34,6 +34,26 @@ retest pairs it preferred whichever story it read first, so those count as ties.
 faults are clearer than the differences between two real stories: close pairs give
 order-driven verdicts, which the both-orders rule turns into ties.
 
+## Prompt refinement
+
+The owner suggested refining the judge prompt. Version 2 (`judge_coherence` v2, with
+`pairwise_answer: problems`) makes the judge list each story's problems, with quotes and
+severity, before choosing, and lets it answer "no meaningful difference". It was tested
+on copies of the same batches, so its verdicts did not mix with version 1's:
+
+| Measure | v1 (forced choice) | v2 (problems first, may find no difference) |
+| --- | --- | --- |
+| Planted damage: undamaged story preferred in both orders | 68 of 69 (99%) | 59 of 69 (86%) |
+| Planted damage: same answer in both orders | 68 of 69 (99%) | 64 of 69 (93%) |
+| Owner's 8 G1 pairs: same answer in both orders | 5 of 8 | 3 of 8 |
+
+All ten of version 2's planted-damage misses were "no meaningful difference" answers.
+It never preferred a damaged story, but it called single-paragraph contradictions,
+impossible timing, knowledge leaks and unintroduced characters too small to matter. On
+real pairs it changed its answer with the order more often, not less. **Version 1 stays
+the judge prompt.** Version 2 remains available for later experiments. Judging version 2
+cost US$4.51.
+
 ## The judge
 
 One judge reads each pair of stories in both orders: OpenAI `gpt-6.2-sol` at high
