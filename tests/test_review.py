@@ -9,8 +9,8 @@ from nde.cli import main
 from nde.continuity.damage import swap_scenes, targets
 from nde.continuity.story import NumberedStory
 from nde.eval.batch import Judgement, StoryScores, read_view, record_judgement
-from nde.eval.judges import JudgeRecord
-from nde.eval.review import judge_preference, panel_preference
+from nde.eval.judges import JudgeRecord, Order
+from nde.eval.review import consistent, judge_preference, panel_preference
 from tests.conftest import REPO
 from tests.continuity_support import BRIEF, CONTINUITY, fake_continuity
 from tests.fake_openai import FakeOpenAI, Json, Reply, completion
@@ -158,6 +158,22 @@ def _fake(replacement: Callable[[str], str]) -> Callable[[Json], Reply]:
         if DAMAGE_PHRASE in message:
             passage = message.split(DAMAGE_PHRASE)[1].split("\n\n")[1]
             return completion(json.dumps({"replacement": replacement(passage)}))
+        if "list its coherence problems" in message:
+            first = message.split("Story 1:\n\n")[1].split("Story 2:")[0]
+            second = message.split("Story 2:\n\n")[1]
+            problem = [{"quote": "BROKEN", "problem": "It breaks.", "severity": 3}]
+            broken = ["BROKEN" in first, "BROKEN" in second]
+            return completion(
+                json.dumps(
+                    {
+                        "story_1_problems": problem if broken[0] else [],
+                        "story_2_problems": problem if broken[1] else [],
+                        "preferred": 0 if broken[0] == broken[1] else (2 if broken[0] else 1),
+                        "strength": 2,
+                        "reason": "One story breaks.",
+                    }
+                )
+            )
         if "Decide which one is more" in message:
             first = message.split("Story 1:\n\n")[1]
             return completion(
@@ -245,6 +261,13 @@ def test_a_rewrite_that_changes_nothing_fails_the_story(
     statuses = {record["condition"]: record["status"] for record in stories(run_dir)}
     assert statuses["continuity"] == "ok"
     assert statuses["damaged-contradiction"] != "ok"
+
+
+def _problems_config(fake: FakeOpenAI, batches: Path, name: str) -> dict[str, Any]:
+    config = _judges_config(fake, batches, name)
+    config["judges"]["pairwise_prompt"] = {"template": "judge_coherence", "version": 2}
+    config["judges"]["pairwise_answer"] = "problems"
+    return config
 
 
 def _judges_config(fake: FakeOpenAI, batches: Path, name: str) -> dict[str, Any]:
@@ -388,3 +411,68 @@ def test_compare_counts_each_versions_judged_wins_and_ties(
     assert result["wins"] == {"continuity": 1, "damaged-impossible_timing": 0}
     assert result["ties"] == 0
     assert result["pairs"] == [{"pair": 1, "brief": BRIEF, "winner": "continuity"}]
+
+
+def _records(batch: Path) -> list[dict[str, Any]]:
+    return [
+        json.loads(line)
+        for path in sorted((batch / "judges").glob("*.jsonl"))
+        for line in path.read_text("utf-8").splitlines()
+    ]
+
+
+def test_a_problem_list_judge_records_each_storys_problems(
+    damage_llm: FakeOpenAI, tmp_path: Path
+) -> None:
+    run_dir = run(tmp_path, _damage_config(damage_llm, "impossible_timing"))
+    batches = tmp_path / "batches"
+    build = ["review", "damage-batch", str(run_dir), "--name", "damage", "--seed", "4"]
+    build += ["--damaged", "damaged-impossible_timing", "--batches-dir", str(batches)]
+    assert main(build) == 0
+    run(tmp_path, _problems_config(damage_llm, batches, "damage"))
+
+    records = _records(batches / "damage")
+    assert {record["equal"] for record in records} == {False}
+    for record in records:
+        broken = "B" if record["preferred"] == "A" else "A"
+        assert record["problems"] == {broken: 1, record["preferred"]: 0}
+    assert main(["review", "damage-report", "damage", "--batches-dir", str(batches)]) == 0
+
+
+def test_a_judge_finding_no_difference_in_both_orders_is_consistent_but_a_tie() -> None:
+    def equal(judge: str, order: Order) -> JudgeRecord:
+        return JudgeRecord(
+            judge=judge, family=judge, mode="pairwise", pair=1, order=order, equal=True
+        )
+
+    latest = _latest(equal("x", "AB"), equal("x", "BA"))
+
+    assert consistent(latest, "x", 1)
+    assert judge_preference(latest, "x", 1) is None
+    assert panel_preference(latest, ["x"], 1) is None
+
+
+def test_equal_in_one_order_and_a_choice_in_the_other_is_inconsistent() -> None:
+    latest = _latest(
+        _record("x", 1, "AB", "A"),
+        JudgeRecord(judge="x", family="x", mode="pairwise", pair=1, order="BA", equal=True),
+    )
+
+    assert not consistent(latest, "x", 1)
+    assert judge_preference(latest, "x", 1) is None
+
+
+def test_equal_pairs_count_as_ties_in_a_comparison(damage_llm: FakeOpenAI, tmp_path: Path) -> None:
+    run_dir = run(tmp_path, _damage_config(damage_llm, "scene_order"))
+    batches = tmp_path / "batches"
+    build = ["eval", "batch", "pair", "--seed", "2", "--batches-dir", str(batches)]
+    build += ["--from", str(run_dir), "continuity", "--from", str(run_dir)]
+    build += ["damaged-scene_order", "--rubric-dir", str(REPO / "benchmark" / "rubric")]
+    assert main(build) == 0
+    run(tmp_path, _problems_config(damage_llm, batches, "pair"))
+
+    assert main(["review", "compare", "pair", "--batches-dir", str(batches)]) == 0
+
+    result = json.loads((batches / "pair" / "compare-review-result.json").read_text("utf-8"))
+    assert result["ties"] == 1
+    assert {record["equal"] for record in _records(batches / "pair")} == {True}

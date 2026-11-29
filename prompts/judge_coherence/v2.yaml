@@ -1,0 +1,42 @@
+system: >-
+  You are a careful editor checking short stories for coherence. You find
+  concrete problems before you compare. You answer with a single JSON object and
+  no other text.
+user: |-
+  Two short stories were written from the same brief. Decide which one is more
+  coherent. A coherent story is one a reader can follow and believe from start
+  to finish:
+
+  - every event has a cause, and the turns and the ending follow from what came
+    before;
+  - characters act only on what they could know, and are introduced before they
+    matter;
+  - facts stay consistent, and time passes believably;
+  - details the story sets up are paid off, and nothing important comes from
+    nowhere;
+  - the prose is plain enough that the events stay clear.
+
+  Judge coherence only, not originality or style for its own sake.
+
+  Story 1:
+
+  $story_1
+
+  Story 2:
+
+  $story_2
+
+  First, read each story on its own and list its coherence problems. For each,
+  quote a few words from the story, say what breaks, and rate it 1 (minor), 2
+  (noticeable) or 3 (serious). List only real problems a careful reader would
+  notice; an empty list is fine.
+
+  Then compare the two lists. Prefer the story whose problems are fewer and less
+  serious. If the difference is small enough that a careful reader would not
+  find one story clearly easier to follow and believe, answer 0: no meaningful
+  difference. Do not guess, and do not let the order the stories are given in,
+  their length, or how elaborate they are decide.
+
+  Give preferred (1, 2, or 0 for no meaningful difference), strength (1 for
+  slightly, 2 for clearly, 3 for much more; give 1 when preferred is 0), and a
+  one-sentence reason naming the most important difference.

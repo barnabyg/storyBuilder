@@ -33,6 +33,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -77,18 +78,38 @@ def _latest(records: Sequence[JudgeRecord]) -> dict[tuple[str, int, str], JudgeR
     return latest
 
 
+type Answer = Side | Literal["equal"]
+
+
+def _answer(record: JudgeRecord | None) -> Answer | None:
+    """One order's answer: a side, "equal", or None if missing or invalid."""
+    if record is None or record.error is not None:
+        return None
+    if record.equal:
+        return "equal"
+    return record.preferred
+
+
+def _answers(
+    latest: dict[tuple[str, int, str], JudgeRecord], judge: str, pair: int
+) -> list[Answer | None]:
+    return [_answer(latest.get((judge, pair, order))) for order in ORDERS]
+
+
+def consistent(latest: dict[tuple[str, int, str], JudgeRecord], judge: str, pair: int) -> bool:
+    """Whether a judge gave valid answers in both orders and they agree, "equal" included."""
+    answers = _answers(latest, judge, pair)
+    return None not in answers and len(set(answers)) == 1
+
+
 def judge_preference(
     latest: dict[tuple[str, int, str], JudgeRecord], judge: str, pair: int
 ) -> Side | None:
-    """The story one judge prefers in both orders, or None if it is inconsistent or missing."""
-    picks: set[Side | None] = {
-        None if (record := latest.get((judge, pair, order))) is None else record.preferred
-        for order in ORDERS
-    }
-    if len(picks) != 1:
+    """The story one judge prefers in both orders; None if it finds them equal, flips or fails."""
+    answer = _answers(latest, judge, pair)[0]
+    if not consistent(latest, judge, pair) or answer is None or answer == "equal":
         return None
-    [pick] = picks
-    return pick
+    return answer
 
 
 def panel_preference(
@@ -100,11 +121,6 @@ def panel_preference(
         return None
     [pick] = picks
     return pick
-
-
-def consistent(latest: dict[tuple[str, int, str], JudgeRecord], judge: str, pair: int) -> bool:
-    """Whether a judge gave valid verdicts in both orders and they agree."""
-    return judge_preference(latest, judge, pair) is not None
 
 
 @dataclass(frozen=True)

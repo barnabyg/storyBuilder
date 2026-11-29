@@ -195,6 +195,9 @@ class StoriesConfig(Strict):
 
 
 type JudgeMode = Literal["pairwise", "rubric"]
+# How a pairwise judge answers: a forced choice, or each story's problems first and then a
+# choice that may be "no meaningful difference".
+type PairwiseAnswer = Literal["choice", "problems"]
 
 
 class JudgesConfig(Strict):
@@ -211,6 +214,7 @@ class JudgesConfig(Strict):
     rubric_prompt: PromptRef = Field(
         default_factory=lambda: PromptRef(template="judge_rubric", version=1)
     )
+    pairwise_answer: PairwiseAnswer = "choice"
     # The plan's family rules (§3.1, §4): at least two judge families, none shared
     # with the models that generated the batch. A config may relax them only
     # explicitly; run manifests, judge verdicts and batch reports then say so.
