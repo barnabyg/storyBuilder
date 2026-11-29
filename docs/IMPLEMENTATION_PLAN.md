@@ -2,7 +2,7 @@
 
 **Status:** Working plan v3; tooling through Phase 7 implemented; G-schema passed; G1 and its retest did not pass; diffusion track stopped; separate continuity approach accepted by the owner
 **Created:** 18 October 2026
-**Updated:** 31 October 2026, recording the owner's decision on the continuity approach and the Story Builder GUI
+**Updated:** 29 November 2026, linking the owner's decision to reopen the thesis test with AI review
 **Source:** [Narrative_Diffusion_Writing_Engine_Proposal.md](../Narrative_Diffusion_Writing_Engine_Proposal.md)
 
 ## Current position
@@ -51,6 +51,11 @@
   See the [evidence](evidence/continuity-2026-10-31/README.txt).
 - **The [Story Builder GUI](gui.md) is on `main`:** a local web page that writes and
   shows continuity stories, started with `run.bat`.
+- **The thesis test is reopened (29 November 2026):** the owner decided on a new,
+  separately registered test of layered plans built on the continuity approach,
+  reviewed entirely by validated AI judges. G1 and its retest stay closed as recorded,
+  and the diffusion code is frozen until a later decision. See
+  [the plan for the original intent](original-intent-plan.md).
 
 | Phase | Implementation status on `main` | Implementation issues | Operating guide |
 | --- | --- | --- | --- |
