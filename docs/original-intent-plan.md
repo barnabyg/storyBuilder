@@ -77,10 +77,11 @@ All Stage 0 decisions were made on 29 November 2026.
 | D1 | 29 November 2026 | "Yes, reopen it": a new, separately registered thesis test. G1 and its retest stay closed as recorded. |
 | D2 | 29 November 2026 | "I think we need to take me out of the testing process. I need the reviews to be done by AI." The owner does no reading or reviewing for any stage. |
 | D3 | 29 November 2026 | "Yes, allow DeepSeek": one DeepSeek model may act as the second judge, for judging only. Check its current model ID and price before use; spending still follows D5. |
-| D4 | 29 November 2026 | "Yes, 20 and 15": Stage 2 uses 20 pairs, and the layered version passes with at least 15 wins. A win needs both judges to prefer it in both orders; anything else is a tie, and ties count as non-wins. |
+| D4 | 29 November 2026 | "Yes, 20 and 15": Stage 2 uses 20 pairs, and the layered version passes with at least 15 wins. A win needs the judge to prefer it in both orders (D3a); anything else is a tie, and ties count as non-wins. |
 | D5 | 29 November 2026 | "I can give you $20 of DeepSeek and up to $80 of OpenAI": for Stages 1b and 2 together, at most US$20 of DeepSeek and US$80 of OpenAI. Each run still has its own cap, with a rehearsal under US$3 first. Stage 1a development runs stay under the usual US$3 per run. |
 | D6 | 29 November 2026 | "Yes, keep the option": diffusion stays a later option, decided at Stage 5 with a costed proposal, and only if Stage 2 passes. If Stage 2 fails, diffusion closes for good. |
 | D7 | 29 November 2026 | "Yes, freeze it": the diffusion and corpus code stays in place with no new work until the Stage 5 decision. It is archived to a tag if Stage 5 says no or Stage 2 fails. Existing checks on it keep running. |
+| D3a | 29 November 2026 | Replaces D3: "I don't see an issue with using the OpenAI models as a judge rather than DeepSeek. I think the trick is to just use a different, better model." One judge, `gpt-6.2-sol`, a newer model than the writer, `gpt-6.1-sol`. No DeepSeek spend. |
 
 ## Stage 1a: a layered Story Builder (medium effort)
 
@@ -117,16 +118,17 @@ needed.
    scenes in the wrong order, a contradicted fact, a setup with no payoff, and flowery
    rewriting. The reviewer must prefer the undamaged story in **at least 90% of pairs**,
    in both reading orders. The project used the same approach to test the schema.
-2. **Consistency.** It must give the same verdict when the stories are swapped and when
-   asked again, in at least 90% of pairs.
+2. **Consistency.** It must give the same verdict when the stories are swapped, in at
+   least 90% of pairs. Asking again with the same prompt comes from the response cache,
+   so the order swap is the test.
 3. **Agreement with your past scores.** Report how often it picks the same winner as
    your recorded scores in G-instr, G1 and the retest. This is for information only,
    because reading order swayed your G1 scores, but large disagreement is a warning
    that it measures something different from what you care about.
-4. **Panel rules.** Use two judges, one OpenAI and one DeepSeek (D3). Each pair is
-   judged in both orders, and the layered story wins only when both judges agree in both
-   orders; anything else is a tie. Judges see only the story text, never the plan or
-   which method wrote it.
+4. **Judge rules.** Use one judge, a newer OpenAI model than the writer (D3a). Each pair
+   is judged in both orders, and the layered story wins only when the judge prefers it in
+   both orders; anything else is a tie. The judge sees only the story text, never the
+   plan or which method wrote it.
 5. **Freeze it.** The judge models, prompts and rules go into the registered protocol
    before any Stage 2 story exists.
 
@@ -234,8 +236,8 @@ US$0.25–0.60 each. They are estimates; each run is capped by its budget.
 
 - **The AI reviewer measures the wrong thing.** It may reward visible structure over a
   story that reads well, or favour the layered stories because they show their planning
-  more. Mitigations: the planted-damage test, judges from two model families, both
-  reading orders, and judges that never see the plan.
+  more. Mitigations: the planted-damage test, a judge that is a different model from the
+  writer, both reading orders, and a judge that never sees the plan.
 - **Overloaded writer.** More layers may bring back flowery or muddled prose. The
   continuity checks stay in place, and the planted-damage test includes flowery
   rewriting.
