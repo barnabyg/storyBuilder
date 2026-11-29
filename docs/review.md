@@ -5,6 +5,35 @@ Stage 1b of the [plan for the original intent](original-intent-plan.md). On 29 N
 their verdicts count, the judges must show they can tell an undamaged story from one
 with a known fault.
 
+## Result
+
+**Passed on 29 November 2026.** On 69 planted-damage pairs from the 10 development
+briefs, `gpt-6.2-sol` preferred the undamaged story in both orders in 68 (99%), and gave
+the same verdict in both orders in 68 (99%). It caught every pair for six kinds of
+damage and 9 of 10 knowledge leaks. One flowery rewrite, on brief-06, was rejected for
+running far too long, so that kind has 9 pairs.
+
+| Damage | Judge prefers the undamaged story |
+| --- | --- |
+| contradiction | 10 of 10 |
+| flowery | 9 of 9 |
+| impossible timing | 10 of 10 |
+| knowledge leak | 9 of 10 |
+| scene order | 10 of 10 |
+| unintroduced character | 10 of 10 |
+| unmotivated turn | 10 of 10 |
+
+Making the damaged stories cost US$4.16 and judging them US$1.70. The runs were
+`20261129T195428Z-review-damage-dev-v1-79d9ae` and
+`20261129T211053Z-review-judges-damage-fabc5d`, and the batch `review-damage-dev`, all
+kept locally and ignored by git.
+
+On the owner's G1 pairs, for information only, the judge agreed with the owner's
+coherence winner on 2 of 3 pairs in the first G1 and 0 of 4 in the retest. On 3 of the 4
+retest pairs it preferred whichever story it read first, so those count as ties. Planted
+faults are clearer than the differences between two real stories: close pairs give
+order-driven verdicts, which the both-orders rule turns into ties.
+
 ## The judge
 
 One judge reads each pair of stories in both orders: OpenAI `gpt-6.2-sol` at high
