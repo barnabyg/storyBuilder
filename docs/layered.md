@@ -70,6 +70,24 @@ the four continuity kinds than the current version's, the layer check finds most
 layers, and the judge does not prefer the current version more often than the layered
 one.
 
+### Result, 29 November 2026
+
+| Gate condition | Current Story Builder | Layered | Met? |
+| --- | --- | --- | --- |
+| Continuity problems left after repair (four kinds) | 24 | 36 | No |
+| Planned reveals and relationship changes the layer check finds | — | 257 of 257 | Yes |
+| Setups planted and paid off | — | 38 of 38 | Yes |
+| Judged more coherent (both orders), 10 pairs | 1 win | 6 wins, 3 ties | Yes |
+
+**Two of the three conditions are met, and the first is not.** Most of the layered
+version's extra continuity flags come from one story: brief-05's layered story kept 12
+timing flags, and the judge found that pair a tie. Without brief-05, both versions have
+24. The layered stories cost about US$0.75 each against about US$0.25. The runs were
+`20261129T224034Z-layered-gate-dev-v1-e9dc7c` and
+`20261129T231309Z-review-judges-layered-dev-37a313`, kept locally.
+
+These are development briefs, judged by AI. They are not the thesis test.
+
 Automated checks guide repair and never establish story quality. Under the owner's
 decision of 29 November 2026, stories are reviewed by the validated AI reviewer
 (Stage 1b), not read by the owner.
