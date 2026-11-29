@@ -1,0 +1,56 @@
+# Stage 1b of docs/original-intent-plan.md: the AI reviewer's two-judge panel on batch
+# g1-retest-20261030 (see docs/review.md). The owner decided on 29 November 2026 that AI
+# judges review the stories, allowed one DeepSeek judge, and allowed up to US$20 of
+# DeepSeek and US$80 of OpenAI for Stages 1b and 2 together.
+#
+#   uv run nde run configs/review-judges-g1-retest.yaml
+#
+# The OpenAI judge shares a family with the OpenAI models that wrote the stories, so the
+# family rule is waived for it explicitly below and every report says so. The DeepSeek
+# judge comes from another family.
+#
+# Prices: OpenAI's standard rates, checked 30 October 2026. DeepSeek's peak rates from
+# https://api-docs.deepseek.com/quick_start/pricing/, checked 29 November 2026, for a
+# cache-miss input; off-peak is half. deepseek-v4-pro is in DeepSeek's model list.
+name: review-judges-g1-retest
+seed: 2400
+prompts_dir: ../prompts
+
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 300
+  deepseek:
+    base_url: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 300
+
+judges:
+  batch: g1-retest-20261030
+  batches_dir: ../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  allow_generator_families: true  # waived for the OpenAI judge only; see above
+  panel:
+    - provider: openai
+      model: gpt-6.1-sol
+      family: openai
+      params: {reasoning_effort: medium, max_completion_tokens: 8000}
+    - provider: deepseek
+      model: deepseek-v4-pro
+      family: deepseek
+      params: {thinking: {type: enabled}, max_tokens: 8000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  openai/gpt-6.1-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+  deepseek/deepseek-v4-pro: {input_per_mtok: 1.32, output_per_mtok: 3.96}
+
+budget:
+  # 4 pairs x 2 judges x 2 orders = 16 calls.
+  per_run_usd: 3.00

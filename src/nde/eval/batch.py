@@ -214,7 +214,7 @@ def labels(sources: Sequence[StorySource]) -> dict[tuple[str, str], str]:
     }
 
 
-def _stories_by_pair(source: Source) -> dict[tuple[str, int], str]:
+def stories_by_pair(source: Source) -> dict[tuple[str, int], str]:
     """The run's usable stories for one condition, keyed by (brief, repetition)."""
     stories = {
         (story.brief, story.repetition): f"{story.path}/{STORY_FILE}"
@@ -229,7 +229,7 @@ def _stories_by_pair(source: Source) -> dict[tuple[str, int], str]:
 GENERATING_ROLES = ("planner", "prose")
 
 
-def _generators(sources: Sequence[Source]) -> list[GeneratorUse]:
+def generators_of(sources: Sequence[Source]) -> list[GeneratorUse]:
     found: dict[str, GeneratorUse] = {}
     for source in sources:
         for use in read_manifest(source.run_dir).models:
@@ -269,7 +269,7 @@ def build_batch(
     first, second = sources
     if (first.run_dir.resolve(), first.condition) == (second.run_dir.resolve(), second.condition):
         raise BatchError("a batch compares two different conditions")
-    left, right = _stories_by_pair(first), _stories_by_pair(second)
+    left, right = stories_by_pair(first), stories_by_pair(second)
     keys = sorted(left.keys() & right.keys())
     if not keys:
         raise BatchError("the two conditions have no brief and repetition in common")
@@ -304,7 +304,7 @@ def build_batch(
         sources=origins,
         pairs=sealed,
         rubric_version=None if scoring.rubric is None else scoring.rubric.version,
-        generators=_generators(sources),
+        generators=generators_of(sources),
     )
     write_batch(batch_dir, view, key)
     return batch_dir

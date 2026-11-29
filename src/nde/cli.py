@@ -34,7 +34,7 @@ from nde.corpus import pilot as corpus_pilot
 from nde.corpus import reliability as corpus_review
 from nde.env import load_dotenv
 from nde.eval import cli as eval_cli
-from nde.eval import gd_cli, rubric
+from nde.eval import gd_cli, review, rubric
 from nde.evidence import cli as evidence_cli
 from nde.gui import cli as gui_cli
 from nde.llm.cache import DEFAULT_CACHE_PATH
@@ -190,6 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
             "compare separately identified synthetic augmentation",
         ),
         ("gd-report", gd_report.configure, "report a closed registered G-D batch"),
+        ("review", review.configure, "check the AI reviewer on planted damage and past scores"),
         ("gd", gd_cli.configure, "registered D-versus-C gate workflow"),
         ("ge", ge_cli.configure, "registered E-versus-reference dev comparison"),
         ("control-report", controllability.configure, "report plan-only structural edit evidence"),
@@ -415,6 +416,7 @@ _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
     "reconstruction-augmentation": reconstruction_augmentation.run,
     "corpus": corpus_cli.run,
     "gd-report": gd_report.run,
+    "review": review.run,
     "gd": gd_cli.run,
     "ge": ge_cli.run,
     "control-report": controllability.run,

@@ -35,6 +35,13 @@ def _layered(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
     return Layered.from_params(raw)
 
 
+def _planted_damage(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
+    # Imported on use, like the continuity pipeline it extends.
+    from nde.continuity.damage import PlantedDamage  # noqa: PLC0415
+
+    return PlantedDamage.from_params(raw)
+
+
 PIPELINES: dict[str, PipelineFactory] = {
     "baseline_a": BaselineA.from_params,
     "baseline_b": BaselineB.from_params,
@@ -43,5 +50,6 @@ PIPELINES: dict[str, PipelineFactory] = {
     "candidate_e": _candidate_e,
     "continuity": _continuity,
     "layered": _layered,
+    "planted_damage": _planted_damage,
     "baseline_b_scrambled": BaselineBScrambled.from_params,
 }
