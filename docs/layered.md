@@ -50,6 +50,26 @@ US$3 by listing two or three briefs at a time.
 Besides the continuity files, each layered story's folder holds `layers.json`, and
 `audits/round-<n>/layers.json` holds each layer check's reading.
 
+## The Stage 1a gate
+
+The gate compares the two versions on all 10 development briefs, judged by the validated
+[AI reviewer](review.md):
+
+```powershell
+uv run nde run configs/layered-gate-dev.yaml
+uv run nde eval batch layered-gate-dev --from runs/<that run> continuity --from runs/<that run> layered
+uv run nde run configs/review-judges-layered-dev.yaml
+uv run nde review compare layered-gate-dev
+```
+
+The run is capped at US$3. If it stops at the cap, run it again: stories already written
+come from the response cache at no cost, and use the last run, once it has every story.
+
+The layered version passes the gate when its stories have no more flagged problems of
+the four continuity kinds than the current version's, the layer check finds most planned
+layers, and the judge does not prefer the current version more often than the layered
+one.
+
 Automated checks guide repair and never establish story quality. Under the owner's
 decision of 29 November 2026, stories are reviewed by the validated AI reviewer
 (Stage 1b), not read by the owner.

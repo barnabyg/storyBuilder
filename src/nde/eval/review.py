@@ -20,6 +20,8 @@ Commands:
   undamaged story, by kind of damage, and each judge's position consistency.
 - `nde review agreement`: how often the panel's verdicts match the owner's
   recorded coherence scores in a closed batch. For information only.
+- `nde review compare`: each version's wins under the panel rule, and the ties, in
+  an ordinary two-condition batch that no person reads.
 """
 
 import argparse
@@ -357,6 +359,67 @@ def agreement_report(result: AgreementResult) -> str:
     return "\n".join(lines) + "\n"
 
 
+class CompareRow(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    pair: int
+    brief: str
+    # The condition the panel prefers in both orders; None is a tie.
+    winner: str | None
+
+
+class CompareResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    batch: str
+    judges: list[str]
+    wins: dict[str, int]
+    ties: int
+    pairs: list[CompareRow]
+
+
+def compare_result(batch: Path, chosen: Sequence[str] = ()) -> CompareResult:
+    """Each condition's wins under the panel rule, and the ties, in a two-condition batch."""
+    key = _unsealed_key(batch)
+    records = read_records(batch)
+    judges = _judges(records, chosen)
+    if not judges:
+        raise BatchError(f"batch {batch.name!r} has no pairwise judge verdicts yet")
+    latest = _latest(records)
+    wins = {source.condition: 0 for source in key.sources}
+    rows: list[CompareRow] = []
+    for number, pair in enumerate(key.pairs, 1):
+        side = panel_preference(latest, judges, number)
+        winner = None if side is None else (pair.a if side == "A" else pair.b).condition
+        if winner is not None:
+            wins[winner] += 1
+        rows.append(CompareRow(pair=number, brief=pair.brief, winner=winner))
+    ties = sum(row.winner is None for row in rows)
+    return CompareResult(batch=batch.name, judges=judges, wins=wins, ties=ties, pairs=rows)
+
+
+def compare_report(result: CompareResult) -> str:
+    lines = [
+        f"# Judged comparison: {result.batch}",
+        "",
+        f"Judged by AI ({', '.join(result.judges)}). A version wins a pair only when every "
+        "judge prefers it in both orders; anything else is a tie.",
+        "",
+        "| Version | Wins |",
+        "| --- | --- |",
+        *(f"| {condition} | {count} |" for condition, count in result.wins.items()),
+        f"| tie | {result.ties} |",
+        "",
+        "| Pair | Brief | Winner |",
+        "| --- | --- | --- |",
+        *(
+            f"| {row.pair} | {row.brief} | {row.winner or 'tie'} |"
+            for row in sorted(result.pairs, key=lambda row: row.brief)
+        ),
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def _write(batch: Path, result: BaseModel, report: str, stem: str) -> None:
     data = result.model_dump(mode="json")
     if isinstance(result, DamageResult):
@@ -383,6 +446,10 @@ def configure(parser: argparse.ArgumentParser) -> None:
     agree.add_argument("name", help="a closed batch the owner judged")
     agree.add_argument("--batches-dir", type=Path, default=DEFAULT_BATCHES_DIR)
     agree.add_argument("--judge", action="append", default=[], help=JUDGE_HELP)
+    compare = sub.add_parser("compare", help="count each version's judged wins in a batch")
+    compare.add_argument("name", help="a two-condition batch that no person reads")
+    compare.add_argument("--batches-dir", type=Path, default=DEFAULT_BATCHES_DIR)
+    compare.add_argument("--judge", action="append", default=[], help=JUDGE_HELP)
 
 
 def run(args: argparse.Namespace) -> int:
@@ -398,6 +465,12 @@ def run(args: argparse.Namespace) -> int:
             _write(batch, result, text, "damage")
             print(text)
             return 0 if result.passed else 1
+        elif args.review_command == "compare":
+            batch = batch_dir(args.batches_dir, args.name)
+            compared = compare_result(batch, args.judge)
+            text = compare_report(compared)
+            _write(batch, compared, text, "compare")
+            print(text)
         else:
             batch = batch_dir(args.batches_dir, args.name)
             result = agreement_result(batch, args.judge)

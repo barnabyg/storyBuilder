@@ -369,3 +369,22 @@ def test_a_report_can_count_only_the_judges_it_names(
     result = json.loads((batches / "damage" / "damage-review-result.json").read_text("utf-8"))
     assert result["judges"] == ["other/judge-b"]
     assert main([*report, "--judge", "openai/absent"]) == 2
+
+
+def test_compare_counts_each_versions_judged_wins_and_ties(
+    damage_llm: FakeOpenAI, tmp_path: Path
+) -> None:
+    run_dir = run(tmp_path, _damage_config(damage_llm, "impossible_timing"))
+    batches = tmp_path / "batches"
+    build = ["eval", "batch", "pair", "--seed", "2", "--batches-dir", str(batches)]
+    build += ["--from", str(run_dir), "continuity", "--from", str(run_dir)]
+    build += ["damaged-impossible_timing", "--rubric-dir", str(REPO / "benchmark" / "rubric")]
+    assert main(build) == 0
+    run(tmp_path, _judges_config(damage_llm, batches, "pair"))
+
+    assert main(["review", "compare", "pair", "--batches-dir", str(batches)]) == 0
+
+    result = json.loads((batches / "pair" / "compare-review-result.json").read_text("utf-8"))
+    assert result["wins"] == {"continuity": 1, "damaged-impossible_timing": 0}
+    assert result["ties"] == 0
+    assert result["pairs"] == [{"pair": 1, "brief": BRIEF, "winner": "continuity"}]

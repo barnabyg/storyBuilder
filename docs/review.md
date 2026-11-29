@@ -106,6 +106,10 @@ uv run nde run configs/review-judges-g1-retest.yaml
 uv run nde review agreement g1-retest-20261030
 ```
 
+`nde review compare NAME` counts each version's judged wins and the ties in an ordinary
+two-version batch built with `nde eval batch`, such as the Stage 1a gate. Its key is read
+without closing the batch, so use it only on batches no person reads.
+
 Each report command takes `--judge PROVIDER/MODEL`, repeatable, to count only those
 judges. Without it, every judge that has judged the batch counts, so name the judge when a
 batch also holds verdicts from earlier judges, as the G1 batches do:
