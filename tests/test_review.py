@@ -352,3 +352,20 @@ def test_agreement_compares_the_panel_with_the_owners_coherence_scores(
 
     result = json.loads((batches / "owner" / "agreement-review-result.json").read_text("utf-8"))
     assert result["panel"] == {"hits": 1, "total": 1}
+
+
+def test_a_report_can_count_only_the_judges_it_names(
+    damage_llm: FakeOpenAI, tmp_path: Path
+) -> None:
+    run_dir = run(tmp_path, _damage_config(damage_llm, "impossible_timing"))
+    batches = tmp_path / "batches"
+    build = ["review", "damage-batch", str(run_dir), "--name", "damage", "--seed", "4"]
+    build += ["--damaged", "damaged-impossible_timing", "--batches-dir", str(batches)]
+    assert main(build) == 0
+    run(tmp_path, _judges_config(damage_llm, batches, "damage"))
+    report = ["review", "damage-report", "damage", "--batches-dir", str(batches)]
+
+    assert main([*report, "--judge", "other/judge-b"]) == 0
+    result = json.loads((batches / "damage" / "damage-review-result.json").read_text("utf-8"))
+    assert result["judges"] == ["other/judge-b"]
+    assert main([*report, "--judge", "openai/absent"]) == 2

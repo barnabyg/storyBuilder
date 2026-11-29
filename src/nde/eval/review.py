@@ -1,9 +1,12 @@
-"""The AI reviewer: a two-judge panel, and the checks that decide whether to trust it.
+"""The AI reviewer: a judge panel, and the checks that decide whether to trust it.
 
 Stage 1b of docs/original-intent-plan.md. The owner decided on 29 November 2026
 that AI judges, not the owner, review the stories. Before any verdict counts, the
 panel must prefer the undamaged story of planted-damage pairs, whose answer is
 known, and judge consistently in both orders.
+
+The owner then chose one judge, a newer OpenAI model than the writer. With one judge,
+the panel is that judge.
 
 **Panel rule.** For one pair, the panel prefers a story only when every judge on
 it prefers that story in both orders. Anything else, including a missing or
@@ -59,6 +62,7 @@ DETECTION_THRESHOLD = 0.9
 CONSISTENCY_THRESHOLD = 0.9
 COHERENCE = "coherence"
 REPORT = "review-report.md"
+JUDGE_HELP = "count only this judge, as PROVIDER/MODEL; repeat for more (default: all)"
 RESULT = "review-result.json"
 
 
@@ -229,15 +233,22 @@ class AgreementResult(BaseModel):
     )
 
 
-def _judges(records: Sequence[JudgeRecord]) -> list[str]:
-    return sorted({record.judge for record in records if record.mode == "pairwise"})
+def _judges(records: Sequence[JudgeRecord], chosen: Sequence[str] = ()) -> list[str]:
+    """The judges to count: those named in `chosen`, or every judge with a verdict."""
+    found = sorted({record.judge for record in records if record.mode == "pairwise"})
+    if not chosen:
+        return found
+    missing = sorted(set(chosen) - set(found))
+    if missing:
+        raise BatchError(f"no verdicts in this batch from {', '.join(missing)}")
+    return sorted(set(chosen))
 
 
-def damage_result(batch: Path, intact: str) -> DamageResult:
+def damage_result(batch: Path, intact: str, chosen: Sequence[str] = ()) -> DamageResult:
     """How often the panel and each judge prefer the undamaged story, and consistency."""
     key = _unsealed_key(batch)
     records = read_records(batch)
-    judges = _judges(records)
+    judges = _judges(records, chosen)
     if not judges:
         raise BatchError(f"batch {batch.name!r} has no pairwise judge verdicts yet")
     latest = _latest(records)
@@ -299,13 +310,13 @@ def _owner_pick(first: int, second: int) -> Side | None:
     return "A" if first > second else "B"
 
 
-def agreement_result(batch: Path) -> AgreementResult:
+def agreement_result(batch: Path, chosen: Sequence[str] = ()) -> AgreementResult:
     """The panel's and each judge's verdicts against the owner's coherence scores."""
     read_key(batch)  # refuses while the batch is open
     view = read_view(batch)
     owner = read_judgements(batch)
     records = read_records(batch)
-    judges = _judges(records)
+    judges = _judges(records, chosen)
     latest = _latest(records)
     panel = Tally()
     by_judge = {judge: Tally() for judge in judges}
@@ -367,9 +378,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     report.add_argument("name", help="batch name")
     report.add_argument("--intact", default="continuity", help="the undamaged condition")
     report.add_argument("--batches-dir", type=Path, default=DEFAULT_BATCHES_DIR)
+    report.add_argument("--judge", action="append", default=[], help=JUDGE_HELP)
     agree = sub.add_parser("agreement", help="compare the judges with the owner's scores")
     agree.add_argument("name", help="a closed batch the owner judged")
     agree.add_argument("--batches-dir", type=Path, default=DEFAULT_BATCHES_DIR)
+    agree.add_argument("--judge", action="append", default=[], help=JUDGE_HELP)
 
 
 def run(args: argparse.Namespace) -> int:
@@ -380,14 +393,14 @@ def run(args: argparse.Namespace) -> int:
             print(f"built batch {args.name!r}: {len(read_view(path).pairs)} pairs in {path}")
         elif args.review_command == "damage-report":
             batch = batch_dir(args.batches_dir, args.name)
-            result = damage_result(batch, args.intact)
+            result = damage_result(batch, args.intact, args.judge)
             text = damage_report(result)
             _write(batch, result, text, "damage")
             print(text)
             return 0 if result.passed else 1
         else:
             batch = batch_dir(args.batches_dir, args.name)
-            result = agreement_result(batch)
+            result = agreement_result(batch, args.judge)
             text = agreement_report(result)
             _write(batch, result, text, "agreement")
             print(text)
