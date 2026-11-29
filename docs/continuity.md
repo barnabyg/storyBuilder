@@ -34,6 +34,7 @@ names one for this pipeline. Run it with `OPENAI_API_KEY` set. It stops at the
 config's `budget.per_run_usd`.
 
 The [Story Builder GUI](gui.md) does the same from a web page, and also takes your own ideas.
+The [layered pipeline](layered.md) adds the proposal's narrative layers to the same plan.
 
 ## What it does
 

@@ -14,7 +14,7 @@ from typing import Any, cast
 from pydantic import create_model, model_validator
 
 from nde.continuity.flags import Flag
-from nde.continuity.plan import ContinuityPlan, render_plan
+from nde.continuity.plan import ContinuityPlan
 from nde.continuity.story import NumberedStory
 from nde.llm.config import Strict
 from nde.runs.config import PromptRef, RoleName
@@ -73,7 +73,7 @@ def run_audit(
         f"audit-{audit.name}-round-{round_number}",
         CRITIC_ROLE,
         audit.prompt,
-        {"plan": render_plan(plan), "story": story.render()},
+        {"plan": plan.describe(), "story": story.render()},
     )
     seed = derive_seed(ctx.seed, "audit", audit.name, round_number)
     record = ctx.structured(step, bounded(audit.model, len(story)), seed=seed)

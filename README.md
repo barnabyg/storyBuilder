@@ -21,7 +21,9 @@ A separate exploratory attempt to fix the defects the owner found while reading 
 [continuity stories](docs/continuity.md) from character sheets and a scene clock. After
 reading one on 31 October 2026, the owner decided it works and needs no further proof runs.
 The [Story Builder GUI](docs/gui.md) writes and shows them in a local web page: double-click
-`run.bat` to start it.
+`run.bat` to start it. [Layered stories](docs/layered.md) add the proposal's narrative
+layers to the continuity plan, as the first stage of the
+[plan for the original intent](docs/original-intent-plan.md).
 
 ## Setup
 

@@ -28,6 +28,13 @@ def _continuity(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
     return Continuity.from_params(raw)
 
 
+def _layered(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
+    # Imported on use, like the continuity pipeline it extends.
+    from nde.continuity.layered import Layered  # noqa: PLC0415
+
+    return Layered.from_params(raw)
+
+
 PIPELINES: dict[str, PipelineFactory] = {
     "baseline_a": BaselineA.from_params,
     "baseline_b": BaselineB.from_params,
@@ -35,5 +42,6 @@ PIPELINES: dict[str, PipelineFactory] = {
     "baseline_d": BaselineD.from_params,
     "candidate_e": _candidate_e,
     "continuity": _continuity,
+    "layered": _layered,
     "baseline_b_scrambled": BaselineBScrambled.from_params,
 }
