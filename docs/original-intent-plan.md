@@ -1,8 +1,9 @@
 # Plan: getting back to the original intent
 
-**Status:** Stages 0–2 done. Stage 2, the thesis test, did not pass on 30 November 2026:
-the layered version won 7 of 20 pairs, current Story Builder 7, with 6 ties. Diffusion is
-closed (D6); M2, the editable plan in Story Builder, is next.
+**Status:** Stages 0–2 done. Stage 2 did not pass on 30 November 2026: structure the AI
+invented by itself gave no gain (7 wins each, 6 ties). The proposal's core premise, that
+structure based on the patterns of successful stories helps, is still untested. The
+owner's [pattern pilot](#stage-2b-the-pattern-pilot) ([issue 115](https://github.com/barnabyg/storyBuilder/issues/115)) tests it next.
 **Source:** [the proposal](../Narrative_Diffusion_Writing_Engine_Proposal.md), §14, and the
 [implementation plan](IMPLEMENTATION_PLAN.md#current-position)
 
@@ -26,7 +27,7 @@ So this plan has three milestones, each worth stopping at:
 
 | Milestone | What it proves | Stages |
 | --- | --- | --- |
-| **M1. The thesis, tested fairly** | Whether the extra layers make stories more coherent once the continuity problems are fixed | 0–2 |
+| **M1. The thesis, tested fairly** | Whether plan structure makes stories more coherent once the continuity problems are fixed: first structure the AI invents (Stage 2, no gain), then structure from successful stories (Stage 2b) | 0–2b |
 | **M2. The proposal's product** | Brief → editable plan → story, in Story Builder | 3 |
 | **M3. The proposal's research bet** | Whether a trained diffusion planner beats prompting | 4–6 |
 
@@ -85,6 +86,7 @@ All Stage 0 decisions were made on 29 November 2026.
 | D7 | 29 November 2026 | "Yes, freeze it": the diffusion and corpus code stays in place with no new work until the Stage 5 decision. It is archived to a tag if Stage 5 says no or Stage 2 fails. Existing checks on it keep running. |
 | D3a | 29 November 2026 | Replaces D3: "I don't see an issue with using the OpenAI models as a judge rather than DeepSeek. I think the trick is to just use a different, better model." One judge, `gpt-6.2-sol`, a newer model than the writer, `gpt-6.1-sol`. No DeepSeek spend. |
 | D8 | 30 November 2026 | "I think we need a mechanism for having confidence in an approach before testing it at that kind of expense," then "Please record the standing rule as described." Every gate test is piloted on at least 10 development pairs first and registered only if its chance of passing is at least 50%, and every registered run stops once its result is settled. See [`agents/test-costs.md`](agents/test-costs.md). |
+| D9 | 30 November 2026 | "My problem with your conclusion is that the concept was not that a richer planner structure would help, it was that a planner structure based on the patterns of successful stories would help." The owner then organised the [pattern pilot](#stage-2b-the-pattern-pilot): structural definitions of 20–30 well-regarded public-domain stories, a rulebook from them, a proposed structure with a process for adding text, and new stories. Tracked in [issue 115](https://github.com/barnabyg/storyBuilder/issues/115). |
 
 ## Stage 1a: a layered Story Builder (medium effort)
 
@@ -147,6 +149,13 @@ with no thesis claim.
 brief-34: layered 7 wins, current Story Builder 7, 6 ties, against 15 layered wins
 required. The layered stories cost about 80% more. See [Stage 2](stage2.md).
 
+**What it shows, and what it does not.** The layers were invented by the AI from its own
+general sense of stories; nothing in them came from studying real, successful stories.
+So Stage 2 shows only that structure the AI invents by itself does not make stories more
+coherent. It does not test the proposal's premise, that structure based on the patterns
+of successful stories helps. The owner pointed this out on 30 November 2026, and
+[Stage 2b](#stage-2b-the-pattern-pilot) tests the premise.
+
 **Question:** with continuity fixed in both, do the extra layers give more coherent
 stories, as judged by the validated AI reviewer?
 
@@ -163,11 +172,30 @@ stories, as judged by the validated AI reviewer?
 
 **If it passes:** the core thesis has its first real evidence, and M1 is met. Continue to
 Stage 3 with the layered plan, and Stages 4–5 become worth considering.
-**If it fails:** that's a valid answer to the proposal's main question, now tested
-against a strong baseline. Stage 3 uses the current plan, and diffusion is closed for
-good.
+**If it fails:** structure the AI invents by itself does not help, against a strong
+baseline. Stage 3 uses the current plan, and the trained-model track closes under D6.
 
 **Spend:** about US$30–75.
+
+## Stage 2b: the pattern pilot
+
+Organised by the owner on 30 November 2026 (D9) and tracked in [issue 115](https://github.com/barnabyg/storyBuilder/issues/115). It tests the
+premise Stage 2 did not: structure taken from well-regarded stories, not invented by the
+AI. It needs no trained model.
+
+1. **Structural definitions and analysis.** Break down about 25 well-regarded
+   public-domain short stories into structural definitions: the skeleton of each story,
+   not its words. Check the breakdowns against the owner's three approved G-schema
+   breakdowns, which stay out of the 25. Analyse the definitions into a rulebook, each
+   rule with how many stories follow it.
+2. **A structure, then text.** For a new story idea, propose a skeleton that follows the
+   rulebook, fill it with the idea, and write it with Story Builder's existing writer
+   and checks.
+3. **New stories.** Write a pattern-based story for each of the 10 development ideas and
+   have the validated judge compare each with current Story Builder's story.
+
+Under D8, a full test on held-out briefs follows only if the pilot gives at least a 50%
+chance of passing. **Spend:** about US$15–20, which needs the owner's approval.
 
 ## Stage 3: an editable plan in Story Builder (medium to large effort)
 

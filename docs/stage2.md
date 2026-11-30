@@ -57,11 +57,17 @@ in 7 pairs, current Story Builder in 7, and found 6 ties. The rule needed 15 lay
 | Cost per story, at list price | about US$0.49 | about US$0.88 |
 | Continuity flags left after repair | 41 | 52 |
 
-With continuity fixed in both, the proposal's narrative layers did not make the stories
-more coherent, as judged by AI, and they cost about 80% more. The development-brief gate
-had shown 6 layered wins to 1; on fresh briefs the difference disappeared.
+With continuity fixed in both, the layers did not make the stories more coherent, as
+judged by AI, and they cost about 80% more. The development-brief gate had shown 6 layered
+wins to 1; on fresh briefs the difference disappeared.
 
-Under the plan, a Stage 2 failure answers the proposal's main question against a strong
-baseline: diffusion closes for good (D6), the frozen diffusion and corpus code is to be
-archived to a tag (D7), and Stage 3's editable plan builds on the current Story Builder
-plan. See the [evidence](evidence/stage2-2026-11-30/README.txt).
+**What this shows, and what it does not.** The layers were invented by the AI from its own
+general sense of stories; nothing in them came from studying real, successful stories. So
+this result shows only that structure the AI invents by itself does not help coherence. It
+does not test the proposal's premise, that structure based on the patterns of successful
+stories helps. The owner's [pattern pilot](original-intent-plan.md#stage-2b-the-pattern-pilot)
+([issue 115](https://github.com/barnabyg/storyBuilder/issues/115)) tests that next.
+
+Under the owner's decisions, the trained-model track closed (D6), the frozen diffusion and
+corpus code was archived to a tag (D7), and Stage 3's editable plan builds on the current
+Story Builder plan. See the [evidence](evidence/stage2-2026-11-30/README.txt).
