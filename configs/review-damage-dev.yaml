@@ -1,0 +1,102 @@
+# Stage 1b of docs/original-intent-plan.md: undamaged continuity stories and copies with
+# one planted fault each, on the 10 development briefs (see docs/review.md). The
+# planted_damage conditions make exactly the continuity calls, so they share its stories
+# through the response cache and only pay for the damage. Seed 2100 matches
+# configs/continuity-dev.yaml and configs/layered-dev.yaml, so earlier continuity stories
+# on these briefs come from the cache. Prices are the standard rates on
+# https://developers.openai.com/api/docs/pricing, checked 30 October 2026.
+# The owner allowed up to US$80 of OpenAI for Stages 1b and 2 together (29 November 2026);
+# this run is capped at US$8.
+name: review-damage-dev-v1
+seed: 2100
+prompts_dir: ../prompts
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+    retry:
+      max_retries: 1
+      base_delay_s: 1
+      max_delay_s: 10
+roles:
+  planner:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+  prose:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 12000
+  critic:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+stories:
+  briefs_dir: ../benchmark
+  briefs:
+    split: dev
+    ids:
+    - brief-01
+    - brief-02
+    - brief-03
+    - brief-04
+    - brief-05
+    - brief-06
+    - brief-07
+    - brief-08
+    - brief-09
+    - brief-10
+  repeat: 1
+  length:
+    tolerance: 0.1
+    max_attempts: 4
+  conditions:
+  - name: continuity
+    pipeline: continuity
+  - name: damaged-scene_order
+    pipeline: planted_damage
+    params:
+      damage: scene_order
+  - name: damaged-unintroduced_character
+    pipeline: planted_damage
+    params:
+      damage: unintroduced_character
+  - name: damaged-knowledge_leak
+    pipeline: planted_damage
+    params:
+      damage: knowledge_leak
+  - name: damaged-impossible_timing
+    pipeline: planted_damage
+    params:
+      damage: impossible_timing
+  - name: damaged-contradiction
+    pipeline: planted_damage
+    params:
+      damage: contradiction
+  - name: damaged-unmotivated_turn
+    pipeline: planted_damage
+    params:
+      damage: unmotivated_turn
+  - name: damaged-flowery
+    pipeline: planted_damage
+    params:
+      damage: flowery
+structured:
+  max_repairs: 3
+prices:
+  openai/gpt-6.1-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 8.0

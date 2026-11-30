@@ -28,7 +28,7 @@ from nde.files import write_text_lf
 from nde.llm.config import ModelBinding
 from nde.llm.gateway import Gateway, Prompt
 from nde.llm.structured import StructuredOutputError
-from nde.runs.config import ConfigError, JudgeMode, LoadedConfig, PromptRef
+from nde.runs.config import ConfigError, JudgeMode, LoadedConfig, PairwiseAnswer, PromptRef
 from nde.runs.prompts import PromptTemplate, require_template
 from nde.runs.records import StructuredMetrics
 from nde.runs.state import Attribution, RunState, record_calls_since
@@ -48,6 +48,28 @@ class PairwiseVerdict(BaseModel):
 
     preferred: int = Field(ge=1, le=2, description="1 or 2: the better story")
     strength: int = Field(ge=1, le=3, description="1: slightly, 2: clearly, 3: much better")
+    reason: str = Field(min_length=1, description="one sentence")
+
+
+class Problem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    quote: str = Field(min_length=1, description="a few words quoted from the story")
+    problem: str = Field(min_length=1, description="what breaks coherence there")
+    severity: int = Field(ge=1, le=3, description="1: minor, 2: noticeable, 3: serious")
+
+
+class ProblemsVerdict(BaseModel):
+    """A pairwise answer that lists each story's problems before choosing, or not."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    story_1_problems: list[Problem] = Field(description="story 1's coherence problems")
+    story_2_problems: list[Problem] = Field(description="story 2's coherence problems")
+    preferred: int = Field(
+        ge=0, le=2, description="1 or 2: the more coherent story; 0: no meaningful difference"
+    )
+    strength: int = Field(ge=1, le=3, description="1: slightly, 2: clearly, 3: much more")
     reason: str = Field(min_length=1, description="one sentence")
 
 
@@ -80,6 +102,10 @@ class JudgeRecord(BaseModel):
     story: Side | None = None
     scores: dict[str, int] | None = None
     tags: list[str] | None = None
+    # Pairwise answers that may find no difference: true when the judge found none.
+    equal: bool = False
+    # Pairwise answers that list problems: how many each shown story had, by side.
+    problems: dict[str, int] | None = None
     # Set when the judge's output stayed invalid after its repairs.
     error: str | None = None
     # The judge shares a family with the batch's generators (a waived family rule).
@@ -96,6 +122,7 @@ class PreparedJudges:
     rubric_prompt: PromptRef
     # Judges allowed to share a generator's family (judges.allow_generator_families).
     shared_family: frozenset[str] = frozenset()
+    answer: PairwiseAnswer = "choice"
 
     @property
     def waivers(self) -> list[str]:
@@ -157,6 +184,7 @@ def prepare_judges(
         judges.pairwise_prompt,
         judges.rubric_prompt,
         shared,
+        judges.pairwise_answer,
     )
 
 
@@ -204,7 +232,8 @@ class JudgeRun:
                 {"story_1": shown[first], "story_2": shown[second]},
             )
             call = f"judge/{judge.label}/pair-{number}/{order}"
-            verdict = self._ask(judge, call, "pairwise", prompt, PairwiseVerdict)
+            model = ProblemsVerdict if self.prepared.answer == "problems" else PairwiseVerdict
+            verdict = self._ask(judge, call, "pairwise", prompt, model)
             record = JudgeRecord(
                 judge=judge.label,
                 family=judge.family or "",
@@ -215,9 +244,16 @@ class JudgeRun:
             )
             if isinstance(verdict, str):
                 record.error = verdict
+            elif isinstance(verdict, ProblemsVerdict) and verdict.preferred == 0:
+                record.equal = True
             else:
                 record.preferred = first if verdict.preferred == 1 else second
                 record.strength = verdict.strength
+            if isinstance(verdict, ProblemsVerdict):
+                record.problems = {
+                    first: len(verdict.story_1_problems),
+                    second: len(verdict.story_2_problems),
+                }
             self.records.append(record)
 
     def rubric(self, judge: ModelBinding, number: int, rubric: Rubric) -> None:

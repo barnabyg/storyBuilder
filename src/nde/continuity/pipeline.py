@@ -234,6 +234,12 @@ class Continuity(Pipeline[ContinuityPlan]):
 
     @override
     def finish(self, ctx: StoryContext, plan: ContinuityPlan, story: str, *, attempt: int) -> str:
+        return self.finish_numbered(ctx, plan, story, attempt=attempt).text
+
+    def finish_numbered(
+        self, ctx: StoryContext, plan: ContinuityPlan, story: str, *, attempt: int
+    ) -> NumberedStory:
+        """Check and repair the chosen draft; returns it with its paragraphs' scenes."""
         scene_texts = [
             ctx.files[f"{ATTEMPTS}/{attempt + 1}/{scene_step(index)}.md"]
             for index in range(len(plan.scenes))
@@ -248,7 +254,7 @@ class Continuity(Pipeline[ContinuityPlan]):
             self._check(ctx, progress, number)
         progress.finished = True
         progress.keep(ctx)
-        return progress.story.text
+        return progress.story
 
     def _check(self, ctx: StoryContext, progress: _Progress, round_number: int) -> None:
         progress.rounds.append(
