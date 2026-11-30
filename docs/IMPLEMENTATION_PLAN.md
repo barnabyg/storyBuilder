@@ -2,7 +2,7 @@
 
 **Status:** Working plan v3; tooling through Phase 7 implemented; G-schema passed; G1 and its retest did not pass; diffusion track stopped; separate continuity approach accepted by the owner
 **Created:** 18 October 2026
-**Updated:** 29 November 2026, linking the owner's decision to reopen the thesis test with AI review
+**Updated:** 30 November 2026, recording the reopened thesis test's result
 **Source:** [Narrative_Diffusion_Writing_Engine_Proposal.md](../Narrative_Diffusion_Writing_Engine_Proposal.md)
 
 ## Current position
@@ -56,6 +56,11 @@
   reviewed entirely by validated AI judges. G1 and its retest stay closed as recorded,
   and the diffusion code is frozen until a later decision. See
   [the plan for the original intent](original-intent-plan.md).
+- **The reopened thesis test did not pass (30 November 2026):** on 20 held-out briefs,
+  the validated AI judge preferred layered plans in 7 pairs, the continuity stories in 7,
+  and found 6 ties, against 15 layered wins required. Under the owner's decisions D6 and
+  D7, diffusion is closed and the frozen diffusion and corpus code is to be archived. See
+  [Stage 2](stage2.md).
 
 | Phase | Implementation status on `main` | Implementation issues | Operating guide |
 | --- | --- | --- | --- |

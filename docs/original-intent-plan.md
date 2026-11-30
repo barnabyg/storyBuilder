@@ -1,6 +1,8 @@
 # Plan: getting back to the original intent
 
-**Status:** Stage 0 complete; all decisions made on 29 November 2026. Stages 1a, 1b, 3a and 3b can start.
+**Status:** Stages 0–2 done. Stage 2, the thesis test, did not pass on 30 November 2026:
+the layered version won 7 of 20 pairs, current Story Builder 7, with 6 ties. Diffusion is
+closed (D6); M2, the editable plan in Story Builder, is next.
 **Source:** [the proposal](../Narrative_Diffusion_Writing_Engine_Proposal.md), §14, and the
 [implementation plan](IMPLEMENTATION_PLAN.md#current-position)
 
@@ -139,6 +141,10 @@ with no thesis claim.
 **Spend:** about US$10–25.
 
 ## Stage 2: the fair thesis test (small effort)
+
+**Result, 30 November 2026: did not pass.** Judged by AI on held-out briefs brief-15 to
+brief-34: layered 7 wins, current Story Builder 7, 6 ties, against 15 layered wins
+required. The layered stories cost about 80% more. See [Stage 2](stage2.md).
 
 **Question:** with continuity fixed in both, do the extra layers give more coherent
 stories, as judged by the validated AI reviewer?
