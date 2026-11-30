@@ -47,4 +47,21 @@ stories.
 
 ## Result
 
-Pending.
+**Did not pass, 30 November 2026.** The judge preferred the layered version in both orders
+in 7 pairs, current Story Builder in 7, and found 6 ties. The rule needed 15 layered wins.
+
+| | Current Story Builder | Layered |
+| --- | --- | --- |
+| Judged wins, both orders | 7 | 7 |
+| Ties | 6 | 6 |
+| Cost per story, at list price | about US$0.49 | about US$0.88 |
+| Continuity flags left after repair | 41 | 52 |
+
+With continuity fixed in both, the proposal's narrative layers did not make the stories
+more coherent, as judged by AI, and they cost about 80% more. The development-brief gate
+had shown 6 layered wins to 1; on fresh briefs the difference disappeared.
+
+Under the plan, a Stage 2 failure answers the proposal's main question against a strong
+baseline: diffusion closes for good (D6), the frozen diffusion and corpus code is to be
+archived to a tag (D7), and Stage 3's editable plan builds on the current Story Builder
+plan. See the [evidence](evidence/stage2-2026-11-30/README.txt).
