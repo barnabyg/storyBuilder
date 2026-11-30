@@ -53,6 +53,10 @@ _SECRET_SCAN_EXCLUDES: dict[str, str] = {
     "benchmark/prereg/g1-retest-20261030.json": "G1 retest registration content identities",
     "docs/evidence/g1-2026-10-30/decision.json": "exact public G1 evidence hashes",
     "docs/evidence/g1-retest-2026-10-30/decision.json": "exact public G1 retest evidence hashes",
+    # Hex High Entropy String: the Stage 2 run protocol holds only the public SHA-256 of
+    # its story and judge configs. It is immutable once registered, and JSON cannot carry
+    # an inline pragma. Review if the protocol format gains any other field kinds.
+    "benchmark/prereg/stage2-layered-20261130.json": "Stage 2 registration config hashes",
 }
 
 

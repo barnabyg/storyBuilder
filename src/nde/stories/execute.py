@@ -47,6 +47,7 @@ from nde.stories.pipeline import (
     TemplateNeed,
     derive_seed,
 )
+from nde.stories.protocol import check_registered_run
 from nde.stories.registry import PIPELINES
 from nde.stories.resources import local_totals
 
@@ -216,9 +217,17 @@ def prepare_stories(
         brief.split != "dev" for brief in briefs
     ):
         raise ConfigError("corpus exemplars may be used only on dev briefs")
-    for condition in conditions:
-        if condition.pipeline.dev_only and any(brief.split != "dev" for brief in briefs):
-            raise ConfigError(f"condition {condition.spec.name!r} may run only on dev briefs")
+    held_out = any(brief.split != "dev" for brief in briefs)
+    if held_out and stories.protocol is not None:
+        protocol = (loaded.directory / stories.protocol).resolve()
+        check_registered_run(loaded.path, protocol, briefs)
+    else:
+        for condition in conditions:
+            if condition.pipeline.dev_only and held_out:
+                raise ConfigError(
+                    f"condition {condition.spec.name!r} may run only on dev briefs, unless a "
+                    "committed run protocol registers the run"
+                )
     story_templates(loaded, conditions, templates)
     checksums: dict[str, str] = {}
     for split in SPLITS:

@@ -1,0 +1,116 @@
+{
+  "batch": "stage2-layered-20261130",
+  "judges": [
+    "openai/gpt-6.2-sol"
+  ],
+  "wins": {
+    "continuity": 7,
+    "layered": 7
+  },
+  "ties": 6,
+  "pairs": [
+    {
+      "pair": 1,
+      "brief": "brief-24",
+      "winner": "continuity"
+    },
+    {
+      "pair": 2,
+      "brief": "brief-29",
+      "winner": "layered"
+    },
+    {
+      "pair": 3,
+      "brief": "brief-19",
+      "winner": "layered"
+    },
+    {
+      "pair": 4,
+      "brief": "brief-23",
+      "winner": "continuity"
+    },
+    {
+      "pair": 5,
+      "brief": "brief-17",
+      "winner": "continuity"
+    },
+    {
+      "pair": 6,
+      "brief": "brief-30",
+      "winner": "layered"
+    },
+    {
+      "pair": 7,
+      "brief": "brief-26",
+      "winner": "continuity"
+    },
+    {
+      "pair": 8,
+      "brief": "brief-32",
+      "winner": "layered"
+    },
+    {
+      "pair": 9,
+      "brief": "brief-33",
+      "winner": null
+    },
+    {
+      "pair": 10,
+      "brief": "brief-16",
+      "winner": null
+    },
+    {
+      "pair": 11,
+      "brief": "brief-28",
+      "winner": null
+    },
+    {
+      "pair": 12,
+      "brief": "brief-15",
+      "winner": "layered"
+    },
+    {
+      "pair": 13,
+      "brief": "brief-34",
+      "winner": "continuity"
+    },
+    {
+      "pair": 14,
+      "brief": "brief-22",
+      "winner": "layered"
+    },
+    {
+      "pair": 15,
+      "brief": "brief-18",
+      "winner": null
+    },
+    {
+      "pair": 16,
+      "brief": "brief-21",
+      "winner": "continuity"
+    },
+    {
+      "pair": 17,
+      "brief": "brief-20",
+      "winner": null
+    },
+    {
+      "pair": 18,
+      "brief": "brief-27",
+      "winner": null
+    },
+    {
+      "pair": 19,
+      "brief": "brief-31",
+      "winner": "layered"
+    },
+    {
+      "pair": 20,
+      "brief": "brief-25",
+      "winner": "continuity"
+    }
+  ],
+  "protocol": "stage2-layered-20261130",
+  "rule": "The layered version passes when the judge prefers it in both reading orders in at least 15 of the 20 pairs. Anything else is a tie, ties count as non-wins, and a pair without two finished stories counts as a non-win. With no real difference, chance alone gives 15 or more wins about 2% of the time.",
+  "passed": false
+}

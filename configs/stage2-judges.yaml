@@ -1,0 +1,49 @@
+# Stage 2 of docs/original-intent-plan.md: the frozen AI reviewer on batch
+# stage2-layered-20261130 (see docs/stage2.md and docs/review.md). Registered by
+# benchmark/prereg/stage2-layered-20261130.json; judge_coherence v1, which passed the
+# planted-damage check on 29 November 2026. The owner decided on 29 November 2026 that AI judges review the
+# stories, and then that the judge should be a different, better OpenAI model than the
+# one that writes them, rather than a DeepSeek model. Spending for Stages 1b and 2 stays
+# within the owner's US$80 OpenAI allowance.
+#
+#   uv run nde run configs/stage2-judges.yaml
+#
+# The judge shares the OpenAI family with the writer, gpt-6.1-sol, so the family rules are
+# waived explicitly below and every report says so. It is a newer model than the writer.
+#
+# Price: https://developers.openai.com/api/docs/models/gpt-6.2-sol, checked 29 November
+# 2026: $2 input and $10 output per million tokens; reasoning tokens bill as output.
+name: stage2-judges-20261130
+seed: 2400
+prompts_dir: ../prompts
+
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 300
+
+judges:
+  batch: stage2-layered-20261130
+  batches_dir: ../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  min_families: 1                 # waived: one judge, the owner's choice
+  allow_generator_families: true  # waived: the judge shares the writer's family (openai)
+  panel:
+    - provider: openai
+      model: gpt-6.2-sol
+      family: openai
+      # A reasoning model: max_completion_tokens also bounds the reasoning tokens.
+      params: {reasoning_effort: high, max_completion_tokens: 16000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  openai/gpt-6.2-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+
+budget:
+  # 20 pairs x 2 orders = 40 calls, about $0.03 each; each call reserves at most $0.18.
+  per_run_usd: 3.00

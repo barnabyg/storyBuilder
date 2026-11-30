@@ -1,0 +1,89 @@
+# Stage 2 of docs/original-intent-plan.md: the thesis test (see docs/stage2.md). Current
+# Story Builder (continuity) against the layered version on 20 held-out test briefs that
+# no story has used, brief-15 to brief-34. Registered by
+# benchmark/prereg/stage2-layered-20261130.json, committed before any story was written;
+# the continuity and layered pipelines refuse held-out briefs without it.
+#
+# Both conditions make the same continuity plan call, so each pair shares one plan. Prices
+# are the standard rates on https://developers.openai.com/api/docs/pricing, checked
+# 30 October 2026. Each run stays under US$3 (the owner's D5): when one stops at its
+# budget, run it again, and the stories already written come from the response cache at
+# no cost. The owner allowed up to US$80 of OpenAI for Stages 1b and 2 together.
+name: stage2-layered-20261130
+seed: 2500
+prompts_dir: ../prompts
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+    retry:
+      max_retries: 1
+      base_delay_s: 1
+      max_delay_s: 10
+roles:
+  planner:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+  prose:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 12000
+  critic:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+stories:
+  briefs_dir: ../benchmark
+  briefs:
+    split: test
+    ids:
+    - brief-15
+    - brief-16
+    - brief-17
+    - brief-18
+    - brief-19
+    - brief-20
+    - brief-21
+    - brief-22
+    - brief-23
+    - brief-24
+    - brief-25
+    - brief-26
+    - brief-27
+    - brief-28
+    - brief-29
+    - brief-30
+    - brief-31
+    - brief-32
+    - brief-33
+    - brief-34
+  protocol: ../benchmark/prereg/stage2-layered-20261130.json
+  repeat: 1
+  length:
+    tolerance: 0.1
+    max_attempts: 4
+  conditions:
+  - name: continuity
+    pipeline: continuity
+  - name: layered
+    pipeline: layered
+structured:
+  max_repairs: 3
+prices:
+  openai/gpt-6.1-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0

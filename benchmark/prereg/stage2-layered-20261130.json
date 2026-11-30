@@ -1,0 +1,52 @@
+{
+  "version": "1",
+  "id": "stage2-layered-20261130",
+  "registered": "2026-11-30",
+  "story_config": "configs/stage2-layered.yaml",
+  "story_config_sha256": "52ae628bb25aa0881a6ee3c6ed4ca5200d8c68d5a8ab8571b0765d2b31587966",
+  "judge_config": "configs/stage2-judges.yaml",
+  "judge_config_sha256": "f2ef5541c16d4d83bede6c501e6f87f149a1f5a35e02a2afb8c52cbb5d682ab7",
+  "judges": [
+    "openai/gpt-6.2-sol"
+  ],
+  "split": "test",
+  "briefs": [
+    "brief-15",
+    "brief-16",
+    "brief-17",
+    "brief-18",
+    "brief-19",
+    "brief-20",
+    "brief-21",
+    "brief-22",
+    "brief-23",
+    "brief-24",
+    "brief-25",
+    "brief-26",
+    "brief-27",
+    "brief-28",
+    "brief-29",
+    "brief-30",
+    "brief-31",
+    "brief-32",
+    "brief-33",
+    "brief-34"
+  ],
+  "batch": "stage2-layered-20261130",
+  "batch_seed": 2503,
+  "conditions": [
+    "continuity",
+    "layered"
+  ],
+  "winner": "layered",
+  "min_wins": 15,
+  "rule": "The layered version passes when the judge prefers it in both reading orders in at least 15 of the 20 pairs. Anything else is a tie, ties count as non-wins, and a pair without two finished stories counts as a non-win. With no real difference, chance alone gives 15 or more wins about 2% of the time.",
+  "owner_decisions": [
+    "D1 (29 November 2026): \"Yes, reopen it\": a new, separately registered thesis test; G1 and its retest stay closed.",
+    "D2 (29 November 2026): \"I think we need to take me out of the testing process. I need the reviews to be done by AI.\"",
+    "D3a (29 November 2026): \"I don't see an issue with using the OpenAI models as a judge rather than DeepSeek. I think the trick is to just use a different, better model.\"",
+    "D4 (29 November 2026): \"Yes, 20 and 15\".",
+    "D5 (29 November 2026): \"I can give you $20 of DeepSeek and up to $80 of OpenAI\"; each run under US$3.",
+    "Stage 2 go-ahead (30 November 2026): \"Go to Stage 2 now\", after the Stage 1a gate met two of its three conditions."
+  ]
+}
