@@ -182,8 +182,9 @@ class StoriesConfig(Strict):
     length: LengthConfig = Field(default_factory=LengthConfig)
     equal_budget: EqualBudgetConfig | None = None
     # A committed run protocol, relative to this file, that registers this config for
-    # held-out briefs; see nde.stories.protocol.
-    protocol: str | None = None
+    # held-out briefs; see nde.stories.protocol. Omitted from the config identity while
+    # unset, so existing config hashes are unchanged.
+    protocol: str | None = Field(default=None, exclude_if=_unset)
 
     @model_validator(mode="after")
     def _condition_names_are_unique(self) -> Self:
@@ -203,6 +204,10 @@ type JudgeMode = Literal["pairwise", "rubric"]
 type PairwiseAnswer = Literal["choice", "problems"]
 
 
+def _is_choice(value: object) -> bool:
+    return value == "choice"
+
+
 class JudgesConfig(Strict):
     """An LLM judge panel for a blind batch: the `judge` role, one model per panel member."""
 
@@ -217,7 +222,9 @@ class JudgesConfig(Strict):
     rubric_prompt: PromptRef = Field(
         default_factory=lambda: PromptRef(template="judge_rubric", version=1)
     )
-    pairwise_answer: PairwiseAnswer = "choice"
+    # Omitted from the config identity while it is the default, so existing judge config
+    # hashes are unchanged.
+    pairwise_answer: PairwiseAnswer = Field(default="choice", exclude_if=_is_choice)
     # The plan's family rules (§3.1, §4): at least two judge families, none shared
     # with the models that generated the batch. A config may relax them only
     # explicitly; run manifests, judge verdicts and batch reports then say so.
