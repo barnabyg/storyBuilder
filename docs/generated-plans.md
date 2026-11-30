@@ -8,7 +8,7 @@ briefs, which require the protocol-bound gate workflow.
 The `plans` section accepts `briefs_dir`, `briefs`, `repeat` and `params`.
 Planning parameters are `skeleton_prompt`, `channels_prompt`, an optional
 list of explicitly represented `constraints` using the released narrative
-constraint schema, and optional `exemplars` ([human-plan exemplars](corpus-exemplars.md)). The brief's natural-language ending is carried as a
+constraint schema, and optional `exemplars` ([human-plan exemplars](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/corpus-exemplars.md)). The brief's natural-language ending is carried as a
 literary requirement, not converted into invented symbolic canon.
 
 The whole-story skeleton establishes stable character/scene/beat identities,

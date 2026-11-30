@@ -17,7 +17,6 @@ from nde.llm.ledger import BudgetExceededError
 from nde.narrative.models import NarrativePlan
 from nde.narrative.workflow import PlanError, load_plan
 from nde.plan.alternatives import build_report, write_report
-from nde.plan.backends import ERevisionBackend
 from nde.plan.narrative import NarrativePlanningParams, generate_plan, planning_templates
 from nde.plan.revision import (
     RevisionPlanningParams,
@@ -72,20 +71,7 @@ def _revision_needs(params: RevisionPlanningParams) -> tuple[dict[str, str], lis
         "file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "plan_sha256": identity(plan),
     }
-    if not isinstance(params.backend, ERevisionBackend):
-        return source, revision_templates(params.revision)
-    # Loaded only when E is selected: nde.conditional imports the run registry, so a
-    # module-level import here would be circular.
-    from nde.conditional.inpainting import (  # noqa: PLC0415
-        inpainting_templates,
-        prepare_inpainting,
-    )
-
-    try:
-        prepare_inpainting(plan, params.revision, params.backend)
-    except (KeyError, OSError, TypeError, ValueError) as error:
-        raise PlanError(f"E inpainting preflight: {error}") from error
-    return source, inpainting_templates(params.backend)
+    return source, revision_templates(params.revision)
 
 
 def _revise(ctx: StoryContext, prepared: PreparedPlans) -> None:
@@ -97,12 +83,7 @@ def _revise(ctx: StoryContext, prepared: PreparedPlans) -> None:
     if hashlib.sha256(path.read_bytes()).hexdigest() != source["file_sha256"]:
         raise StepFailedError("revision", "recorded original plan changed during the run")
     before: NarrativePlan = load_plan(path)
-    if isinstance(params.backend, ERevisionBackend):
-        from nde.conditional.inpainting import inpaint_plan  # noqa: PLC0415 - see _revision_needs
-
-        inpaint_plan(ctx, before, params.revision, params.backend)
-    else:
-        revise_plan(ctx, before, params.revision, backend=params.backend)
+    revise_plan(ctx, before, params.revision, backend=params.backend)
 
 
 def prepare_plans(
@@ -124,8 +105,6 @@ def prepare_plans(
         needs: list[TemplateNeed] = []
         if isinstance(params, RevisionPlanningParams):
             params.saved_plan = str((loaded.directory / params.saved_plan).resolve())
-            if isinstance(params.backend, ERevisionBackend):
-                params.backend.checkpoint = (loaded.directory / params.backend.checkpoint).resolve()
             source, needs = _revision_needs(params)
         available = load_briefs((loaded.directory / config.briefs_dir).resolve())
     except (BriefError, PlanError, ValidationError) as error:

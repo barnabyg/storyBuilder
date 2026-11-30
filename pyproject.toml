@@ -26,8 +26,7 @@ build-backend = "hatchling.build"
 packages = ["src/nde"]
 
 [tool.uv]
-# Only the dev group is installed by `uv sync`. Optional ML dependencies are
-# installed explicitly with `uv sync --group ml`.
+# Only the dev group is installed by `uv sync`.
 default-groups = ["dev"]
 # uv runs gates 6 and 7 (lock check, export, build); pin it like the other tools.
 # Keep in step with the version in .github/workflows/verify.yml.
@@ -44,10 +43,6 @@ dev = [
     "pytest==9.1.1",
     "ruff==0.17.1",
     "types-pyyaml==6.0.12.20260906",
-]
-ml = [
-    "torch==2.14.1",
-    "numpy==2.4.4",
 ]
 
 [tool.ruff]
@@ -80,7 +75,6 @@ testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config", "-ra", "-m", "not live"]
 markers = [
     "live: calls a real LLM provider; opt in with `uv run pytest -m live`",
-    "ml: actual local CPU model training/checkpoint tests; required in the CPU ML lane",
 ]
 filterwarnings = ["error"]
 

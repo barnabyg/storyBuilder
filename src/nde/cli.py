@@ -18,20 +18,8 @@ from nde import (
     tiers,
 )
 from nde.annotations import cli as annotation_cli
-from nde.conditional import completion as conditional_complete
-from nde.conditional import data as conditional_data
-from nde.conditional import ge_cli
-from nde.conditional import generation as conditional_generate
-from nde.conditional import layout as conditional_layout
-from nde.conditional import report as conditional_report
-from nde.conditional import training as conditional_train
 from nde.continuity import cli as continuity_cli
-from nde.corpus import cli as corpus_cli
-from nde.corpus import exemplars, extraction_cli, provenance
-from nde.corpus import export as corpus_export
-from nde.corpus import g2 as corpus_g2
-from nde.corpus import pilot as corpus_pilot
-from nde.corpus import reliability as corpus_review
+from nde.corpus import provenance
 from nde.env import load_dotenv
 from nde.eval import cli as eval_cli
 from nde.eval import gd_cli, review, rubric
@@ -40,15 +28,6 @@ from nde.gui import cli as gui_cli
 from nde.llm.cache import DEFAULT_CACHE_PATH
 from nde.llm.ledger import DEFAULT_LEDGER_PATH
 from nde.narrative import cli as narrative_cli
-from nde.reconstruction import augmentation as reconstruction_augmentation
-from nde.reconstruction import codec as reconstruction_codec
-from nde.reconstruction import dataset as reconstruction_data
-from nde.reconstruction import experiments as reconstruction_experiment
-from nde.reconstruction import g3 as reconstruction_g3
-from nde.reconstruction import overlap as reconstruction_overlap
-from nde.reconstruction import scoring as reconstruction_score
-from nde.reconstruction import tasks as reconstruction_tasks
-from nde.reconstruction import training as reconstruction_train
 from nde.runs import prompts
 from nde.runs.config import ConfigError
 from nde.runs.records import read_manifest
@@ -106,93 +85,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nde", description="Narrative Diffusion Engine")
     parser.add_argument("--version", action="version", version=f"nde {__version__}")
     commands = parser.add_subparsers(dest="command")
-    corpus_cli.configure(commands.add_parser("corpus", help="acquire and inspect corpus works"))
     for name, configure, description in (
-        (
-            "conditional-data",
-            conditional_data.configure,
-            "prepare traceable condition-to-plan examples",
-        ),
-        (
-            "conditional-layout",
-            conditional_layout.configure,
-            "encode learned variable layout targets",
-        ),
-        (
-            "conditional-train",
-            conditional_train.configure,
-            "train and sample conditional layout models",
-        ),
-        (
-            "conditional-generate",
-            conditional_generate.configure,
-            "generate bounded structural proposals",
-        ),
-        (
-            "conditional-complete",
-            conditional_complete.configure,
-            "complete authorized proposal text",
-        ),
-        (
-            "conditional-report",
-            conditional_report.configure,
-            "report E condition adherence, diversity and training similarity",
-        ),
-        ("exemplars", exemplars.configure, "compare approved plan exemplars on dev briefs"),
-        (
-            "extract",
-            extraction_cli.configure,
-            "extract independent evidence-linked narrative channels",
-        ),
-        ("corpus-review", corpus_review.configure, "freeze and assess corpus channel reviews"),
-        ("corpus-pilot", corpus_pilot.configure, "run a frozen budget-capped extraction pilot"),
-        ("corpus-g2", corpus_g2.configure, "assess registered corpus gate evidence"),
-        ("corpus-export", corpus_export.configure, "export eligible approved training channels"),
-        (
-            "reconstruction-codec",
-            reconstruction_codec.configure,
-            "encode filtered structural plans",
-        ),
-        (
-            "reconstruction-data",
-            reconstruction_data.configure,
-            "prepare protected reconstruction data",
-        ),
-        (
-            "reconstruction-overlap",
-            reconstruction_overlap.configure_overlap,
-            "audit source overlap and structural neighbours",
-        ),
-        (
-            "reconstruction-score",
-            reconstruction_score.configure_score,
-            "score paired masked reconstruction predictions",
-        ),
-        (
-            "reconstruction-tasks",
-            reconstruction_tasks.configure,
-            "save reproducible corruption tasks",
-        ),
-        (
-            "reconstruction-train",
-            reconstruction_train.configure,
-            "train local reconstruction models",
-        ),
-        (
-            "reconstruction-experiment",
-            reconstruction_experiment.configure,
-            "run frozen paired reconstruction sweeps",
-        ),
-        ("reconstruction-g3", reconstruction_g3.configure_g3, "assess registered G3 evidence"),
-        (
-            "reconstruction-augmentation",
-            reconstruction_augmentation.configure,
-            "compare separately identified synthetic augmentation",
-        ),
         ("gd-report", gd_report.configure, "report a closed registered G-D batch"),
         ("review", review.configure, "check the AI reviewer on planted damage and past scores"),
         ("gd", gd_cli.configure, "registered D-versus-C gate workflow"),
-        ("ge", ge_cli.configure, "registered E-versus-reference dev comparison"),
         ("control-report", controllability.configure, "report plan-only structural edit evidence"),
         ("diversity-report", diversity.configure, "compare structures across seeds"),
         ("compare-cd", cd_comparison.configure, "compare selected C and D on dev"),
@@ -393,32 +289,9 @@ def _briefs(args: argparse.Namespace) -> int:
 
 
 _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
-    "conditional-data": conditional_data.run,
-    "conditional-layout": conditional_layout.run,
-    "conditional-train": conditional_train.run,
-    "conditional-generate": conditional_generate.run,
-    "conditional-complete": conditional_complete.run,
-    "conditional-report": conditional_report.run,
-    "exemplars": exemplars.run,
-    "extract": extraction_cli.run,
-    "corpus-review": corpus_review.run,
-    "corpus-pilot": corpus_pilot.run,
-    "corpus-g2": corpus_g2.run,
-    "corpus-export": corpus_export.run,
-    "reconstruction-codec": reconstruction_codec.run,
-    "reconstruction-data": reconstruction_data.run,
-    "reconstruction-overlap": reconstruction_overlap.run_overlap,
-    "reconstruction-score": reconstruction_score.run_score,
-    "reconstruction-tasks": reconstruction_tasks.run,
-    "reconstruction-train": reconstruction_train.run,
-    "reconstruction-experiment": reconstruction_experiment.run,
-    "reconstruction-g3": reconstruction_g3.run_g3,
-    "reconstruction-augmentation": reconstruction_augmentation.run,
-    "corpus": corpus_cli.run,
     "gd-report": gd_report.run,
     "review": review.run,
     "gd": gd_cli.run,
-    "ge": ge_cli.run,
     "control-report": controllability.run,
     "diversity-report": diversity.run,
     "compare-cd": cd_comparison.run,

@@ -41,7 +41,8 @@
 - **The diffusion track has stopped under the registered fail action.** The schema,
   benchmark, harness and planner are the result (proposal §14). Real D/corpus,
   reconstruction and E experiments are not authorised: they still require a passed G1.
-  Phase 6–7 tooling remains, tested on fixtures only, and Phase 8 is not implemented.
+  Phase 5–7 tooling, tested on fixtures only, was archived on 30 November 2026 to the
+  git tag `archive/diffusion-corpus-2026-11-30`; Phase 8 is not implemented.
 - **The owner accepted the separate [continuity approach](continuity.md) on 31 October:**
   character sheets, a scene clock, knowledge checks, targeted repair and plain-style
   rules. After reading one story on a development brief, the owner scored coherence 4
@@ -67,9 +68,9 @@
 | P2 | Schema, validators, tiers, cards, annotation/review and G-schema evidence | [#32–38](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP2%5D%22), closed | [Plans](narrative-plans.md), [annotations](annotations.md), [G-schema](schema-evidence.md) |
 | P3 | State ledger, C, equal budgets, realisation, tier selection, G1 admission/decision | [#39–47](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP3%5D%22), closed | [C](baseline-c.md), [G1 workflow](g1-workflow.md), [G1 decision](g1-decision.md) |
 | P4 | Masked revision, coarse-to-fine D, bounded critic, controls/diversity, G-D | [#48–55](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP4%5D%22), closed | [Revisions](revisions.md), [D](baseline-d.md), [G-D](gd.md) |
-| P5 | Provenance, splits, segmentation/features, independent extraction, pilot/review, exports and exemplars | [#56–65](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP5%5D%22), closed | [Corpus](corpus.md), [extraction](extraction.md), [G2](corpus-g2.md) |
-| P6 | Codec/tasks, datasets, CPU ML models, paired evaluation, audits/sweeps, G3 and augmentation | [#66–75](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP6%5D%22), closed | [Training](reconstruction-training.md), [experiments](reconstruction-experiments.md), [G3](reconstruction-evaluation.md) |
-| P7 | Conditional examples, variable layouts, brief-conditioned training with guidance, bounded generation, text completion, D/E inpainting, the Candidate E run pipeline, adherence/diversity/similarity reporting, registered G-E preparation and the G-E decision report; no G-E result | [#76–85](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP7%5D%22): closed | [Data](conditional-data.md), [generation](conditional-generation.md), [inpainting](conditional-inpainting.md), [E](candidate-e.md), [evidence](conditional-report.md), [G-E](ge.md) |
+| P5 | Provenance, splits, segmentation/features, independent extraction, pilot/review, exports and exemplars | [#56–65](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP5%5D%22), closed | [Corpus](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/corpus.md), [extraction](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/extraction.md), [G2](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/corpus-g2.md) |
+| P6 | Codec/tasks, datasets, CPU ML models, paired evaluation, audits/sweeps, G3 and augmentation | [#66–75](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP6%5D%22), closed | [Training](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-training.md), [experiments](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-experiments.md), [G3](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-evaluation.md) |
+| P7 | Conditional examples, variable layouts, brief-conditioned training with guidance, bounded generation, text completion, D/E inpainting, the Candidate E run pipeline, adherence/diversity/similarity reporting, registered G-E preparation and the G-E decision report; no G-E result | [#76–85](https://github.com/barnabyg/storyBuilder/issues?q=is%3Aissue+%22%5BP7%5D%22): closed | [Data](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/conditional-data.md), [generation](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/conditional-generation.md), [inpainting](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/conditional-inpainting.md), [E](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/candidate-e.md), [evidence](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/conditional-report.md), [G-E](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/ge.md) |
 
 Status above was checked against `main` at `de0beaf` and GitHub Issues on
 30 October 2026. The dated G0/G-instr results below remain historical records;
@@ -602,7 +603,7 @@ use "reference baseline" to mean D if G-D passes, otherwise C.
 optional exemplar comparisons. The pipeline supports source-linked corpus
 acquisition, author-disjoint frozen cohorts, segmentation/features, independent
 model-family extraction, a resumable pilot and bounded stratified review.
-The [G2 workflow](corpus-g2.md) gates real training exports and larger runs on
+The [G2 workflow](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/corpus-g2.md) gates real training exports and larger runs on
 replayed scientific evidence. Available software is not evidence that the
 50-story pilot, owner review or 300–1,000-story expansion has been completed.
 
@@ -652,28 +653,28 @@ scientific G3 pass or real pretrained-model result is recorded here.
 
 **Implemented scope and limits:**
 
-- [Codec/tasks](reconstruction-codec.md): a fixed 260-token byte vocabulary,
+- [Codec/tasks](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-codec.md): a fixed 260-token byte vocabulary,
   canonical typed slots and references, explicit list lengths, and hard/soft/
   excluded policies. Retained views are not complete tier-L annotations.
   Masking supports fields, scenes, channels and contiguous canonical field
   spans; requested and actual rates are recorded separately.
-- [Datasets](reconstruction-data.md): whole-story/window/scene examples and
+- [Datasets](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-data.md): whole-story/window/scene examples and
   separate evaluator-only author-disjoint views. Partial windows disable
   graph-channel targets when external context is unavailable. They do not
   teach omitted cross-window edges as negative facts.
-- [Local training](reconstruction-training.md): the supported native backbone
+- [Local training](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-training.md): the supported native backbone
   is a residual output-query attention/MLP block with byte/position embeddings.
   Local pretrained weights can be registered with provenance; unrelated model
   architectures need an adapter. Random initialization is test-only. Denoising
   and causal AR use matched base identities, parameter counts and declared
   resource caps; unequal actual inference work is reported, not called equal.
-- [Scoring/G3](reconstruction-evaluation.md) and
-  [sweeps](reconstruction-experiments.md): masked-field and long-range edge
+- [Scoring/G3](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-evaluation.md) and
+  [sweeps](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-experiments.md): masked-field and long-range edge
   recovery, full failure denominators, overlap audits, 25/50/100% author-grouped
   subsets and durable training/inference token/time limits. One G3 protocol
   covers one audited training population; owner meaning review is separate and
   enforced when required by the registered protocol.
-- [Augmentation](reconstruction-augmentation.md): a separately reported local
+- [Augmentation](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/reconstruction-augmentation.md): a separately reported local
   training-label transformation ablation. It makes no provider calls and does
   not claim new literary structure or independent human stories. Broader
   LLM-generated-plan augmentation remains future experimental work.
@@ -689,9 +690,9 @@ scientific G3 pass or real pretrained-model result is recorded here.
 **Implementation:** P7.1–P7.4 tooling and P7.5 reporting (#76–83) are
 implemented and verified on CPU fixture checkpoints only: the Candidate E run
 pipeline, D/E inpainting and the [condition-adherence, diversity and
-training-similarity report](conditional-report.md) are available. The
-[registered G-E preparation](ge.md) (#84: readiness, protocol, bound dev run and
-owner review packet) and the [G-E decision](ge.md#g-e-decision) (#85: criteria,
+training-similarity report](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/conditional-report.md) are available. The
+[registered G-E preparation](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/ge.md) (#84: readiness, protocol, bound dev run and
+owner review packet) and the [G-E decision](https://github.com/barnabyg/storyBuilder/blob/archive/diffusion-corpus-2026-11-30/docs/ge.md#g-e-decision) (#85: criteria,
 iteration history, reference retention and Phase 8 eligibility) are implemented,
 so Phase 7 tooling is complete. No G-E protocol is registered and no G-E outcome
 is recorded: the scientific gate remains pending on a genuine G3 pass.

@@ -13,16 +13,8 @@ from nde.stories.pipeline import Pipeline, PipelineFactory
 from nde.stories.scrambled import BaselineBScrambled
 
 
-def _candidate_e(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
-    # Imported on use: the conditional workflows import the corpus and gate modules,
-    # which in turn import the run machinery that reads this registry.
-    from nde.stories.candidate_e import CandidateE  # noqa: PLC0415
-
-    return CandidateE.from_params(raw)
-
-
 def _continuity(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
-    # Imported on use, like Candidate E: its modules import the story pipeline base.
+    # Imported on use: its modules import the story pipeline base.
     from nde.continuity.pipeline import Continuity  # noqa: PLC0415
 
     return Continuity.from_params(raw)
@@ -47,7 +39,6 @@ PIPELINES: dict[str, PipelineFactory] = {
     "baseline_b": BaselineB.from_params,
     "baseline_c": BaselineC.from_params,
     "baseline_d": BaselineD.from_params,
-    "candidate_e": _candidate_e,
     "continuity": _continuity,
     "layered": _layered,
     "planted_damage": _planted_damage,

@@ -90,10 +90,10 @@ human assessment, separate from these explicit symbolic checks.
 `plans.params.backend` selects the operator behind this contract. Omitted, the
 request runs the released D operator above and its provenance is unchanged.
 `{version: '1', kind: d}` selects D explicitly and adds `backend` metadata to
-provenance. `kind: e` runs Candidate E's [conditional inpainting](conditional-inpainting.md)
-with the same mask, locks, preflight, complete-candidate validation, boundary
-evidence, failure retention and artifact layout. Existing requests, provenance
-and control reports remain readable; a missing `backend` block means D.
+provenance. The `kind: e` backend, Candidate E's conditional inpainting, was archived on
+30 November 2026 with the diffusion code (tag `archive/diffusion-corpus-2026-11-30`).
+Existing requests, provenance and control reports remain readable; a missing `backend`
+block means D.
 
 `plans.repeat` yields independent alternatives: each repetition reloads the same
 saved plan, checks it against the checksum recorded before the run, and uses its
