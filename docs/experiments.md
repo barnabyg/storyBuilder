@@ -208,10 +208,10 @@ budget** table give, per brief, each condition's budget before and after
 matching, which condition was revised, the passes added, whether it matched,
 and why not. `configs/stories-ab-equal-budget.yaml` runs A against B this way.
 
-A condition with a local conditional model (Candidate E) also does work that is
-not provider tokens. Comparing it needs `equal_budget.resource_policy`; matching
-then stays on provider tokens and local work is reported beside it, never called
-an equal total budget. See [candidate-e.md](candidate-e.md#comparisons-and-the-resource-policy).
+Candidate E, a condition with a local conditional model, was archived on 30 November
+2026 with the diffusion code (tag `archive/diffusion-corpus-2026-11-30`). Runs that
+recorded its local work remain readable, and their reports show that work beside the
+provider tokens.
 
 ### Pipelines
 
@@ -221,8 +221,9 @@ an equal total budget. See [candidate-e.md](candidate-e.md#comparisons-and-the-r
 | `baseline_b` | Baseline B | a beat outline on `planner` (`beat_outline@1`, structured, with repair), then one call per scene on `prose` through the shared prose contract |
 | `baseline_b_scrambled` | B-scrambled (gate G-instr) | B's outline (the same cached call), scenes shuffled with a seeded permutation that is never the original order, then fresh prose through the shared prose contract; see [instrument-check.md](instrument-check.md) |
 | `baseline_c`, `baseline_d` | Baseline C, Candidate D | see [baseline-c.md](baseline-c.md) and [baseline-d.md](baseline-d.md) |
-| `candidate_e` | Candidate E | a learned conditional proposal on a local checkpoint, hybrid text completion on `planner`, then C's ledger and shared prose; see [candidate-e.md](candidate-e.md) |
 | `continuity` | Continuity (dev briefs only) | character sheets and a scene clock on `planner`, scene prose through its own `continuity_scene@1` under plain-style rules, then checks on `critic` and targeted repair on `prose`; see [continuity.md](continuity.md) |
+| `layered` | Layered continuity (dev briefs only) | the continuity plan, then narrative layers on `planner`, layered scene notes, and a layer check with the continuity checks; see [layered.md](layered.md) |
+| `planted_damage` | Planted damage (dev briefs only) | the finished continuity story from the cache with one known fault planted; see [review.md](review.md) |
 
 Parameters: `baseline_a` takes `prompt` (default `{template: story_a,
 version: 1}`); `baseline_b` takes `outline_prompt` (default
@@ -321,7 +322,8 @@ A pipeline that runs a local model sets `local_model = True` and overrides
 established workflow makes on the gateway without a prompt template go through
 `ctx.attributed(step, request)`, so they are recorded like any other step, and
 `ctx.directory` is the story's folder for records that must be durable while the
-work runs. `src/nde/stories/candidate_e.py` is the example.
+work runs. Candidate E was the example; see `src/nde/stories/candidate_e.py` at the tag
+`archive/diffusion-corpus-2026-11-30`.
 
 ## Prompt templates
 
