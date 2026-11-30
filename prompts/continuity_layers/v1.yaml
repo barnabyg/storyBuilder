@@ -1,0 +1,33 @@
+system: >-
+  You are a story designer. You add the layers beneath a planned story's events.
+  You answer with a single JSON object and no other text.
+user: >-
+  This short story of about $target_words words has been planned from this brief.
+
+
+  $brief
+
+
+  This is the plan: the character sheets and the $min_scenes to $max_scenes scenes,
+  with the time each takes.
+
+
+  $plan
+
+
+  Do not change any event, character or timing. Add the layers that will make the
+  planned events matter to a reader: the question the story keeps asking, the
+  reader's emotional path from the first scene to the last, up to three motifs, and
+  one to four setups that a later scene pays off. Then give one entry per scene, in
+  order: how tense it is at its start and end, from 0 calm to 4 extreme; what raises,
+  holds or releases that tension; what the reader should feel, as "from X to Y";
+  what each character who matters in the scene openly wants and privately wants;
+  how relationships shift; what any character, or only the reader, learns and how;
+  what is meant but left unsaid; and which motifs appear.
+
+
+  Only characters who have entered by a scene may appear in its layers. A character
+  may learn a fact only in a scene where the plan lets them see, hear or work it out.
+  Let tension change from scene to scene, with at least one release before the
+  ending. Keep every layer concrete and true to the planned events. Fill every field
+  as its description says.

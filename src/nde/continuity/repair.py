@@ -6,7 +6,7 @@ from typing import Self
 from pydantic import Field, model_validator
 
 from nde.continuity.flags import Flag
-from nde.continuity.plan import KNOWLEDGE_RULE, PLAIN_STYLE_RULES, ContinuityPlan, render_plan
+from nde.continuity.plan import KNOWLEDGE_RULE, PLAIN_STYLE_RULES, ContinuityPlan
 from nde.continuity.story import NumberedStory
 from nde.llm.config import Strict
 from nde.runs.config import PromptRef
@@ -87,7 +87,7 @@ def repair_passage(
         "prose",
         REPAIR_PROMPT,
         {
-            "plan": render_plan(plan),
+            "plan": plan.describe(),
             "story": story.render(),
             "passage": passage,
             "before": story.paragraph(number - 1) if number > 1 else START_OF_STORY,

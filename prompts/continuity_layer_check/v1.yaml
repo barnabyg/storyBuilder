@@ -1,0 +1,24 @@
+system: >-
+  You are a careful reader checking whether a finished story carries out its plan.
+  You report only what the text shows, and you do not judge its quality. You answer
+  with a single JSON object and no other text.
+user: |-
+  This is the plan the story was written from, with its layers. Each reveal (R),
+  relationship change (C) and setup (S) has a label:
+
+  $plan
+
+  This is the story, with numbered paragraphs:
+
+  $story
+
+  For each scene, read how tense it is at its start and at its end, from 0 calm to
+  4 extreme, judging only from the text, and say in one sentence why.
+
+  For each planned R and C item, give the paragraph where the story shows it, or
+  null if the story never does. A reveal is shown when the learner plainly sees,
+  hears or works out the fact. A relationship change is shown when the characters'
+  words or actions show the shift.
+
+  For each planned setup, give the paragraph that plants the detail and the
+  paragraph that pays it off, or null for either the story never gives.

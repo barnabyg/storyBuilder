@@ -114,6 +114,10 @@ class ContinuityPlan(Strict):
         events = [event for scene in self.scenes for event in scene.key_events]
         return {f"K{number}": event for number, event in enumerate(events, 1)}
 
+    def describe(self) -> str:
+        """The plan as the steps that work on a finished story read it."""
+        return render_plan(self)
+
     def sheet_for(self, name: str) -> CharacterSheet | None:
         """The sheet a name in the prose refers to, such as "Priya" or "Ms Raman"."""
         for sheet in self.characters:
@@ -187,7 +191,7 @@ def render_plan(plan: ContinuityPlan) -> str:
     return f"Character sheets:\n\n{render_sheets(plan)}\n\nScenes:\n{scenes}"
 
 
-def _clock_note(scene: PlannedScene) -> str:
+def clock_note(scene: PlannedScene) -> str:
     lines = [f"Scene clock: {format_minutes(scene.elapsed_minutes)} pass since the scene before."]
     lines += [
         f"{event.event} takes {format_minutes(event.expected_min_minutes)} to "
@@ -204,8 +208,6 @@ def scene_specs(plan: ContinuityPlan) -> list[SceneSpec]:
         f"{PLAIN_STYLE_RULES}"
     )
     return [
-        SceneSpec(
-            summary=scene.summary, beats=scene.beats, notes=f"{_clock_note(scene)}\n\n{notes}"
-        )
+        SceneSpec(summary=scene.summary, beats=scene.beats, notes=f"{clock_note(scene)}\n\n{notes}")
         for scene in plan.scenes
     ]

@@ -196,6 +196,8 @@ class _Progress:
 class Continuity(Pipeline[ContinuityPlan]):
     roles: ClassVar[tuple[RoleName, ...]] = ("planner", "prose", "critic")
     dev_only: ClassVar[bool] = True
+    # The checks each round runs, in order.
+    audits: ClassVar[tuple[Audit[Any], ...]] = AUDITS
 
     def __init__(self, params: ContinuityParams) -> None:
         self.params = params
@@ -209,7 +211,7 @@ class Continuity(Pipeline[ContinuityPlan]):
         return [
             TemplateNeed(self.params.plan_prompt, BRIEF_VARIABLES),
             TemplateNeed(SCENE_PROMPT, SCENE_VARIABLES),
-            *(TemplateNeed(audit.prompt, AUDIT_VARIABLES) for audit in AUDITS),
+            *(TemplateNeed(audit.prompt, AUDIT_VARIABLES) for audit in self.audits),
             TemplateNeed(REPAIR_PROMPT, REPAIR_VARIABLES),
         ]
 
@@ -252,7 +254,7 @@ class Continuity(Pipeline[ContinuityPlan]):
         progress.rounds.append(
             [
                 flag
-                for audit in AUDITS
+                for audit in self.audits
                 for flag in run_audit(
                     ctx, audit, progress.plan, progress.story, round_number=round_number
                 )
