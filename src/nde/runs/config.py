@@ -181,6 +181,9 @@ class StoriesConfig(Strict):
     repeat: int = Field(default=1, ge=1)
     length: LengthConfig = Field(default_factory=LengthConfig)
     equal_budget: EqualBudgetConfig | None = None
+    # A committed run protocol, relative to this file, that registers this config for
+    # held-out briefs; see nde.stories.protocol.
+    protocol: str | None = None
 
     @model_validator(mode="after")
     def _condition_names_are_unique(self) -> Self:

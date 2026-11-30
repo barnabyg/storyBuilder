@@ -59,6 +59,8 @@ from nde.eval.batch import (
 )
 from nde.eval.judges import ORDERS, JudgeRecord, read_records
 from nde.files import write_text_lf
+from nde.runs.config import ConfigError
+from nde.stories.protocol import file_checksum, load_protocol, repo_root, require_committed
 
 # The pass thresholds the plan registers for the reviewer (Stage 1b).
 DETECTION_THRESHOLD = 0.9
@@ -392,6 +394,29 @@ class CompareResult(BaseModel):
     wins: dict[str, int]
     ties: int
     pairs: list[CompareRow]
+    # Set when a registered protocol decides the comparison.
+    protocol: str | None = None
+    rule: str | None = None
+    passed: bool | None = None
+
+
+def decide(result: CompareResult, protocol_path: Path) -> CompareResult:
+    """Apply a committed run protocol's rule, after checking it matches this comparison."""
+    require_committed(protocol_path)
+    protocol = load_protocol(protocol_path)
+    root = repo_root(protocol_path)
+    if result.batch != protocol.batch:
+        raise BatchError(f"the protocol registers batch {protocol.batch!r}, not {result.batch!r}")
+    if file_checksum(root / protocol.judge_config) != protocol.judge_config_sha256:
+        raise BatchError(f"{protocol.judge_config} does not match the registered checksum")
+    if sorted(result.judges) != sorted(protocol.judges):
+        raise BatchError(f"the protocol counts {protocol.judges}, not {result.judges}")
+    if sorted(result.wins) != sorted(protocol.conditions):
+        raise BatchError(f"the protocol compares {protocol.conditions}, not {sorted(result.wins)}")
+    passed = result.wins[protocol.winner] >= protocol.min_wins
+    return result.model_copy(
+        update={"protocol": protocol.id, "rule": protocol.rule, "passed": passed}
+    )
 
 
 def compare_result(batch: Path, chosen: Sequence[str] = ()) -> CompareResult:
@@ -415,9 +440,14 @@ def compare_result(batch: Path, chosen: Sequence[str] = ()) -> CompareResult:
 
 
 def compare_report(result: CompareResult) -> str:
+    decision: list[str] = []
+    if result.passed is not None:
+        verdict = "Passed" if result.passed else "Did not pass"
+        decision = [f"**{verdict}** under protocol `{result.protocol}`: {result.rule}", ""]
     lines = [
         f"# Judged comparison: {result.batch}",
         "",
+        *decision,
         f"Judged by AI ({', '.join(result.judges)}). A version wins a pair only when every "
         "judge prefers it in both orders; anything else is a tie.",
         "",
@@ -466,6 +496,9 @@ def configure(parser: argparse.ArgumentParser) -> None:
     compare.add_argument("name", help="a two-condition batch that no person reads")
     compare.add_argument("--batches-dir", type=Path, default=DEFAULT_BATCHES_DIR)
     compare.add_argument("--judge", action="append", default=[], help=JUDGE_HELP)
+    compare.add_argument(
+        "--protocol", type=Path, help="a committed run protocol whose rule decides the result"
+    )
 
 
 def run(args: argparse.Namespace) -> int:
@@ -483,17 +516,23 @@ def run(args: argparse.Namespace) -> int:
             return 0 if result.passed else 1
         elif args.review_command == "compare":
             batch = batch_dir(args.batches_dir, args.name)
-            compared = compare_result(batch, args.judge)
+            if args.protocol is not None:
+                judges = load_protocol(args.protocol).judges
+                compared = decide(compare_result(batch, judges), args.protocol)
+            else:
+                compared = compare_result(batch, args.judge)
             text = compare_report(compared)
             _write(batch, compared, text, "compare")
             print(text)
+            if compared.passed is False:
+                return 1
         else:
             batch = batch_dir(args.batches_dir, args.name)
             result = agreement_result(batch, args.judge)
             text = agreement_report(result)
             _write(batch, result, text, "agreement")
             print(text)
-    except (OSError, ValueError, BatchError) as error:
+    except (OSError, ValueError, BatchError, ConfigError) as error:
         print(f"nde review: {error}", file=sys.stderr)
         return 2
     return 0
