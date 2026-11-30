@@ -84,6 +84,7 @@ All Stage 0 decisions were made on 29 November 2026.
 | D6 | 29 November 2026 | "Yes, keep the option": diffusion stays a later option, decided at Stage 5 with a costed proposal, and only if Stage 2 passes. If Stage 2 fails, diffusion closes for good. |
 | D7 | 29 November 2026 | "Yes, freeze it": the diffusion and corpus code stays in place with no new work until the Stage 5 decision. It is archived to a tag if Stage 5 says no or Stage 2 fails. Existing checks on it keep running. |
 | D3a | 29 November 2026 | Replaces D3: "I don't see an issue with using the OpenAI models as a judge rather than DeepSeek. I think the trick is to just use a different, better model." One judge, `gpt-6.2-sol`, a newer model than the writer, `gpt-6.1-sol`. No DeepSeek spend. |
+| D8 | 30 November 2026 | "I think we need a mechanism for having confidence in an approach before testing it at that kind of expense," then "Please record the standing rule as described." Every gate test is piloted on at least 10 development pairs first and registered only if its chance of passing is at least 50%, and every registered run stops once its result is settled. See [`agents/test-costs.md`](agents/test-costs.md). |
 
 ## Stage 1a: a layered Story Builder (medium effort)
 
