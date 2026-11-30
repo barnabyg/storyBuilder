@@ -200,6 +200,10 @@ type JudgeMode = Literal["pairwise", "rubric"]
 type PairwiseAnswer = Literal["choice", "problems"]
 
 
+def _is_choice(value: object) -> bool:
+    return value == "choice"
+
+
 class JudgesConfig(Strict):
     """An LLM judge panel for a blind batch: the `judge` role, one model per panel member."""
 
@@ -214,7 +218,9 @@ class JudgesConfig(Strict):
     rubric_prompt: PromptRef = Field(
         default_factory=lambda: PromptRef(template="judge_rubric", version=1)
     )
-    pairwise_answer: PairwiseAnswer = "choice"
+    # Omitted from the config identity while it is the default, so existing judge config
+    # hashes are unchanged.
+    pairwise_answer: PairwiseAnswer = Field(default="choice", exclude_if=_is_choice)
     # The plan's family rules (§3.1, §4): at least two judge families, none shared
     # with the models that generated the batch. A config may relax them only
     # explicitly; run manifests, judge verdicts and batch reports then say so.
