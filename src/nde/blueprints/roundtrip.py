@@ -14,7 +14,10 @@ Each decoded story is encoded again, and code compares the two blueprints by pos
 - **Major reveals:** each source major reveal is matched if a new major reveal comes
   within `POINT_TOLERANCE`. Each new reveal matches at most once.
 
-Viewpoint, protagonist change and character entries are reported but not required.
+Viewpoint, protagonist change, character entries and the share of new scene breaks that
+fall near a source break are reported but not required. That last measure was added after
+the first round trip, which showed that matching source breaks alone rewards an encoding
+that splits a story into many small scenes.
 The pass criteria below were fixed before the first round trip, on 1 December 2026.
 """
 
@@ -59,6 +62,8 @@ class Comparison(BaseModel):
 
     story: str
     breaks: Tally
+    # Reported only: new scene breaks within BREAK_TOLERANCE of a source break.
+    new_breaks: Tally
     roles: Tally
     climax: bool
     reversal: bool
@@ -109,6 +114,7 @@ def compare(source: Blueprint, new: Blueprint, story: str) -> Comparison:
     breaks = [s.start for s in source.scenes()[1:]]
     new_starts = [s.start for s in new.scenes()]
     break_hits = sum(any(abs(b - s) <= BREAK_TOLERANCE for s in new_starts) for b in breaks)
+    new_hits = sum(any(abs(b - s) <= BREAK_TOLERANCE for b in breaks) for s in new_starts[1:])
     new_scenes = new.scenes()
     role_hits = sum(
         new_scenes[new.scene_at((s.start + s.end) // 2) - 1].role == s.role for s in source.scenes()
@@ -147,6 +153,7 @@ def compare(source: Blueprint, new: Blueprint, story: str) -> Comparison:
     return Comparison(
         story=story,
         breaks=breaks_t,
+        new_breaks=Tally(matched=new_hits, total=len(new_starts) - 1),
         roles=roles_t,
         climax=climax,
         reversal=reversal,
@@ -174,12 +181,14 @@ def report(source: Blueprint, comparisons: Sequence[Comparison]) -> str:
         f"{MIN_DETAIL_RECALL:.0%}, major reveals {MIN_MAJOR_REVEAL_RECALL:.0%}, and the "
         "climax, main reversal and ending.",
         "",
-        "| Story | Scene breaks | Scene roles | Climax | Main reversal | Ending | "
+        "| Story | Scene breaks | New breaks near a source break | Scene roles | Climax | "
+        "Main reversal | Ending | "
         "Planted details | Major reveals | Viewpoint | Change | Entries | Passed |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     lines += [
-        f"| {c.story} | {c.breaks} | {c.roles} | {mark(c.climax)} | {mark(c.reversal)} | "
+        f"| {c.story} | {c.breaks} | {c.new_breaks} | {c.roles} | {mark(c.climax)} | "
+        f"{mark(c.reversal)} | "
         f"{mark(c.ending)} | {c.details} | {c.major_reveals} | {mark(c.viewpoint)} | "
         f"{mark(c.changes)} | {c.entries} | "
         f"{'yes' if c.passed else 'no: ' + ', '.join(c.failures)} |"

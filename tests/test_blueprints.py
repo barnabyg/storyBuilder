@@ -139,7 +139,7 @@ def test_a_blueprint_matches_itself_and_a_moved_climax_or_new_ending_fails() -> 
     assert same.breaks.rate == same.roles.rate == same.details.rate == 1.0
     assert moved.failures == ["climax"]
     assert other_end.failures == ["ending"]
-    assert "| same | 4 of 4 (100%)" in roundtrip.report(source, [same, moved])
+    assert "| same | 4 of 4 (100%) | 4 of 4 (100%) |" in roundtrip.report(source, [same, moved])
 
 
 def test_scene_breaks_and_details_match_within_their_tolerances() -> None:
@@ -158,6 +158,27 @@ def test_scene_breaks_and_details_match_within_their_tolerances() -> None:
 
     # The break at 300 moved to 400, beyond the 50 allowed; the other three stay put.
     assert (result.breaks.matched, result.breaks.total) == (3, 4)
+    assert (result.new_breaks.matched, result.new_breaks.total) == (3, 4)
+    assert result.passed
+
+
+def test_extra_scene_breaks_are_reported_but_do_not_fail_the_round_trip() -> None:
+    source = encoded()
+    split = encoded(
+        scenes=[
+            scene(1, "setup", 0, 1),
+            scene(3, "setup", 1, 1),
+            scene(4, "complication", 1, 3),
+            scene(6, "reversal", 3, 2),
+            scene(8, "climax", 2, 4),
+            scene(10, "resolution", 4, 1),
+        ]
+    )
+
+    result = roundtrip.compare(source, split, "split")
+
+    assert (result.breaks.matched, result.breaks.total) == (4, 4)
+    assert (result.new_breaks.matched, result.new_breaks.total) == (4, 5)
     assert result.passed
 
 
@@ -269,7 +290,7 @@ def test_encode_then_round_trip_from_the_command_line(
 
     out = capsys.readouterr().out
     assert code == 0, out
-    assert "| brief-03 | 1 of 1 (100%)" in out
+    assert "| brief-03 | 1 of 1 (100%) | 1 of 1 (100%) |" in out
     assert "| tiny, encoded again (reference) |" in out
     assert (tmp_path / "trip/decoded-brief-03.sbf").is_file()
     assert len(json.loads((tmp_path / "trip/roundtrip.json").read_text("utf-8"))) == 2
