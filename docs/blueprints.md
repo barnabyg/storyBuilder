@@ -100,6 +100,7 @@ uv run nde eval batch blueprint-decode-dev --from runs/<last run> continuity --f
 uv run nde run configs/blueprints/judges.yaml
 uv run nde review compare blueprint-decode-dev
 uv run nde run configs/blueprints/decode-repeats.yaml
+uv run nde run configs/blueprints/decode-repeats-v2.yaml
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
 
@@ -272,5 +273,47 @@ encoding of *The Interlopers* passed again.
   run-to-run spread.
 - **Planted details carry reliably.** 9 to 12 of 12 in every story.
 
-The repeats cost US$3.14 to decode and US$0.32 to encode again. The blueprint trial has
-cost US$7.43 in all.
+The repeats cost US$3.14 to decode and US$0.32 to encode again.
+
+### Version 2, repeated
+
+To test whether version 3's twist mark moves the main reversal, version 2 was repeated in
+the same way (`explain_ending: false` reproduces its prompts exactly, so its first story
+per brief came from the cache). Run `20261201T210229Z-blueprint-decode-repeats-v2`;
+round trip in `runs/blueprints/roundtrip-repeats-v2`. No story passed.
+
+| Measure | Brief 03, runs 1 to 4 | Brief 08, runs 1 to 4 |
+| --- | --- | --- |
+| Ending | ironic, ironic, ironic, as hoped | ironic in all four |
+| Main reversal (source 683) | 678, 435, 695, 940 | 726, 744, 583, 592 |
+| Climax (source 1000) | 996, 959, 949, 974 | 941, 934, 964, 967 |
+| Scenes (source 6) | 15, 9, 10, 8 | 23, 26, 22, 16 |
+| Scene roles, of 6 | 5, 4, 3, 4 | 3, 2, 3, 2 |
+| Planted details, of 12 | 12, 10, 11, 10 | 12, 11, 12, 11 |
+| Major reveals, of 7 | 6, 6, 6, 5 | 7, 7, 6, 7 |
+
+Against version 3's repeats, eight stories each:
+
+| Measure | Version 2 | Version 3 |
+| --- | --- | --- |
+| Main reversal within 100 of the source | 6 | 1 |
+| Twist ending | 0 | 3, all brief 03 |
+| Scene roles matched, of 48 | 26 | 15 |
+| Major reveals matched, of 56 | 50 | 35 |
+| Planted details matched, of 96 | 89 | 87 |
+
+- **The twist mark moves the main reversal.** Without it, the reversal stayed near
+  two-thirds in 6 of 8 stories; with it, in 1 of 8. The difference is too large to be
+  run-to-run variation.
+- **Without the mark, no story ends in a twist.** Version 2's stories end ironically:
+  the outcome follows from what the characters did. So each version gets one of the
+  blueprint's two big turns and loses the other. *The Interlopers* has both, a mid-story
+  reversal and a twist at the end, and no decoded story has yet managed both.
+- **Version 2 follows the rest of the blueprint better.** It matched more scene roles
+  and major reveals. Planted details carry equally well in both.
+- **Brief 08 is cut into the most scenes either way** (16 to 26 in version 2), so its
+  scene roles match worst.
+
+The version 2 repeats cost US$3.88 to decode (one of the three capped runs was stopped
+by its time limit; its US$0.81 is counted from the cached responses) and US$0.34 to
+encode again. The blueprint trial has cost US$11.65 in all.
