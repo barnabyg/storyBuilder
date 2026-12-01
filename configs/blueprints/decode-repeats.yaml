@@ -57,6 +57,7 @@ stories:
     pipeline: decoded
     params:
       blueprint: data/blueprints/interlopers.sbf
+      notes: 3
 structured:
   max_repairs: 3
 prices:

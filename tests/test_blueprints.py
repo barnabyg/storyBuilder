@@ -195,7 +195,11 @@ def test_the_planner_notes_describe_structure_without_content() -> None:
     assert "  Midway: A fact comes out to the reader, held back until now; it changes" in notes
     assert "Plant detail #1 without drawing attention to it; it pays off in scene 4." in notes
     assert "Ann" not in notes
-    assert scene_lines(blueprint, 3)[-1] == "  Midway: The story's main reversal."
+    assert scene_lines(blueprint, 3)[-1] == (
+        "  Midway: The story's main reversal: the biggest turn in the protagonist's fortunes or "
+        "relationships."
+    )
+    assert scene_lines(blueprint, 3, 3)[-1] == "  Midway: The story's main reversal."
 
 
 def test_a_twist_ending_is_explained_and_its_reveal_marked() -> None:
@@ -226,11 +230,11 @@ def test_without_explaining_the_ending_the_notes_are_version_2s() -> None:
         ],
     )
 
-    notes = describe(blueprint, explain=False)
+    notes = describe(blueprint, 2)
 
     assert "Ending: twist. The protagonist is changed by the end." in notes
     assert "This is the twist" not in notes
-    assert "This is the twist" not in "".join(scene_lines(blueprint, 4, explain=False))
+    assert "This is the twist" not in "".join(scene_lines(blueprint, 4, 2))
 
 
 def _blueprint_file(tmp_path: Path) -> Path:
@@ -346,3 +350,20 @@ def test_encode_then_round_trip_from_the_command_line(
     # The define call; the two repetitions are the same request, so the second is cached;
     # then the source encoded again.
     assert fake_llm.call_count == 3
+
+
+def test_a_main_reversal_and_a_later_twist_are_kept_as_two_turns() -> None:
+    blueprint = encoded(
+        ending="twist",
+        reveals=[
+            {"fact": "a", "learner": "reader", "paragraph": 9, "withheld": True, "major": True}
+        ],
+    )
+
+    notes = describe(blueprint)
+
+    assert "two big turns, and the story needs both: the main reversal, at 60% in scene 3" in notes
+    assert "and the twist, at 80% in scene 4" in notes
+    assert "The twist in scene 4 comes later and does not replace it." in notes
+    assert "separate from the main reversal in scene 3" in "".join(scene_lines(blueprint, 4))
+    assert "two big turns" not in describe(blueprint, 3)

@@ -1,6 +1,6 @@
 # Blueprint trial (issue 118): run-to-run variation of version 2 of the decoded pipeline,
 # which names the ending without explaining it and does not mark the twist
-# (explain_ending: false). Four times per brief, to compare with version 3's repeats in
+# (notes: 2). Four times per brief, to compare with version 3's repeats in
 # configs/blueprints/decode-repeats.yaml. Repetition 1 is the same request as version 2's
 # story, so it comes from the response cache. See docs/blueprints.md.
 #
@@ -58,7 +58,7 @@ stories:
     pipeline: decoded
     params:
       blueprint: data/blueprints/interlopers.sbf
-      explain_ending: false
+      notes: 2
 structured:
   max_repairs: 3
 prices:

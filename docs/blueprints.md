@@ -278,7 +278,7 @@ The repeats cost US$3.14 to decode and US$0.32 to encode again.
 ### Version 2, repeated
 
 To test whether version 3's twist mark moves the main reversal, version 2 was repeated in
-the same way (`explain_ending: false` reproduces its prompts exactly, so its first story
+the same way (`notes: 2` reproduces its prompts exactly, so its first story
 per brief came from the cache). Run `20261201T210229Z-blueprint-decode-repeats-v2`;
 round trip in `runs/blueprints/roundtrip-repeats-v2`. No story passed.
 

@@ -19,7 +19,7 @@ blueprint's main reversal. So every prompt sees the brief without its ending.
 import json
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Self, override
+from typing import Final, Literal, Self, override
 
 from pydantic import Field, JsonValue
 
@@ -57,6 +57,14 @@ PAYOFFS = {
     "R": "reversed: it turns out the opposite of what it seemed",
     "I": "ironic: it comes true in a way that mocks what it seemed to promise",
 }
+
+# Versions of the structural notes, kept so each trial's prompts can be reproduced
+# exactly (docs/blueprints.md). 2 names the ending only. 3 explains what the ending means
+# and marks the twist. 4 also keeps the main reversal and a later twist apart as two
+# turns, after version 3's twist mark drew the main reversal to the end.
+NOTES_EXPLAINED: Final = 3
+NOTES_SEPARATE_TURNS: Final = 4
+NOTES: Final = NOTES_SEPARATE_TURNS
 
 
 def person(code: str) -> str:
@@ -96,7 +104,59 @@ def ending_line(blueprint: Blueprint) -> str:
     return f"{ENDINGS[blueprint.ending]}: {MEANINGS[blueprint.ending]}."
 
 
-def _note(blueprint: Blueprint, marker: Marker, *, explain: bool = True) -> str:
+def two_turns(blueprint: Blueprint) -> tuple[int, RevealMarker] | None:
+    """The main reversal's position and the twist, when a blueprint has both."""
+    reveal = twist(blueprint)
+    reversal = blueprint.point(cb.MAIN_REVERSAL)
+    if reveal is None or reversal is None or reversal >= reveal.at:
+        return None
+    return reversal, reveal
+
+
+def _two_turns_line(blueprint: Blueprint) -> str:
+    turns = two_turns(blueprint)
+    if turns is None:
+        return ""
+    reversal, reveal = turns
+    return (
+        "This structure has two big turns, and the story needs both: the main reversal, "
+        f"at {reversal / cb.SCALE:.0%} in scene {blueprint.scene_at(reversal)}, and the "
+        f"twist, at {reveal.at / cb.SCALE:.0%} in scene {blueprint.scene_at(reveal.at)}. The "
+        "main reversal is the biggest turn in the protagonist's fortunes or relationships. "
+        "The twist comes later and recasts it; it does not replace it, and the main "
+        "reversal is not held back to the end to serve as the twist."
+    )
+
+
+def _reversal_note(blueprint: Blueprint, notes: int) -> str:
+    text = "The story's main reversal."
+    if notes >= NOTES_SEPARATE_TURNS:
+        text = (
+            "The story's main reversal: the biggest turn in the protagonist's fortunes or "
+            "relationships."
+        )
+        turns = two_turns(blueprint)
+        if turns is not None:
+            text += (
+                f" The twist in scene {blueprint.scene_at(turns[1].at)} comes later and "
+                "does not replace it."
+            )
+    return text
+
+
+def _twist_note(blueprint: Blueprint, notes: int) -> str:
+    text = " This is the twist the ending turns on."
+    turns = two_turns(blueprint)
+    if notes >= NOTES_SEPARATE_TURNS and turns is not None:
+        text += (
+            " It is a second turn, separate from the main reversal in scene "
+            f"{blueprint.scene_at(turns[0])}: it recasts that reversal rather than replacing "
+            "it."
+        )
+    return text
+
+
+def _note(blueprint: Blueprint, marker: Marker, notes: int) -> str:
     text = ""
     match marker:
         case EntryMarker():
@@ -105,8 +165,8 @@ def _note(blueprint: Blueprint, marker: Marker, *, explain: bool = True) -> str:
             text = f"A fact comes out to {person(marker.who)}"
             text += ", held back until now" if marker.held else ""
             text += "; it changes how the story is understood." if marker.major else "."
-            if explain and marker is twist(blueprint):
-                text += " This is the twist the ending turns on."
+            if notes >= NOTES_EXPLAINED and marker is twist(blueprint):
+                text += _twist_note(blueprint, notes)
         case PlantMarker():
             text = (
                 f"Plant detail #{marker.link} without drawing attention to it; it pays off "
@@ -115,7 +175,7 @@ def _note(blueprint: Blueprint, marker: Marker, *, explain: bool = True) -> str:
         case PayoffMarker():
             text = f"Pay off detail #{marker.link}, {PAYOFFS[marker.kind]}."
         case PointMarker(code="MR"):
-            text = "The story's main reversal."
+            text = _reversal_note(blueprint, notes)
         case PointMarker():
             text = "The climax: the point of greatest intensity."
         case SceneMarker():
@@ -123,8 +183,8 @@ def _note(blueprint: Blueprint, marker: Marker, *, explain: bool = True) -> str:
     return text
 
 
-def scene_lines(blueprint: Blueprint, number: int, *, explain: bool = True) -> list[str]:
-    """One scene's structural notes; without `explain`, as version 2 wrote them."""
+def scene_lines(blueprint: Blueprint, number: int, notes: int = NOTES) -> list[str]:
+    """One scene's structural notes, as the given version of the notes writes them."""
     scene = blueprint.scenes()[number - 1]
     lines = [
         f"Scene {number}: {ROLES[scene.role]}, from {scene.start / cb.SCALE:.0%} for "
@@ -134,20 +194,17 @@ def scene_lines(blueprint: Blueprint, number: int, *, explain: bool = True) -> l
     if scene.jump != "J0":
         lines.append(f"  Story time skipped before it: {JUMPS[scene.jump]}.")
     lines += [
-        f"  {where(scene, m.at).capitalize()}: {_note(blueprint, m, explain=explain)}"
+        f"  {where(scene, m.at).capitalize()}: {_note(blueprint, m, notes)}"
         for m in blueprint.markers
         if not isinstance(m, SceneMarker) and blueprint.scene_at(m.at) == number
     ]
     return lines
 
 
-def describe(blueprint: Blueprint, *, explain: bool = True) -> str:
-    """The whole blueprint as plain structural notes, for the planner.
-
-    Without `explain` the notes are version 2's: the ending by name only, and no twist
-    mark.
-    """
-    ending = ending_line(blueprint) if explain else f"{ENDINGS[blueprint.ending]}."
+def describe(blueprint: Blueprint, notes: int = NOTES) -> str:
+    """The whole blueprint as plain structural notes, for the planner."""
+    explained = notes >= NOTES_EXPLAINED
+    ending = ending_line(blueprint) if explained else f"{ENDINGS[blueprint.ending]}."
     people = sorted(
         {m.who for m in blueprint.markers if isinstance(m, EntryMarker)},
         key=lambda c: ("PALO".index(c[0]), int(c[1:])),
@@ -164,8 +221,10 @@ def describe(blueprint: Blueprint, *, explain: bool = True) -> str:
         "and invent the rest to suit the brief.",
         "Details are numbered #1, #2 and so on; each is planted once and paid off once.",
     ]
+    if notes >= NOTES_SEPARATE_TURNS and two_turns(blueprint) is not None:
+        lines.insert(1, _two_turns_line(blueprint))
     for number in range(1, len(blueprint.scenes()) + 1):
-        lines += scene_lines(blueprint, number, explain=explain)
+        lines += scene_lines(blueprint, number, notes)
     return "\n".join(lines)
 
 
@@ -180,14 +239,16 @@ class DecodingBrief(Brief):
         return "\n".join([*lines, f"Ending: {self.structure_ending}"])
 
 
-def decoding_brief(brief: Brief, blueprint: Blueprint, *, explain: bool = True) -> DecodingBrief:
+def decoding_brief(brief: Brief, blueprint: Blueprint, notes: int = NOTES) -> DecodingBrief:
     change = "is" if blueprint.changes else "is not"
     head = "set by the story's structure, not by this brief:"
     ending = (
         f"{head} {ending_line(blueprint)} The protagonist {change} changed by the end."
-        if explain
+        if notes >= NOTES_EXPLAINED
         else f"{head} {ENDINGS[blueprint.ending]}, and the protagonist {change} changed by the end."
     )
+    if notes >= NOTES_SEPARATE_TURNS and two_turns(blueprint) is not None:
+        ending += " " + _two_turns_line(blueprint)
     return DecodingBrief.model_validate(brief.model_dump() | {"structure_ending": ending})
 
 
@@ -197,8 +258,8 @@ class DecodedParams(ContinuityParams):
     fill_prompt: PromptRef = Field(
         default_factory=lambda: PromptRef(template="pattern_plan", version=1)
     )
-    # False reproduces version 2's prompts exactly: no ending meanings and no twist mark.
-    explain_ending: bool = True
+    # Which version of the structural notes the prompts get; see NOTES.
+    notes: Literal[2, 3, 4] = NOTES
 
 
 class DecodedPlan(ContinuityPlan):
@@ -246,9 +307,9 @@ class Decoded(Continuity):
     def plan(self, ctx: StoryContext) -> ContinuityPlan:
         blueprint = self.blueprint()
         # The rest of the story's steps, writing and repair included, see this brief too.
-        explain = self.decoded.explain_ending
-        ctx.brief = decoding_brief(ctx.brief, blueprint, explain=explain)
-        notes = describe(blueprint, explain=explain)
+        version = self.decoded.notes
+        ctx.brief = decoding_brief(ctx.brief, blueprint, version)
+        notes = describe(blueprint, version)
         ctx.keep("blueprint.sbf", render(blueprint))
         ctx.keep("blueprint.md", notes + "\n")
         count = len(blueprint.scenes())
@@ -269,14 +330,14 @@ class Decoded(Continuity):
         if not isinstance(plan, DecodedPlan):
             raise TypeError("the decoded pipeline writes from a decoded plan")
         blueprint = plan.blueprint
-        explain = self.decoded.explain_ending
+        version = self.decoded.notes
         target = ctx.brief.target_words
         specs = [
             SceneSpec(
                 summary=spec.summary,
                 beats=spec.beats,
                 notes=f"The structure this scene must carry:\n"
-                f"{chr(10).join(scene_lines(blueprint, number, explain=explain))}\n"
+                f"{chr(10).join(scene_lines(blueprint, number, version))}\n"
                 "Show this through events and speech; never name the structure in the prose."
                 f"\n\n{spec.notes or ''}",
                 words=max(1, round(target * (scene.end - scene.start) / cb.SCALE)),
