@@ -1,0 +1,37 @@
+# Stage 2b pattern pilot (issue 115), step 1: a structural definition of each story in
+# data/manifest.patterns.yaml, and the same check on the owner's three approved
+# breakdowns. See docs/patterns.md.
+#
+#   uv run nde patterns answer-key configs/patterns/define.yaml --out runs/patterns/answer-key
+#   uv run nde patterns define configs/patterns/define.yaml
+#
+# The analyst is OpenAI gpt-6.2-sol, the most capable model available, at medium
+# reasoning effort. Price: https://developers.openai.com/api/docs/models/gpt-6.2-sol,
+# checked 29 November 2026. Each run stays under US$3; run `define` again after a budget
+# stop and saved definitions are kept. The owner approved up to US$20 for the pilot on
+# 1 December 2026.
+seed: 2600
+prompts_dir: ../../prompts
+manifest: ../../data/manifest.patterns.yaml
+raw_dir: ../../.nde/pattern-sources/raw
+out_dir: ../../runs/patterns/definitions
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+analyst:
+  provider: openai
+  model: gpt-6.2-sol
+  family: openai
+  params:
+    reasoning_effort: medium
+    max_completion_tokens: 32000
+prices:
+  openai/gpt-6.2-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0
+max_repairs: 2
