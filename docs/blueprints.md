@@ -103,6 +103,8 @@ uv run nde review compare blueprint-decode-dev
 
 ## Result
 
+### Version 1: the brief sets the ending
+
 On 1 December 2026, *The Interlopers*' blueprint was decoded with briefs 03 and 08, the
 development briefs whose endings are a twist like the source's. Stories: run
 `20261201T145926Z-blueprint-decode-dev-v1-33fb53`. Round trip:
@@ -152,3 +154,39 @@ the major reveals. What did not:
 Builder's story for the same brief: brief 03 decoded **won**, brief 08 decoded **lost**.
 The losing story is also the one with the weaker round trip. In the pattern pilot, the
 pattern-based version won both of these briefs. Two pairs say little about quality.
+
+### Version 2: the blueprint owns the ending
+
+The owner then decided that, when decoding, the blueprint sets all the structure, the
+ending included, and the brief supplies only content. Every prompt in a decoded story
+now sees the brief without its ending line, and an ending line from the blueprint in its
+place. The same two briefs were decoded again. Stories: run
+`20261201T154012Z-blueprint-decode-dev-v2-b3c0ec`. Round trip:
+`runs/blueprints/roundtrip-2/roundtrip.md`. Judging: run
+`20261201T161330Z-blueprint-decode-judges-154a6a`, batch seed 2103. Cost US$1.54.
+
+| | Brief 03 | Brief 08 | Source encoded again |
+| --- | --- | --- | --- |
+| Source scene breaks found | 5 of 5 | 5 of 5 | 5 of 5 |
+| New breaks near a source break (reported only) | 8 of 14 | 9 of 22 | 5 of 6 |
+| Scene roles | 5 of 6 | 3 of 6 | 4 of 6 |
+| Climax | yes | yes | yes |
+| Main reversal | **yes** | **yes** | yes |
+| Ending | no: ironic | no: ironic | yes |
+| Planted details | 12 of 12 | 12 of 12 | 9 of 12 |
+| Major reveals | 6 of 7 | 7 of 7 | 6 of 7 |
+| **Passed** | no: ending | no: scene roles, ending | yes |
+
+The main reversal is now where the blueprint puts it in both stories, every planted
+detail is planted and paid off in place, and brief 03's scene roles match better than
+the source's own second encoding. Only the ending failed in brief 03: the encoder read
+both endings as ironic, where the source's is a twist. In both, the protagonist is
+caught by her or his own part in what the story uncovers, which is ironic rather than a
+twist. The decoding notes say only "Ending: twist" and never say what a twist is.
+
+**Judged by AI:** brief 08 decoded **won**, brief 03 decoded **lost**, the reverse of
+version 1. Brief 03's brief had its own twist, that the dead man arranged the scheme, and
+version 2 no longer uses it; current Story Builder's story does. Letting the blueprint own
+the ending can remove a brief's best idea.
+
+Across both versions the trial cost US$2.89.
