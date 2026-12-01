@@ -78,7 +78,7 @@ class Skeleton(Strict):
         return self.starts()[scene - 1] + self.scenes[scene - 1].share / 2
 
 
-def measures(skeleton: Skeleton) -> dict[str, float | None]:
+def measures(skeleton: Skeleton, words: int) -> dict[str, float | None]:
     """The skeleton's values for the rulebook's checked measures."""
     scenes = skeleton.scenes
     starts = skeleton.starts()
@@ -108,7 +108,7 @@ def measures(skeleton: Skeleton) -> dict[str, float | None]:
         "releases_before_peak": float(releases),
         "last_entry": max(entries, default=0.0),
         "setup_distance": distances[len(distances) // 2] if distances else None,
-        "setups": float(len(skeleton.setups)),
+        "setups_per_1000_words": 1000 * len(skeleton.setups) / words,
         "final_tension": float(scenes[-1].tension_end),
     }
 
@@ -118,9 +118,9 @@ def _feature(rulebook: Rulebook, rule_id: str) -> bool:
     return rule is not None and rule.follow >= FEATURE_SHARE * rule.of
 
 
-def _range_problems(skeleton: Skeleton, rulebook: Rulebook) -> list[str]:
+def _range_problems(skeleton: Skeleton, rulebook: Rulebook, words: int) -> list[str]:
     found: list[str] = []
-    values = measures(skeleton)
+    values = measures(skeleton, words)
     for rule in rulebook.checked():
         value = values.get(rule.id)
         if rule.low is None or rule.high is None:
@@ -129,10 +129,11 @@ def _range_problems(skeleton: Skeleton, rulebook: Rulebook) -> list[str]:
             if rule.id != "reversal":
                 found.append(f"{rule.statement} The skeleton has none.")
             continue
-        whole = rule.id in {"releases_before_peak", "setups", "final_tension"}
-        slack = 0 if whole else SLACK
+        whole = rule.id in {"releases_before_peak", "final_tension"}
+        rate = rule.id.endswith("_per_1000_words")
+        slack = 0 if whole or rate else SLACK
         if not rule.low - slack <= value <= rule.high + slack:
-            shown = f"{value:g}" if whole else f"{value:.0%}"
+            shown = f"{value:g}" if whole else f"{value:.1f}" if rate else f"{value:.0%}"
             found.append(f"{rule.statement} This skeleton gives {shown}.")
     return found
 
@@ -175,7 +176,9 @@ def _feature_problems(skeleton: Skeleton, rulebook: Rulebook) -> list[str]:
     return [message for rule_id, ok, message in checks if _feature(rulebook, rule_id) and not ok]
 
 
-def problems(skeleton: Skeleton, rulebook: Rulebook, scene_range: tuple[int, int]) -> list[str]:
+def problems(
+    skeleton: Skeleton, rulebook: Rulebook, scene_range: tuple[int, int], words: int
+) -> list[str]:
     """Every way the skeleton strays from the rulebook or the brief's scene range."""
     found: list[str] = []
     low, high = scene_range
@@ -184,14 +187,16 @@ def problems(skeleton: Skeleton, rulebook: Rulebook, scene_range: tuple[int, int
     total = sum(scene.share for scene in skeleton.scenes)
     if abs(total - 1) > SHARE_TOLERANCE:
         found.append(f"the scene shares must add up to 1, not {total:.2f}")
-    return found + _range_problems(skeleton, rulebook) + _feature_problems(skeleton, rulebook)
+    return (
+        found + _range_problems(skeleton, rulebook, words) + _feature_problems(skeleton, rulebook)
+    )
 
 
-def skeleton_model(rulebook: Rulebook, scene_range: tuple[int, int]) -> type[Skeleton]:
+def skeleton_model(rulebook: Rulebook, scene_range: tuple[int, int], words: int) -> type[Skeleton]:
     """`Skeleton`, sent back for repair until it fits the rulebook and the brief."""
 
     def check(skeleton: Skeleton) -> Skeleton:
-        found = problems(skeleton, rulebook, scene_range)
+        found = problems(skeleton, rulebook, scene_range, words)
         if found:
             raise ValueError("; ".join(found))
         return skeleton

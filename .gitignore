@@ -25,6 +25,8 @@ htmlcov/
 data/*
 !data/manifest.*
 !data/README.md
+# The pattern pilot's rulebook: small, derived from committed manifests, read by runs.
+!data/patterns/
 
 # Local LLM response cache, experiment outputs and model checkpoints
 *.sqlite

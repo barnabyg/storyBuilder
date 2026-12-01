@@ -51,6 +51,7 @@ class Measures(BaseModel):
     withheld_reveals: int
     late_major_reveal: bool = Field(description="a major reveal in the last fifth")
     setups: int
+    setups_per_1000_words: float
     setup_distance: float | None = Field(description="median plant-to-payoff distance")
     time_jumps: int
     ending: str
@@ -114,6 +115,7 @@ def measure(story: str, definition: StructuralDefinition, paragraphs: Sequence[s
         withheld_reveals=sum(r.withheld for r in definition.reveals),
         late_major_reveal=any(share >= 1 - FIFTH for share in major),
         setups=len(definition.setups),
+        setups_per_1000_words=round(1000 * len(definition.setups) / positions.total, 2),
         setup_distance=median(distances) if distances else None,
         time_jumps=sum(s.time_jump_before != "none" for s in scenes),
         ending=definition.ending,
@@ -210,16 +212,18 @@ RANGES: tuple[RangeSpec, ...] = (
         checked=False,
     ),
     RangeSpec(
-        "setups",
-        lambda m: m.setups,
-        lambda a, b: f"The story plants {a:.0f} to {b:.0f} details that pay off later.",
-        whole=True,
+        "setups_per_1000_words",
+        lambda m: m.setups_per_1000_words,
+        lambda a, b: (
+            f"The story plants {a:.1f} to {b:.1f} details per 1,000 words that pay off later."
+        ),
     ),
     RangeSpec(
         "final_tension",
         lambda m: m.final_tension,
         lambda a, b: f"Tension ends between {a:.0f} and {b:.0f} on a scale of 0 to 4.",
         whole=True,
+        checked=False,
     ),
 )
 
@@ -397,6 +401,7 @@ def compact(definitions: dict[str, StructuralDefinition], measures: Sequence[Mea
 
 
 def save(rulebook: Rulebook, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
     write_text_lf(
         out / "rulebook.json", json.dumps(rulebook.model_dump(mode="json"), indent=2) + "\n"
     )

@@ -118,7 +118,7 @@ class Patterned(Continuity):
             self.patterned.skeleton_prompt,
             brief_variables(brief) | {"rules": rules.render(rulebook)},
         )
-        model = skeleton_model(rulebook, (brief.min_scenes, brief.max_scenes))
+        model = skeleton_model(rulebook, (brief.min_scenes, brief.max_scenes), brief.target_words)
         skeleton = ctx.structured(step, model, seed=derive_seed(ctx.seed, SKELETON_STEP))
         dumped = skeleton.model_dump(mode="json")
         ctx.keep("skeleton.json", json.dumps(dumped, indent=2) + "\n")

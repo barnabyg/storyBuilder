@@ -227,10 +227,15 @@ WIDEN = 0.2
 
 
 def _rulebook() -> rules.Rulebook:
-    """A rulebook from five identical stories, its checked ranges widened by `WIDEN`."""
+    """A rulebook from five identical stories, its position ranges widened by `WIDEN`.
+
+    The stories are 50 words long, so their rates per 1,000 words are opened up entirely.
+    """
     rulebook = rules.build([_measures(f"s{n}") for n in range(5)])
     widened = [
-        rule.model_copy(update={"low": rule.low - WIDEN, "high": rule.high + WIDEN})
+        rule.model_copy(update={"low": 0, "high": 100})
+        if rule.id.endswith("_per_1000_words")
+        else rule.model_copy(update={"low": rule.low - WIDEN, "high": rule.high + WIDEN})
         if rule.low is not None and rule.high is not None and rule.high < 1
         else rule
         for rule in rulebook.rules
@@ -239,7 +244,7 @@ def _rulebook() -> rules.Rulebook:
 
 
 def test_a_skeleton_is_measured_like_a_story() -> None:
-    values = measures(skeleton())
+    values = measures(skeleton(), 2000)
 
     assert values["first_turn"] == pytest.approx(0.3)
     assert values["climax"] == pytest.approx(0.7)
@@ -247,7 +252,7 @@ def test_a_skeleton_is_measured_like_a_story() -> None:
 
 
 def test_a_skeleton_that_fits_the_rulebook_has_no_problems() -> None:
-    assert problems(skeleton(), _rulebook(), (5, 8)) == []
+    assert problems(skeleton(), _rulebook(), (5, 8), 2000) == []
 
 
 def test_a_skeleton_outside_the_rulebook_or_brief_is_sent_back_with_reasons() -> None:
@@ -262,7 +267,7 @@ def test_a_skeleton_outside_the_rulebook_or_brief_is_sent_back_with_reasons() ->
         ],
     )
 
-    found = problems(late, _rulebook(), (6, 8))
+    found = problems(late, _rulebook(), (6, 8), 2000)
 
     assert "use 6 to 8 scenes, not 5" in found
     assert "the scene shares must add up to 1, not 1.10" in found
