@@ -1,0 +1,154 @@
+# Blueprints
+
+[Issue 118](https://github.com/barnabyg/storyBuilder/issues/118), agreed with the owner on
+1 December 2026 after the [pattern pilot](patterns.md). A **blueprint** records a story's
+structure in codes and numbers, with no story content, so that many stories can later be
+encoded and their blueprints analysed for the patterns of successful stories. A new story
+can also be decoded from a blueprint. The terms are defined in
+[`GLOSSARY.md`](../GLOSSARY.md).
+
+In the owner's words: *"I want to capture a meta data representation of a book structure
+rather than concrete writing."*
+
+## The codebook, SBF1
+
+Every blueprint names the codebook version it uses. A new version is released only
+deliberately. The codes are in [`src/nde/blueprints/codebook.py`](../src/nde/blueprints/codebook.py).
+
+| Group | Codes |
+| --- | --- |
+| Scene roles | `SU` setup, `II` inciting incident, `CO` complication, `ES` escalation, `RV` reversal, `RN` revelation, `CL` climax, `RE` resolution, `CD` coda |
+| Markers | `SC` scene, `EN` character enters, `PL` detail planted, `PO` detail pays off, `RL` reveal, `MR` main reversal, `CX` climax |
+| Characters | role letter and number in order of entry: `P1` protagonist, `A1`, `A2` antagonists, `L1` ally, `O1` other |
+| Learners | a character's code, `R` the reader, or `U` someone the encoder named but the code could not identify |
+| Payoffs | `F` fulfilled, `R` reversed, `I` ironic |
+| Reveal flags | `W` held back until now, `M` major: it changes how the story is understood |
+| Viewpoint | `V1` first person, `VC` close third, `VD` distant third, `VS` shifting |
+| Ending | `EH` as hoped, `EX` against hope, `EI` ironic, `EO` open, `ET` twist |
+| Time skipped before a scene | `J0` none, `J1` minutes, `J2` hours, `J3` days, `J4` weeks or more |
+| Protagonist changes | `C1` yes, `C0` no |
+
+## The blueprint format
+
+Positions are whole thousandths of the way through the story by word count: 0 is the
+start and 1000 the end. A point 1,000 words in is position 500 in a 2,000-word story
+and 100 in a 10,000-word story. The word count is the only absolute figure.
+
+The start of *The Interlopers*' blueprint,
+[`data/blueprints/interlopers.sbf`](../data/blueprints/interlopers.sbf):
+
+```text
+SBF1 W2139 VS ET C1                          codebook, words, viewpoint, ending, change
+SRC interlopers                              the story it was encoded from
+ENC openai/gpt-6.2-sol pattern_structure@1   the encoder: model and prompt
+SC 0-181 SU 1>2 J0                           scene 0-181: setup, tension 1 to 2
+EN 0 P1                                      the protagonist enters
+PL 0 #1                                      detail 1 planted
+RL 0 R W M                                   a major reveal to the reader, held back
+```
+
+The same blueprint flattens to one row per marker, for analysis across many blueprints:
+[`data/blueprints/interlopers.csv`](../data/blueprints/interlopers.csv).
+
+## Encoding
+
+A model reads the story with numbered paragraphs and records its structural definition,
+as in the [pattern pilot](patterns.md), whose encoder passed the check against the owner's
+approved breakdowns. Code then turns the definition into a blueprint: it converts
+paragraph numbers to positions, names to role codes, and drops every summary, fact and
+detail. *The Interlopers* was encoded from its saved definition with no model calls.
+
+## Decoding
+
+The `decoded` pipeline writes a new story from a blueprint and a brief:
+
+1. Code describes the blueprint in plain structural notes, scene by scene: each scene's
+   role, share of the length and tension, and each marker in it with where in the scene
+   it falls (at the start, early, midway, late or at the end).
+2. The planner fills the notes with the brief's content, one planned scene per blueprint
+   scene, with the pattern pilot's fill prompt.
+3. Story Builder's writer writes each scene with its notes and its share of the brief's
+   length; the continuity checks and repair follow.
+
+## The round trip
+
+Each decoded story is encoded again, and code compares the new blueprint with the source.
+The pass criteria were fixed in code before the first round trip
+([`roundtrip.py`](../src/nde/blueprints/roundtrip.py)):
+
+| Measure | Matched when | Needed |
+| --- | --- | --- |
+| Scene breaks | a new scene starts within 50 | 60% |
+| Scene roles | the new scene at the source scene's middle has its role | 60% |
+| Climax | within 100 | yes |
+| Main reversal | within 100, or absent in both | yes |
+| Ending | same code | yes |
+| Planted details | planted and paid off within 100 of a source detail | 50% |
+| Major reveals | a new major reveal within 100 | 50% |
+
+Viewpoint, protagonist change and character entries are reported but not required. For
+reference, the source story is also encoded a second time with another seed: two
+encodings of the same story differ too, and decoded stories should be read against that.
+
+## Commands
+
+```powershell
+uv run nde blueprints encode configs/patterns/define.yaml interlopers --out data/blueprints
+uv run nde run configs/blueprints/decode-dev.yaml
+uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip
+uv run nde eval batch blueprint-decode-dev --from runs/<last run> continuity --from runs/<last run> decoded
+uv run nde run configs/blueprints/judges.yaml
+uv run nde review compare blueprint-decode-dev
+```
+
+## Result
+
+On 1 December 2026, *The Interlopers*' blueprint was decoded with briefs 03 and 08, the
+development briefs whose endings are a twist like the source's. Stories: run
+`20261201T145926Z-blueprint-decode-dev-v1-33fb53`. Round trip:
+`runs/blueprints/roundtrip/roundtrip.md`. Judging: run
+`20261201T153045Z-blueprint-decode-judges-5a67b7`, batch seed 2102. Cost: US$1.35 in
+all, US$1.09 of it for the two decoded stories.
+
+**The format works.** *The Interlopers* was encoded from its saved definition with no
+model calls. Its blueprint reads back exactly from the text form, flattens to 56 rows,
+and contains no names, summaries or facts.
+
+**Decoding works mechanically.** Both briefs gave a six-scene plan, one scene per
+blueprint scene, and both stories came within the length tolerance at the first attempt.
+
+**The round trip did not pass for either story** under the criteria fixed beforehand:
+
+| | Brief 03 | Brief 08 | Source encoded again |
+| --- | --- | --- | --- |
+| Source scene breaks found | 5 of 5 | 5 of 5 | 5 of 5 |
+| New breaks near a source break (reported only) | 5 of 9 | 11 of 22 | 5 of 6 |
+| Scene roles | 1 of 6 | 2 of 6 | 4 of 6 |
+| Climax | yes | yes | yes |
+| Main reversal | no | no | yes |
+| Ending | yes | no | yes |
+| Planted details | 10 of 12 | 11 of 12 | 9 of 12 |
+| Major reveals | 7 of 7 | 3 of 7 | 6 of 7 |
+| **Passed** | no | no | yes |
+
+What held: the climax, the planted details and where they pay off, and, for brief 03,
+the major reveals. What did not:
+
+- **The main reversal moved.** *The Interlopers*' main reversal comes at 683, when the
+  enemies become friends; its twist, the wolves, is the climax at the end. In both
+  decoded stories the encoder found the main reversal at about 900 instead: the brief's
+  own twist ending. Both plans did put a reversal in scene 4 as the blueprint asked, so
+  the brief's twist probably outweighed it. When decoding, the brief and the blueprint
+  both shape the structure.
+- **Scene roles differ.** The encoder labelled the decoded scenes with different roles,
+  even where their breaks matched. Encoding the source twice agreed on 4 of 6 roles, so
+  some of this is the encoder's own variation, but not all.
+- **Brief 08 was split into 23 scenes.** That story was written as six scenes, but the
+  encoder found many more breaks, and read its ending as "as hoped" rather than a twist.
+  Matching source breaks alone would have hidden this, so the share of new breaks near a
+  source break is now reported too.
+
+**Judged by AI** (gpt-6.2-sol, both orders), each decoded story against current Story
+Builder's story for the same brief: brief 03 decoded **won**, brief 08 decoded **lost**.
+The losing story is also the one with the weaker round trip. In the pattern pilot, the
+pattern-based version won both of these briefs. Two pairs say little about quality.
