@@ -189,4 +189,50 @@ version 1. Brief 03's brief had its own twist, that the dead man arranged the sc
 version 2 no longer uses it; current Story Builder's story does. Letting the blueprint own
 the ending can remove a brief's best idea.
 
-Across both versions the trial cost US$2.89.
+### Version 3: the ending explained
+
+The codebook now gives each ending a one-line meaning (`ENDING_MEANINGS`). For example, a
+twist is a revelation held back until the end that answers the central question in a way
+the reader did not expect, and an outcome the characters bring on themselves is irony,
+not a twist. Decoding shows that meaning to the planner and writer, and for a twist
+ending marks the last held-back major reveal as the one the ending turns on. The encoder's
+prompt does not show the meanings yet. Stories: run
+`20261201T163338Z-blueprint-decode-dev-v3-0c173f`. Round trip:
+`runs/blueprints/roundtrip-3/roundtrip.md`. Judging: run
+`20261201T170053Z-blueprint-decode-judges-c5a6a3`, batch seed 2104. Cost US$1.08.
+
+| | Brief 03 | Brief 08 |
+| --- | --- | --- |
+| Scene roles | 4 of 6 | 2 of 6 |
+| Main reversal | no | no |
+| Ending | **yes: twist** | no: ironic |
+| Planted details | 10 of 12 | 12 of 12 |
+| Major reveals | 5 of 7 | 3 of 7 |
+| **Passed** | no: main reversal | no: four measures |
+| Judged by AI against current Story Builder | **won** | lost |
+
+### What the three versions show
+
+Where the encoder put the main reversal (MR) and the climax (CX), in thousandths:
+
+| Version | Brief 03 | Brief 08 |
+| --- | --- | --- |
+| Source, *The Interlopers* | ending twist, MR 683, CX 1000 | |
+| 1: brief sets the ending | twist, MR 927, CX 971 | as hoped, MR 898, CX 913 |
+| 2: blueprint owns the ending | ironic, MR 678, CX 996 | ironic, MR 726, CX 941 |
+| 3: ending explained | twist, MR 964, CX 964 | ironic, MR 943, CX 971 |
+
+- **A twist pulls the main reversal to the end.** Whenever a decoded story ended in a
+  real twist (brief 03 in versions 1 and 3), the encoder called the twist the main
+  reversal. When it did not (version 2), the reversal stayed mid-story where the
+  blueprint put it. *The Interlopers* has both: a mid-story reversal, as the enemies
+  become friends, strong enough to stay the main one despite the wolves at the end. No
+  decoded story has managed both yet.
+- **Brief 03 wins when it has its twist.** Its decoded story beat current Story Builder in
+  versions 1 and 3, which had a twist, and lost in version 2, which did not.
+- **One story per brief per version is too few to tell change from chance.** Each version
+  fixed one measure and moved another, and brief 08's scene roles went 2, 3 and 2 of 6.
+  Without repeated runs, the differences between versions cannot be separated from the
+  variation between two runs of the same version.
+
+Across the three versions the trial cost US$3.97.
