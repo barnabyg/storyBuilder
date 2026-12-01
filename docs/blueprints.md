@@ -99,6 +99,8 @@ uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/bl
 uv run nde eval batch blueprint-decode-dev --from runs/<last run> continuity --from runs/<last run> decoded
 uv run nde run configs/blueprints/judges.yaml
 uv run nde review compare blueprint-decode-dev
+uv run nde run configs/blueprints/decode-repeats.yaml
+uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
 
 ## Result
@@ -236,3 +238,39 @@ Where the encoder put the main reversal (MR) and the climax (CX), in thousandths
   variation between two runs of the same version.
 
 Across the three versions the trial cost US$3.97.
+
+### Version 3, repeated
+
+Each brief was decoded four times with version 3 (the first is version 3's own story),
+and every story was encoded again. Run `20261201T182502Z-blueprint-decode-repeats-v3`;
+round trip in `runs/blueprints/roundtrip-repeats`. No story passed; the reference
+encoding of *The Interlopers* passed again.
+
+| Measure | Brief 03, runs 1 to 4 | Brief 08, runs 1 to 4 | Source encoded again |
+| --- | --- | --- | --- |
+| Ending | twist, twist, ironic, twist | ironic in all four | twist |
+| Main reversal (source 683) | 964, 947, 957, 969 | 943, 612, 954, 944 | 683 |
+| Climax (source 1000) | 964, 990, 982, 871 | 971, 969, 945, 995 | 1000 |
+| Scenes (source 6) | 9, 9, 11, 10 | 16, 15, 16, 13 | 7 |
+| Scene roles, of 6 | 4, 2, 1, 2 | 2, 0, 2, 2 | 4 |
+| Planted details, of 12 | 10, 10, 11, 12 | 12, 12, 11, 9 | 9 |
+| Major reveals, of 7 | 5, 5, 5, 3 | 3, 5, 2, 7 | 6 |
+
+- **The misplaced main reversal is not chance.** In 7 of 8 stories the encoder put the
+  main reversal in the last tenth, where the source has it at two-thirds. Version 3's
+  change, which marks the twist, probably caused this: in version 2, without the mark,
+  both stories had it in the right place. That was one story each, so it is likely but
+  not proven.
+- **Brief 08 never gets its twist.** All four of its stories were encoded as ironic. Brief
+  03 got a twist in three of four. So the ending depends on the brief, not just the
+  blueprint.
+- **The encoder finds too many scenes in decoded stories.** Each was written as 6 scenes,
+  but encoding found 9 to 16, brief 08 the most; the source encoded again had 7. Every
+  source scene break is still there, but the extra breaks cut the source's scenes up, so
+  scene roles match poorly (0 to 4 of 6). The earlier
+  differences between versions in scene roles (brief 08: 2, 3 and 2) are within this
+  run-to-run spread.
+- **Planted details carry reliably.** 9 to 12 of 12 in every story.
+
+The repeats cost US$3.14 to decode and US$0.32 to encode again. The blueprint trial has
+cost US$7.43 in all.
