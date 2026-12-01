@@ -118,7 +118,7 @@ def _roundtrip(args: argparse.Namespace) -> int:
     )
     analyst = define.Analyst(config.analyst, template, config.seed, config.max_repairs)
     encoder = encoder_name(loaded)
-    stories = sorted((args.run / "stories" / args.condition).glob("*/r1/story.md"))
+    stories = sorted((args.run / "stories" / args.condition).glob("*/r*/story.md"))
     if not stories:
         print(f"nde blueprints: no {args.condition} stories in {args.run}", file=sys.stderr)
         return 2
@@ -129,7 +129,9 @@ def _roundtrip(args: argparse.Namespace) -> int:
     decoded: list[roundtrip.Comparison] = []
     try:
         for path in stories:
-            brief = path.parents[1].name
+            # The first repetition keeps the brief's bare name; later ones add theirs.
+            rep = path.parent.name
+            brief = path.parents[1].name + ("" if rep == "r1" else f"-{rep}")
             plan = json.loads((path.parent / "plan.json").read_text(encoding="utf-8"))
             paragraphs = story_text_paragraphs(path.read_text(encoding="utf-8"))
             definition = _encode_again(

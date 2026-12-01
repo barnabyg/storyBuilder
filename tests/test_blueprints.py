@@ -298,6 +298,10 @@ def test_encode_then_round_trip_from_the_command_line(
     story.mkdir(parents=True)
     (story / "story.md").write_text("First line of the first paragraph.\n\nSecond one.\n", "utf-8")
     (story / "plan.json").write_text(json.dumps({"title": "A New Story"}), "utf-8")
+    again = story.parent / "r2"
+    again.mkdir()
+    (again / "story.md").write_text((story / "story.md").read_text("utf-8"), "utf-8")
+    (again / "plan.json").write_text(json.dumps({"title": "A New Story"}), "utf-8")
 
     code = main(
         [
@@ -319,8 +323,11 @@ def test_encode_then_round_trip_from_the_command_line(
     out = capsys.readouterr().out
     assert code == 0, out
     assert "| brief-03 | 1 of 1 (100%) | 1 of 1 (100%) |" in out
+    assert "| brief-03-r2 | 1 of 1 (100%) |" in out
     assert "| tiny, encoded again (reference) |" in out
     assert (tmp_path / "trip/decoded-brief-03.sbf").is_file()
-    assert len(json.loads((tmp_path / "trip/roundtrip.json").read_text("utf-8"))) == 2
-    # The patterns define call, then the decoded story and the source encoded again.
+    assert (tmp_path / "trip/decoded-brief-03-r2.sbf").is_file()
+    assert len(json.loads((tmp_path / "trip/roundtrip.json").read_text("utf-8"))) == 3
+    # The define call; the two repetitions are the same request, so the second is cached;
+    # then the source encoded again.
     assert fake_llm.call_count == 3
