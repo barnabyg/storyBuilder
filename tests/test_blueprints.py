@@ -232,6 +232,12 @@ def test_a_decoded_story_follows_its_blueprint_scene_by_scene(
     assert "Now write scene 5 of 5, about 200 words" in scenes[4]
     assert "  At the start: The climax: the point of greatest intensity." in scenes[3]
     assert "never name the structure in the prose" in scenes[0]
+    # The blueprint owns the ending: no prompt sees the brief's own.
+    everything = [str(r.body["messages"]) for r in fake_llm.requests]
+    assert not [text for text in everything if "The boat is lost" in text]
+    ending = "Ending: set by the story's structure, not by this brief: ironic, and the"
+    assert ending in last_user_message(plan_requests[0].body)
+    assert ending in scenes[0]
 
 
 def test_a_missing_blueprint_stops_the_run_before_any_call(

@@ -1,5 +1,10 @@
 """Decoding: writing a new story from a blueprint and a brief.
 
+The blueprint owns the whole structure, the ending included; the brief supplies only
+content: the people, the setting and the situation. The owner decided this on 1 December
+2026, after the first round trip showed a brief's own twist ending displacing the
+blueprint's main reversal. So every prompt sees the brief without its ending.
+
 1. **Describe.** Code turns the blueprint into plain structural notes, scene by scene:
    each scene's role, share of the length and tension, and the markers inside it with
    where in the scene they fall. The notes carry no content, because the blueprint has
@@ -36,6 +41,7 @@ from nde.continuity.pipeline import SCENE_PROMPT, Continuity, ContinuityParams
 from nde.continuity.plan import ContinuityPlan, continuity_plan_model, scene_specs
 from nde.prose.scenes import SceneSpec, write_scenes
 from nde.runs.config import ConfigError, PromptRef
+from nde.schema.brief import Brief
 from nde.stories.baseline_a import BRIEF_VARIABLES, brief_variables
 from nde.stories.pipeline import Step, StoryContext, TemplateNeed
 
@@ -143,6 +149,26 @@ def describe(blueprint: Blueprint) -> str:
     return "\n".join(lines)
 
 
+class DecodingBrief(Brief):
+    """A brief whose ending is set by the blueprint, so it supplies content only."""
+
+    structure_ending: str = Field(min_length=1)
+
+    @override
+    def describe(self) -> str:
+        lines = [line for line in super().describe().splitlines() if not line.startswith("Ending")]
+        return "\n".join([*lines, f"Ending: {self.structure_ending}"])
+
+
+def decoding_brief(brief: Brief, blueprint: Blueprint) -> DecodingBrief:
+    change = "is" if blueprint.changes else "is not"
+    ending = (
+        f"set by the story's structure, not by this brief: {ENDINGS[blueprint.ending]}, "
+        f"and the protagonist {change} changed by the end."
+    )
+    return DecodingBrief.model_validate(brief.model_dump() | {"structure_ending": ending})
+
+
 class DecodedParams(ContinuityParams):
     # Relative to the working directory the run starts in.
     blueprint: str
@@ -195,6 +221,8 @@ class Decoded(Continuity):
     @override
     def plan(self, ctx: StoryContext) -> ContinuityPlan:
         blueprint = self.blueprint()
+        # The rest of the story's steps, writing and repair included, see this brief too.
+        ctx.brief = decoding_brief(ctx.brief, blueprint)
         notes = describe(blueprint)
         ctx.keep("blueprint.sbf", render(blueprint))
         ctx.keep("blueprint.md", notes + "\n")
