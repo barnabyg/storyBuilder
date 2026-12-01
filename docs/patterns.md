@@ -83,4 +83,38 @@ definitions and written stories are reused at no cost.
 
 ## Result
 
-Pending.
+**The rulebook**, from 25 definitions costing US$1.54. Nearly all the stories open calm
+with a setup scene (24 of 25), hold back at least one fact (25 of 25), have a main
+reversal (24 of 25) and a major reveal in the last fifth (24 of 25). In most, the first
+turn comes by a quarter of the way through, the climax and the tension peak come from
+about 72% onwards, tension eases at least once before the peak, and planted details run
+at 2.5 to 6.2 per 1,000 words and pay off a third to a half of the story later. Half end
+ironically; 3 of 25 end as hoped.
+
+**The pilot**, on 1 December 2026, judged by AI (gpt-6.2-sol, `judge_coherence` v1, both
+orders). Stories: run `20261201T130206Z-pattern-pilot-dev-v1-6be84d`; judging: run
+`20261201T140624Z-pattern-pilot-judges-15668c`, batch seed 2101.
+
+| Version | Wins |
+| --- | --- |
+| Pattern-based (`patterned`) | 7 |
+| Current Story Builder (`continuity`) | 0 |
+| Tie | 3 |
+
+All 20 stories finished within the length tolerance. Each of the three ties is the judge
+preferring whichever story it read first, so it could not separate those pairs; the
+pattern-based version lost none. Stage 2's richer AI-invented structure won 6 of 10 on
+the same briefs, lost 1 and tied 3, then won 7 of 20 on the held-out briefs.
+
+**Chance of passing.** Under the standing rule, 7 wins of 10 give a **39%** chance of 15
+wins of 20 on held-out briefs: below the 50% needed to register the full test on the
+rule alone. That decision goes to the owner.
+
+**Cost.** About US$7.60 of the US$20 approved: definitions and the answer key about
+US$1.70, the pattern-based stories about US$5.55 over two capped runs (the current
+version's stories came from the cache), and judging US$0.34. The pattern-based version
+costs about US$0.54 a story at list price, against US$0.43 for the current version.
+
+A full test on the 20 held-out briefs with Stage 2's seed would reuse Stage 2's
+current-version stories from the cache, so it would pay only for 20 pattern-based stories
+and the judging: about US$12.
