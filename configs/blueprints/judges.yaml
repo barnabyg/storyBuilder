@@ -1,5 +1,5 @@
 # Blueprint trial (issue 118): the validated AI judge (docs/review.md) on batch
-# blueprint-decode-dev-2 (and -dev for version 1), current Story Builder against stories decoded from The
+# blueprint-decode-dev-3 (-dev and -dev-2 for versions 1 and 2), current Story Builder against stories decoded from The
 # Interlopers' blueprint. Reported only: two pairs are too few for a gate.
 #
 #   uv run nde run configs/blueprints/judges.yaml
@@ -21,7 +21,7 @@ providers:
     timeout_s: 300
 
 judges:
-  batch: blueprint-decode-dev-2
+  batch: blueprint-decode-dev-3
   batches_dir: ../../batches
   modes: [pairwise]
   pairwise_prompt: {template: judge_coherence, version: 1}

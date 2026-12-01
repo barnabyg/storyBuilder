@@ -3,12 +3,13 @@
 # docs/blueprints.md. Briefs 03 and 08 are the development briefs whose endings are a
 # twist, like The Interlopers'. Version 2 (1 December 2026): the blueprint owns the
 # ending, and no prompt sees the brief's own. Version 1 was the first round trip.
+# Version 3: the decoding notes also explain the ending and mark the twist's reveal.
 #
 # Seed 2100 matches the earlier continuity configs, so the continuity stories come from
 # the response cache. Prices are the standard rates on
 # https://developers.openai.com/api/docs/pricing, checked 30 October 2026. Each run stays
 # under US$3 (AGENTS.md); when one stops at its budget, run it again.
-name: blueprint-decode-dev-v2
+name: blueprint-decode-dev-v3
 seed: 2100
 prompts_dir: ../../prompts
 providers:
