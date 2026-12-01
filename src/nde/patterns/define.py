@@ -142,8 +142,21 @@ def run(loaded: LoadedDefine, options: DefineOptions) -> DefineReport:
     )
     gateway = gateway_for(loaded, options)
     analyst = Analyst(config.analyst, template, config.seed, config.max_repairs)
+    try:
+        return _define_all(gateway, analyst, manifest.stories, (raw_dir, out_dir))
+    finally:
+        gateway.close()
+
+
+def _define_all(
+    gateway: Gateway,
+    analyst: Analyst,
+    sources: list[PatternSource],
+    folders: tuple[Path, Path],
+) -> DefineReport:
+    raw_dir, out_dir = folders
     report = DefineReport([], [], {})
-    for source in manifest.stories:
+    for source in sources:
         folder = out_dir / source.id
         if (folder / DEFINITION).is_file():
             report.skipped.append(source.id)

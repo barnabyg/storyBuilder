@@ -27,7 +27,7 @@ from pydantic import BaseModel, ConfigDict
 
 from nde.patterns.structure import Positions, StructuralDefinition
 
-EVIDENCE = Path("docs/evidence/g-schema-2026-10-27/evidence.zip")
+EVIDENCE = Path(__file__).resolve().parents[3] / "docs/evidence/g-schema-2026-10-27/evidence.zip"
 # Registered before the first run, 1 December 2026.
 BREAK_TOLERANCE = 0.05
 SPAN_SLACK = 0.03

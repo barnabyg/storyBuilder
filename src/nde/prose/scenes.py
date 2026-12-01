@@ -37,6 +37,8 @@ class SceneSpec(BaseModel):
     beats: list[str] = Field(min_length=1)
     # Anything else the planner wants the prose to realise, as plain text.
     notes: str | None = None
+    # This scene's length in words; None shares the story's length equally.
+    words: int | None = Field(default=None, ge=1)
 
 
 def scene_step(index: int) -> str:
@@ -82,7 +84,7 @@ def write_scenes(
             "scene_number": str(index + 1),
             "scene_count": str(len(scenes)),
             "scene": render_scene(scene),
-            "scene_words": str(scene_words),
+            "scene_words": str(scene.words or scene_words),
         }
         text = ctx.complete(Step(scene_step(index), PROSE_ROLE, prompt, variables), seed=seed)
         ctx.keep(f"{scene_step(index)}.md", text)

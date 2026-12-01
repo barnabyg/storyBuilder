@@ -8,17 +8,20 @@ from pathlib import Path
 
 from nde.files import write_text_lf
 from nde.llm.cache import DEFAULT_CACHE_PATH
+from nde.llm.gateway import Gateway, Prompt
 from nde.llm.ledger import DEFAULT_LEDGER_PATH, BudgetExceededError
 from nde.llm.structured import StructuredOutputError
-from nde.patterns import answer_key, define
+from nde.patterns import answer_key, define, rules
 from nde.patterns.sources import (
     DEFAULT_MANIFEST,
     DEFAULT_RAW_DIR,
     SourceError,
     fetch,
     read_manifest,
+    story_paragraphs,
 )
-from nde.runs.config import ConfigError
+from nde.patterns.structure import StructuralDefinition
+from nde.runs.config import ConfigError, PromptRef
 from nde.runs.prompts import load_template
 
 KEY_REPORT = "answer-key.md"
@@ -40,6 +43,9 @@ def configure(parser: argparse.ArgumentParser) -> None:
     key = sub.add_parser("answer-key", help="check definitions against the approved breakdowns")
     _call_options(key)
     key.add_argument("--out", type=Path, required=True, help="where to save the check")
+    analyse = sub.add_parser("analyse", help="turn the definitions into a rulebook")
+    _call_options(analyse)
+    analyse.add_argument("--out", type=Path, required=True, help="where to save the rulebook")
 
 
 def _options(args: argparse.Namespace) -> define.DefineOptions:
@@ -59,17 +65,12 @@ def _define(args: argparse.Namespace) -> int:
     return 0 if not result.failed and not result.stopped else 1
 
 
-def _answer_key(args: argparse.Namespace) -> int:
-    loaded = define.load(args.config)
-    config = loaded.config
-    template = load_template(
-        loaded.resolve(config.prompts_dir), config.prompt.template, config.prompt.version
-    )
-    analyst = define.Analyst(config.analyst, template, config.seed, config.max_repairs)
-    gateway = define.gateway_for(loaded, _options(args))
+def _key_checks(
+    gateway: Gateway, analyst: define.Analyst, out: Path
+) -> list[answer_key.StoryCheck]:
     checks: list[answer_key.StoryCheck] = []
     for story in answer_key.load_key():
-        folder = args.out / story.id
+        folder = out / story.id
         if (folder / define.DEFINITION).is_file():
             definition = define.read_definition(folder)
         else:
@@ -78,7 +79,23 @@ def _answer_key(args: argparse.Namespace) -> int:
             )
             define.save(folder, None, definition, records)
         checks.append(answer_key.check(story, definition))
+    return checks
+
+
+def _answer_key(args: argparse.Namespace) -> int:
+    loaded = define.load(args.config)
+    config = loaded.config
+    template = load_template(
+        loaded.resolve(config.prompts_dir), config.prompt.template, config.prompt.version
+    )
+    analyst = define.Analyst(config.analyst, template, config.seed, config.max_repairs)
+    gateway = define.gateway_for(loaded, _options(args))
+    try:
+        checks = _key_checks(gateway, analyst, args.out)
+    finally:
+        gateway.close()
     result = answer_key.decide(checks)
+
     text = answer_key.report(result)
     write_text_lf(
         args.out / KEY_RESULT, json.dumps(result.model_dump(mode="json"), indent=2) + "\n"
@@ -89,6 +106,54 @@ def _answer_key(args: argparse.Namespace) -> int:
     return 0 if result.passed else 1
 
 
+OBSERVATIONS = PromptRef(template="pattern_observations", version=1)
+
+
+def _analyse(args: argparse.Namespace) -> int:
+    loaded = define.load(args.config)
+    config = loaded.config
+    manifest = read_manifest(loaded.resolve(config.manifest))
+    raw_dir, out_dir = loaded.resolve(config.raw_dir), loaded.resolve(config.out_dir)
+    definitions: dict[str, StructuralDefinition] = {}
+    measures: list[rules.Measures] = []
+    for source in manifest.stories:
+        folder = out_dir / source.id
+        if not (folder / define.DEFINITION).is_file():
+            print(f"nde patterns: {source.id} has no definition yet", file=sys.stderr)
+            return 2
+        definition = define.read_definition(folder)
+        definitions[source.id] = definition
+        measures.append(rules.measure(source.id, definition, story_paragraphs(source, raw_dir)))
+    rulebook = rules.build(measures)
+    template = load_template(
+        loaded.resolve(config.prompts_dir), OBSERVATIONS.template, OBSERVATIONS.version
+    )
+    prompt = Prompt(
+        template.name,
+        template.version,
+        template.render(
+            {"count": str(len(measures)), "definitions": rules.compact(definitions, measures)}
+        ),
+    )
+    gateway = define.gateway_for(loaded, _options(args))
+    try:
+        found = gateway.structured(
+            config.analyst,
+            prompt,
+            rules.Observations,
+            seed=config.seed,
+            max_repairs=config.max_repairs,
+        )
+    finally:
+        gateway.close()
+    rulebook = rules.with_observations(rulebook, found.value)
+    rules.save(rulebook, args.out)
+    cost = sum(completion.cost_usd for completion in found.attempts)
+    print(rules.render(rulebook))
+    print(f"saved to {args.out}; observation call cost US${cost:.4f}")
+    return 0
+
+
 def run(args: argparse.Namespace) -> int:
     try:
         if args.patterns_command == "fetch":
@@ -97,6 +162,8 @@ def run(args: argparse.Namespace) -> int:
             return 0
         if args.patterns_command == "define":
             return _define(args)
+        if args.patterns_command == "analyse":
+            return _analyse(args)
         return _answer_key(args)
     except (ConfigError, SourceError, OSError) as error:
         print(f"nde patterns: {error}", file=sys.stderr)

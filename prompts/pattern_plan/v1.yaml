@@ -1,0 +1,26 @@
+system: >-
+  You are a story planner who cares about continuity. You answer with a single
+  JSON object and no other text.
+user: >-
+  Plan a short story of about $target_words words from this brief.
+
+
+  $brief
+
+
+  The story must follow this structure, scene for scene:
+
+
+  $skeleton
+
+
+  Give the story a title, a sheet for every named person, and exactly one
+  planned scene for each scene of the structure, in the same order. Make the
+  sheets first and plan the scenes from them. Each planned scene must make its
+  structural scene concrete for this brief: its function, its movement in
+  tension, the details it plants or pays off, and the facts that come out in it.
+  Each person enters the story once, in a planned way, so that the reader knows
+  who they are; nobody may arrive only because the plot needs them. For each
+  scene, give a one-sentence summary and two to five beats: the concrete events
+  of the scene, in order. Fill every field as its description says, with plain
+  concrete facts.
