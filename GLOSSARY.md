@@ -40,7 +40,8 @@ _Avoid_: Building, rendering, generating from a blueprint
 
 **Brief**:
 A story idea that supplies the content for a new story: its premise, main characters and
-target length. Decoding takes a blueprint and a brief.
+target length. Decoding takes a blueprint and a brief; the blueprint sets all the
+structure, the ending included, and the brief only the content.
 _Avoid_: Story idea, prompt, premise
 
 **Round trip**:
