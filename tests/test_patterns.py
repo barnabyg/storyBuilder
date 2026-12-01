@@ -24,7 +24,7 @@ RAW = (
 )
 
 
-def _manifest(tmp_path: Path, raw: str = RAW, **changes: Any) -> Path:
+def manifest_file(tmp_path: Path, raw: str = RAW, **changes: Any) -> Path:
     folder = tmp_path / "raw"
     folder.mkdir(exist_ok=True)
     (folder / "pg7.txt").write_text(raw, encoding="utf-8", newline="\n")
@@ -47,7 +47,7 @@ def _manifest(tmp_path: Path, raw: str = RAW, **changes: Any) -> Path:
 
 
 def test_a_story_is_its_line_range_unwrapped_without_its_heading(tmp_path: Path) -> None:
-    [source] = read_manifest(_manifest(tmp_path)).stories
+    [source] = read_manifest(manifest_file(tmp_path)).stories
 
     assert story_paragraphs(source, tmp_path / "raw") == [
         "First line of the first paragraph.",
@@ -56,7 +56,7 @@ def test_a_story_is_its_line_range_unwrapped_without_its_heading(tmp_path: Path)
 
 
 def test_a_changed_source_file_is_refused(tmp_path: Path) -> None:
-    [source] = read_manifest(_manifest(tmp_path, sha256="0" * 64)).stories
+    [source] = read_manifest(manifest_file(tmp_path, sha256="0" * 64)).stories
 
     with pytest.raises(SourceError, match="SHA-256"):
         story_paragraphs(source, tmp_path / "raw")
@@ -299,8 +299,8 @@ def test_the_answer_key_passes_only_when_every_measure_meets_its_bar() -> None:
     assert not answer_key.decide([check(6, 7, 4)]).passed
 
 
-def _define_config(tmp_path: Path, base_url: str, per_run: float = 1.0) -> Path:
-    manifest = _manifest(tmp_path)
+def define_config(tmp_path: Path, base_url: str, per_run: float = 1.0) -> Path:
+    manifest = manifest_file(tmp_path)
     config: dict[str, Any] = {
         "seed": 1,
         "prompts_dir": str(Path(__file__).resolve().parents[1] / "prompts"),
@@ -318,7 +318,7 @@ def _define_config(tmp_path: Path, base_url: str, per_run: float = 1.0) -> Path:
     return path
 
 
-def _tiny_definition() -> dict[str, Any]:
+def tiny_definition() -> dict[str, Any]:
     return definition(
         main_reversal_paragraph=None,
         climax_paragraph=2,
@@ -335,8 +335,8 @@ def test_define_saves_each_definition_and_skips_it_next_time(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.setenv("FAKE_API_KEY", "test-key")
-    fake_llm.default = lambda _body: completion(json.dumps(_tiny_definition()))
-    config = _define_config(tmp_path, fake_llm.base_url)
+    fake_llm.default = lambda _body: completion(json.dumps(tiny_definition()))
+    config = define_config(tmp_path, fake_llm.base_url)
     args = ["patterns", "define", str(config), "--cache", str(tmp_path / "c.sqlite")]
     args += ["--ledger", str(tmp_path / "l.sqlite")]
 

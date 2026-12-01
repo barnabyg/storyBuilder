@@ -1,0 +1,234 @@
+"""Decoding: writing a new story from a blueprint and a brief.
+
+1. **Describe.** Code turns the blueprint into plain structural notes, scene by scene:
+   each scene's role, share of the length and tension, and the markers inside it with
+   where in the scene they fall. The notes carry no content, because the blueprint has
+   none.
+2. **Fill.** The planner turns the notes and the brief into a continuity plan, with one
+   planned scene for each scene of the blueprint. This reuses the pattern pilot's fill
+   prompt, `pattern_plan` v1.
+3. **Write.** Story Builder's writer writes each scene with its notes and its share of
+   the brief's length as its word target. The continuity checks and repair follow.
+"""
+
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Self, override
+
+from pydantic import Field, JsonValue
+
+from nde.blueprints import codebook as cb
+from nde.blueprints.blueprint import (
+    Blueprint,
+    BlueprintError,
+    EntryMarker,
+    Marker,
+    PayoffMarker,
+    PlantMarker,
+    PointMarker,
+    RevealMarker,
+    SceneMarker,
+    parse,
+    render,
+)
+from nde.continuity.pipeline import SCENE_PROMPT, Continuity, ContinuityParams
+from nde.continuity.plan import ContinuityPlan, continuity_plan_model, scene_specs
+from nde.prose.scenes import SceneSpec, write_scenes
+from nde.runs.config import ConfigError, PromptRef
+from nde.stories.baseline_a import BRIEF_VARIABLES, brief_variables
+from nde.stories.pipeline import Step, StoryContext, TemplateNeed
+
+FILL_STEP = "plan"
+ROLES = {code: name.replace("_", " ") for name, code in cb.SCENE_ROLES.items()}
+VIEWPOINTS = {code: name.replace("_", " ") for name, code in cb.VIEWPOINTS.items()}
+ENDINGS = {code: name.replace("_", " ") for name, code in cb.ENDINGS.items()}
+JUMPS = {code: name.replace("_", " ") for name, code in cb.TIME_JUMPS.items()}
+PEOPLE = {code: name for name, code in cb.CHARACTER_ROLES.items()}
+PAYOFFS = {
+    "F": "fulfilled: it does what it promised",
+    "R": "reversed: it turns out the opposite of what it seemed",
+    "I": "ironic: it comes true in a way that mocks what it seemed to promise",
+}
+
+
+def person(code: str) -> str:
+    if code == cb.READER:
+        return "the reader"
+    if code == cb.UNKNOWN:
+        return "someone in the story"
+    return f"{code} ({PEOPLE[code[0]]})"
+
+
+def where(scene: SceneMarker, at: int) -> str:
+    """Where a position falls inside its scene, in words."""
+    share = (at - scene.start) / (scene.end - scene.start)
+    for limit, words in ((0.15, "at the start"), (0.4, "early"), (0.65, "midway"), (0.9, "late")):
+        if share < limit:
+            return words
+    return "at the end"
+
+
+def _payoff_scene(blueprint: Blueprint, link: int) -> int:
+    return next(
+        blueprint.scene_at(m.at)
+        for m in blueprint.markers
+        if isinstance(m, PayoffMarker) and m.link == link
+    )
+
+
+def _note(blueprint: Blueprint, marker: Marker) -> str:
+    text = ""
+    match marker:
+        case EntryMarker():
+            text = f"{person(marker.who)} first appears."
+        case RevealMarker():
+            text = f"A fact comes out to {person(marker.who)}"
+            text += ", held back until now" if marker.held else ""
+            text += "; it changes how the story is understood." if marker.major else "."
+        case PlantMarker():
+            text = (
+                f"Plant detail #{marker.link} without drawing attention to it; it pays off "
+                f"in scene {_payoff_scene(blueprint, marker.link)}."
+            )
+        case PayoffMarker():
+            text = f"Pay off detail #{marker.link}, {PAYOFFS[marker.kind]}."
+        case PointMarker(code="MR"):
+            text = "The story's main reversal."
+        case PointMarker():
+            text = "The climax: the point of greatest intensity."
+        case SceneMarker():
+            pass
+    return text
+
+
+def scene_lines(blueprint: Blueprint, number: int) -> list[str]:
+    """One scene's structural notes."""
+    scene = blueprint.scenes()[number - 1]
+    lines = [
+        f"Scene {number}: {ROLES[scene.role]}, from {scene.start / cb.SCALE:.0%} for "
+        f"{(scene.end - scene.start) / cb.SCALE:.0%} of the story, tension {scene.tension_start} "
+        f"to {scene.tension_end} on a scale of 0 to 4."
+    ]
+    if scene.jump != "J0":
+        lines.append(f"  Story time skipped before it: {JUMPS[scene.jump]}.")
+    lines += [
+        f"  {where(scene, m.at).capitalize()}: {_note(blueprint, m)}"
+        for m in blueprint.markers
+        if not isinstance(m, SceneMarker) and blueprint.scene_at(m.at) == number
+    ]
+    return lines
+
+
+def describe(blueprint: Blueprint) -> str:
+    """The whole blueprint as plain structural notes, for the planner."""
+    people = sorted(
+        {m.who for m in blueprint.markers if isinstance(m, EntryMarker)},
+        key=lambda c: ("PALO".index(c[0]), int(c[1:])),
+    )
+    lines = [
+        f"Viewpoint: {VIEWPOINTS[blueprint.viewpoint]}. Ending: {ENDINGS[blueprint.ending]}. "
+        + (
+            "The protagonist is changed by the end."
+            if blueprint.changes
+            else "The protagonist is not changed by the end."
+        ),
+        "People, by role: " + ", ".join(person(code) for code in people) + ". Each code is "
+        "one person or group. Match each to someone in the brief where the brief has them, "
+        "and invent the rest to suit the brief.",
+        "Details are numbered #1, #2 and so on; each is planted once and paid off once.",
+    ]
+    for number in range(1, len(blueprint.scenes()) + 1):
+        lines += scene_lines(blueprint, number)
+    return "\n".join(lines)
+
+
+class DecodedParams(ContinuityParams):
+    # Relative to the working directory the run starts in.
+    blueprint: str
+    fill_prompt: PromptRef = Field(
+        default_factory=lambda: PromptRef(template="pattern_plan", version=1)
+    )
+
+
+class DecodedPlan(ContinuityPlan):
+    blueprint: Blueprint
+
+    @classmethod
+    def join(cls, plan: ContinuityPlan, blueprint: Blueprint) -> "DecodedPlan":
+        return cls.model_validate(
+            plan.model_dump(mode="json") | {"blueprint": blueprint.model_dump(mode="json")}
+        )
+
+
+class Decoded(Continuity):
+    def __init__(self, params: DecodedParams) -> None:
+        super().__init__(params)
+        self.decoded = params
+        self._blueprint: Blueprint | None = None
+
+    @classmethod
+    @override
+    def from_params(cls, raw: Mapping[str, JsonValue]) -> Self:
+        return cls(DecodedParams.model_validate(raw))
+
+    @override
+    def check_inputs(self) -> None:
+        self.blueprint()
+
+    def blueprint(self) -> Blueprint:
+        if self._blueprint is None:
+            path = Path(self.decoded.blueprint)
+            try:
+                self._blueprint = parse(path.read_text(encoding="utf-8"))
+            except (OSError, BlueprintError) as error:
+                raise ConfigError(f"cannot read the blueprint {path}: {error}") from error
+        return self._blueprint
+
+    @override
+    def templates(self) -> list[TemplateNeed]:
+        return [
+            *super().templates(),
+            TemplateNeed(self.decoded.fill_prompt, BRIEF_VARIABLES | {"skeleton"}),
+        ]
+
+    @override
+    def plan(self, ctx: StoryContext) -> ContinuityPlan:
+        blueprint = self.blueprint()
+        notes = describe(blueprint)
+        ctx.keep("blueprint.sbf", render(blueprint))
+        ctx.keep("blueprint.md", notes + "\n")
+        count = len(blueprint.scenes())
+        fill = Step(
+            FILL_STEP,
+            "planner",
+            self.decoded.fill_prompt,
+            brief_variables(ctx.brief) | {"skeleton": notes},
+        )
+        base = ctx.structured(fill, continuity_plan_model(count, count), seed=ctx.seed)
+        plan = base.model_dump(mode="json")
+        ctx.keep("plan.json", json.dumps(plan, indent=2) + "\n")
+        ctx.keep("character-sheets.json", json.dumps(plan["characters"], indent=2) + "\n")
+        return DecodedPlan.join(base, blueprint)
+
+    @override
+    def write(self, ctx: StoryContext, plan: ContinuityPlan, *, seed: int) -> str:
+        if not isinstance(plan, DecodedPlan):
+            raise TypeError("the decoded pipeline writes from a decoded plan")
+        blueprint = plan.blueprint
+        target = ctx.brief.target_words
+        specs = [
+            SceneSpec(
+                summary=spec.summary,
+                beats=spec.beats,
+                notes=f"The structure this scene must carry:\n"
+                f"{chr(10).join(scene_lines(blueprint, number))}\n"
+                "Show this through events and speech; never name the structure in the prose."
+                f"\n\n{spec.notes or ''}",
+                words=max(1, round(target * (scene.end - scene.start) / cb.SCALE)),
+            )
+            for number, (spec, scene) in enumerate(
+                zip(scene_specs(plan), blueprint.scenes(), strict=True), 1
+            )
+        ]
+        return write_scenes(ctx, specs, seed=seed, prompt=SCENE_PROMPT)
