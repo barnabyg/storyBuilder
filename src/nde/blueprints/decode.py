@@ -96,7 +96,7 @@ def ending_line(blueprint: Blueprint) -> str:
     return f"{ENDINGS[blueprint.ending]}: {MEANINGS[blueprint.ending]}."
 
 
-def _note(blueprint: Blueprint, marker: Marker) -> str:
+def _note(blueprint: Blueprint, marker: Marker, *, explain: bool = True) -> str:
     text = ""
     match marker:
         case EntryMarker():
@@ -105,7 +105,7 @@ def _note(blueprint: Blueprint, marker: Marker) -> str:
             text = f"A fact comes out to {person(marker.who)}"
             text += ", held back until now" if marker.held else ""
             text += "; it changes how the story is understood." if marker.major else "."
-            if marker is twist(blueprint):
+            if explain and marker is twist(blueprint):
                 text += " This is the twist the ending turns on."
         case PlantMarker():
             text = (
@@ -123,8 +123,8 @@ def _note(blueprint: Blueprint, marker: Marker) -> str:
     return text
 
 
-def scene_lines(blueprint: Blueprint, number: int) -> list[str]:
-    """One scene's structural notes."""
+def scene_lines(blueprint: Blueprint, number: int, *, explain: bool = True) -> list[str]:
+    """One scene's structural notes; without `explain`, as version 2 wrote them."""
     scene = blueprint.scenes()[number - 1]
     lines = [
         f"Scene {number}: {ROLES[scene.role]}, from {scene.start / cb.SCALE:.0%} for "
@@ -134,21 +134,26 @@ def scene_lines(blueprint: Blueprint, number: int) -> list[str]:
     if scene.jump != "J0":
         lines.append(f"  Story time skipped before it: {JUMPS[scene.jump]}.")
     lines += [
-        f"  {where(scene, m.at).capitalize()}: {_note(blueprint, m)}"
+        f"  {where(scene, m.at).capitalize()}: {_note(blueprint, m, explain=explain)}"
         for m in blueprint.markers
         if not isinstance(m, SceneMarker) and blueprint.scene_at(m.at) == number
     ]
     return lines
 
 
-def describe(blueprint: Blueprint) -> str:
-    """The whole blueprint as plain structural notes, for the planner."""
+def describe(blueprint: Blueprint, *, explain: bool = True) -> str:
+    """The whole blueprint as plain structural notes, for the planner.
+
+    Without `explain` the notes are version 2's: the ending by name only, and no twist
+    mark.
+    """
+    ending = ending_line(blueprint) if explain else f"{ENDINGS[blueprint.ending]}."
     people = sorted(
         {m.who for m in blueprint.markers if isinstance(m, EntryMarker)},
         key=lambda c: ("PALO".index(c[0]), int(c[1:])),
     )
     lines = [
-        f"Viewpoint: {VIEWPOINTS[blueprint.viewpoint]}. Ending: {ending_line(blueprint)} "
+        f"Viewpoint: {VIEWPOINTS[blueprint.viewpoint]}. Ending: {ending} "
         + (
             "The protagonist is changed by the end."
             if blueprint.changes
@@ -160,7 +165,7 @@ def describe(blueprint: Blueprint) -> str:
         "Details are numbered #1, #2 and so on; each is planted once and paid off once.",
     ]
     for number in range(1, len(blueprint.scenes()) + 1):
-        lines += scene_lines(blueprint, number)
+        lines += scene_lines(blueprint, number, explain=explain)
     return "\n".join(lines)
 
 
@@ -175,11 +180,13 @@ class DecodingBrief(Brief):
         return "\n".join([*lines, f"Ending: {self.structure_ending}"])
 
 
-def decoding_brief(brief: Brief, blueprint: Blueprint) -> DecodingBrief:
+def decoding_brief(brief: Brief, blueprint: Blueprint, *, explain: bool = True) -> DecodingBrief:
     change = "is" if blueprint.changes else "is not"
+    head = "set by the story's structure, not by this brief:"
     ending = (
-        f"set by the story's structure, not by this brief: {ending_line(blueprint)} "
-        f"The protagonist {change} changed by the end."
+        f"{head} {ending_line(blueprint)} The protagonist {change} changed by the end."
+        if explain
+        else f"{head} {ENDINGS[blueprint.ending]}, and the protagonist {change} changed by the end."
     )
     return DecodingBrief.model_validate(brief.model_dump() | {"structure_ending": ending})
 
@@ -190,6 +197,8 @@ class DecodedParams(ContinuityParams):
     fill_prompt: PromptRef = Field(
         default_factory=lambda: PromptRef(template="pattern_plan", version=1)
     )
+    # False reproduces version 2's prompts exactly: no ending meanings and no twist mark.
+    explain_ending: bool = True
 
 
 class DecodedPlan(ContinuityPlan):
@@ -237,8 +246,9 @@ class Decoded(Continuity):
     def plan(self, ctx: StoryContext) -> ContinuityPlan:
         blueprint = self.blueprint()
         # The rest of the story's steps, writing and repair included, see this brief too.
-        ctx.brief = decoding_brief(ctx.brief, blueprint)
-        notes = describe(blueprint)
+        explain = self.decoded.explain_ending
+        ctx.brief = decoding_brief(ctx.brief, blueprint, explain=explain)
+        notes = describe(blueprint, explain=explain)
         ctx.keep("blueprint.sbf", render(blueprint))
         ctx.keep("blueprint.md", notes + "\n")
         count = len(blueprint.scenes())
@@ -259,13 +269,14 @@ class Decoded(Continuity):
         if not isinstance(plan, DecodedPlan):
             raise TypeError("the decoded pipeline writes from a decoded plan")
         blueprint = plan.blueprint
+        explain = self.decoded.explain_ending
         target = ctx.brief.target_words
         specs = [
             SceneSpec(
                 summary=spec.summary,
                 beats=spec.beats,
                 notes=f"The structure this scene must carry:\n"
-                f"{chr(10).join(scene_lines(blueprint, number))}\n"
+                f"{chr(10).join(scene_lines(blueprint, number, explain=explain))}\n"
                 "Show this through events and speech; never name the structure in the prose."
                 f"\n\n{spec.notes or ''}",
                 words=max(1, round(target * (scene.end - scene.start) / cb.SCALE)),

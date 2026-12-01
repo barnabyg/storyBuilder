@@ -218,6 +218,21 @@ def test_a_twist_ending_is_explained_and_its_reveal_marked() -> None:
     assert marked in scene_lines(blueprint, 4)
 
 
+def test_without_explaining_the_ending_the_notes_are_version_2s() -> None:
+    blueprint = encoded(
+        ending="twist",
+        reveals=[
+            {"fact": "a", "learner": "reader", "paragraph": 9, "withheld": True, "major": True}
+        ],
+    )
+
+    notes = describe(blueprint, explain=False)
+
+    assert "Ending: twist. The protagonist is changed by the end." in notes
+    assert "This is the twist" not in notes
+    assert "This is the twist" not in "".join(scene_lines(blueprint, 4, explain=False))
+
+
 def _blueprint_file(tmp_path: Path) -> Path:
     path = tmp_path / "test-story.sbf"
     path.write_text(render(encoded()), encoding="utf-8")
