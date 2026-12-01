@@ -27,6 +27,8 @@ data/*
 !data/README.md
 # The pattern pilot's rulebook: small, derived from committed manifests, read by runs.
 !data/patterns/
+# Blueprints (issue 118): small, content-free, derived from committed manifests.
+!data/blueprints/
 
 # Local LLM response cache, experiment outputs and model checkpoints
 *.sqlite
