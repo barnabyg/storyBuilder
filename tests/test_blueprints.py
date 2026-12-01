@@ -187,13 +187,35 @@ def test_the_planner_notes_describe_structure_without_content() -> None:
 
     notes = describe(blueprint)
 
-    assert "Ending: ironic. The protagonist is changed by the end." in notes
+    assert "Ending: ironic: the answer comes about through the characters' own" in notes
+    assert "The protagonist is changed by the end." in notes
+    assert "This is the twist" not in notes
     assert "Scene 4: climax, from 70% for 20% of the story, tension 2 to 4" in notes
     assert "  At the start: The climax: the point of greatest intensity." in notes
     assert "  Midway: A fact comes out to the reader, held back until now; it changes" in notes
     assert "Plant detail #1 without drawing attention to it; it pays off in scene 4." in notes
     assert "Ann" not in notes
     assert scene_lines(blueprint, 3)[-1] == "  Midway: The story's main reversal."
+
+
+def test_a_twist_ending_is_explained_and_its_reveal_marked() -> None:
+    blueprint = encoded(
+        ending="twist",
+        reveals=[
+            {"fact": "a", "learner": "reader", "paragraph": 5, "withheld": True, "major": True},
+            {"fact": "b", "learner": "reader", "paragraph": 9, "withheld": True, "major": True},
+            {"fact": "c", "learner": "reader", "paragraph": 10, "withheld": False, "major": True},
+        ],
+    )
+
+    notes = describe(blueprint)
+
+    assert "Ending: twist: a revelation held back until the end" in notes
+    assert "irony, not a twist." in notes
+    [marked] = [line for line in notes.splitlines() if "This is the twist" in line]
+    assert marked.startswith("  Midway: A fact comes out to the reader, held back")
+    # The last held-back major reveal, at 800, is in scene 4; the one at 400 is not marked.
+    assert marked in scene_lines(blueprint, 4)
 
 
 def _blueprint_file(tmp_path: Path) -> Path:
@@ -235,7 +257,7 @@ def test_a_decoded_story_follows_its_blueprint_scene_by_scene(
     # The blueprint owns the ending: no prompt sees the brief's own.
     everything = [str(r.body["messages"]) for r in fake_llm.requests]
     assert not [text for text in everything if "The boat is lost" in text]
-    ending = "Ending: set by the story's structure, not by this brief: ironic, and the"
+    ending = "Ending: set by the story's structure, not by this brief: ironic: the answer"
     assert ending in last_user_message(plan_requests[0].body)
     assert ending in scenes[0]
 

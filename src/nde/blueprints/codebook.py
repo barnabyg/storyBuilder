@@ -39,6 +39,25 @@ ENDINGS: Final[dict[Ending, str]] = {
     "twist": "ET",
 }
 
+# What each ending means: how the ending answers the story's central question. Decoding
+# shows these to the planner and writer. Added 1 December 2026, after decoded stories
+# meant for a twist were encoded as ironic; the encoder's prompt does not show them yet.
+ENDING_MEANINGS: Final[dict[Ending, str]] = {
+    "as_hoped": "the central question is answered the way the protagonist hoped",
+    "against_hope": "the central question is answered against what the protagonist hoped",
+    "ironic": (
+        "the answer comes about through the characters' own intentions or actions, in a way "
+        "that mocks what they meant or expected"
+    ),
+    "open": "the story ends before the central question is answered",
+    "twist": (
+        "a revelation held back until the end answers the central question in a way the "
+        "reader did not expect and recasts what came before; it comes from outside what the "
+        "reader was shown, so an outcome the characters bring on themselves is irony, not a "
+        "twist"
+    ),
+}
+
 # Story time skipped before a scene.
 TIME_JUMPS: Final[dict[TimeJump, str]] = {
     "none": "J0",

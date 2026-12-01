@@ -49,6 +49,7 @@ FILL_STEP = "plan"
 ROLES = {code: name.replace("_", " ") for name, code in cb.SCENE_ROLES.items()}
 VIEWPOINTS = {code: name.replace("_", " ") for name, code in cb.VIEWPOINTS.items()}
 ENDINGS = {code: name.replace("_", " ") for name, code in cb.ENDINGS.items()}
+MEANINGS = {code: cb.ENDING_MEANINGS[name] for name, code in cb.ENDINGS.items()}
 JUMPS = {code: name.replace("_", " ") for name, code in cb.TIME_JUMPS.items()}
 PEOPLE = {code: name for name, code in cb.CHARACTER_ROLES.items()}
 PAYOFFS = {
@@ -83,6 +84,18 @@ def _payoff_scene(blueprint: Blueprint, link: int) -> int:
     )
 
 
+def twist(blueprint: Blueprint) -> RevealMarker | None:
+    """The reveal that carries a twist ending: the last major reveal held back until then."""
+    if blueprint.ending != "ET":
+        return None
+    held = [m for m in blueprint.markers if isinstance(m, RevealMarker) and m.held and m.major]
+    return held[-1] if held else None
+
+
+def ending_line(blueprint: Blueprint) -> str:
+    return f"{ENDINGS[blueprint.ending]}: {MEANINGS[blueprint.ending]}."
+
+
 def _note(blueprint: Blueprint, marker: Marker) -> str:
     text = ""
     match marker:
@@ -92,6 +105,8 @@ def _note(blueprint: Blueprint, marker: Marker) -> str:
             text = f"A fact comes out to {person(marker.who)}"
             text += ", held back until now" if marker.held else ""
             text += "; it changes how the story is understood." if marker.major else "."
+            if marker is twist(blueprint):
+                text += " This is the twist the ending turns on."
         case PlantMarker():
             text = (
                 f"Plant detail #{marker.link} without drawing attention to it; it pays off "
@@ -133,7 +148,7 @@ def describe(blueprint: Blueprint) -> str:
         key=lambda c: ("PALO".index(c[0]), int(c[1:])),
     )
     lines = [
-        f"Viewpoint: {VIEWPOINTS[blueprint.viewpoint]}. Ending: {ENDINGS[blueprint.ending]}. "
+        f"Viewpoint: {VIEWPOINTS[blueprint.viewpoint]}. Ending: {ending_line(blueprint)} "
         + (
             "The protagonist is changed by the end."
             if blueprint.changes
@@ -163,8 +178,8 @@ class DecodingBrief(Brief):
 def decoding_brief(brief: Brief, blueprint: Blueprint) -> DecodingBrief:
     change = "is" if blueprint.changes else "is not"
     ending = (
-        f"set by the story's structure, not by this brief: {ENDINGS[blueprint.ending]}, "
-        f"and the protagonist {change} changed by the end."
+        f"set by the story's structure, not by this brief: {ending_line(blueprint)} "
+        f"The protagonist {change} changed by the end."
     )
     return DecodingBrief.model_validate(brief.model_dump() | {"structure_ending": ending})
 
