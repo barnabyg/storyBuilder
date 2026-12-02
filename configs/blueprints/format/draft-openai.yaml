@@ -1,0 +1,33 @@
+# Blueprint format study (issue 118, 2 December 2026): the draft format's encoder (blueprint_draft
+# v1, src/nde/blueprints/draft.py) on the 11 stories of data/manifest.format-study.yaml, to
+# measure which draft fields two model families agree on. See docs/blueprint-format.md.
+#
+# Same model and settings as configs/blueprints/encode-v2.yaml; the run stays under US$3.
+seed: 2600
+prompts_dir: ../../../prompts
+manifest: ../../../data/manifest.format-study.yaml
+raw_dir: ../../../.nde/pattern-sources/raw
+out_dir: ../../../runs/blueprints/format/draft-openai
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+prompt:
+  template: blueprint_draft
+  version: 1
+analyst:
+  provider: openai
+  model: gpt-6.2-sol
+  family: openai
+  params:
+    reasoning_effort: medium
+    max_completion_tokens: 32000
+prices:
+  openai/gpt-6.2-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0
+max_repairs: 2

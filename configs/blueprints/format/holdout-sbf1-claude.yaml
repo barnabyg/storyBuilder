@@ -1,0 +1,37 @@
+# Blueprint format study (issue 118, 2 December 2026): the current encoder (pattern_structure v2) on
+# the 14 held-out stories (data/manifest.format-holdout.yaml), to measure which SBF1 fields two
+# model families agree on. See docs/blueprint-format.md.
+#
+# Same settings as configs/claude/blueprint-encode.yaml. The owner approved spending the
+# remaining Anthropic credit, which expires on 3 December 2026.
+#
+#   source .nde/claude-env.sh
+seed: 2600
+prompts_dir: ../../../prompts
+manifest: ../../../data/manifest.format-holdout.yaml
+raw_dir: ../../../.nde/pattern-sources/raw
+out_dir: ../../../runs/blueprints/format/holdout-sbf1-claude
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 600
+prompt:
+  template: pattern_structure
+  version: 2
+analyst:
+  provider: anthropic
+  model: claude-fable-5-2
+  family: anthropic
+  params:
+    effort: medium
+    max_tokens: 32000
+prices:
+  anthropic/claude-fable-5-2:
+    input_per_mtok: 8.0
+    output_per_mtok: 40.0
+budget:
+  per_run_usd: 8.0
+max_repairs: 2

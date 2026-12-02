@@ -10,7 +10,7 @@ from dataclasses import replace
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from nde.blueprints import roundtrip, turns
+from nde.blueprints import roundtrip, study, turns
 from nde.blueprints.blueprint import (
     ROW_FIELDS,
     Blueprint,
@@ -59,6 +59,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
     trip.add_argument("--seed", type=int, help="encode with this seed instead of the config's")
     trip.add_argument("--cache", type=Path, default=Path(DEFAULT_CACHE_PATH))
     trip.add_argument("--ledger", type=Path, default=Path(DEFAULT_LEDGER_PATH))
+    study.configure_define(
+        sub.add_parser("draft-define", help="encode stories in the draft format")
+    )
+    study.configure_notes(sub.add_parser("draft-notes", help="a story's meaning notes"))
+    study.configure_agree(
+        sub.add_parser("agree", help="how far sets of encodings agree, field by field")
+    )
     check = sub.add_parser("turns", help="ask the AI judge which big turns stories have")
     check.add_argument("config", type=Path, help="the turns config (a definition config)")
     check.add_argument("--blueprint", type=Path, required=True, help="the source blueprint")
@@ -368,12 +375,16 @@ def _spent(out_dir: Path) -> float:
 
 
 def run(args: argparse.Namespace) -> int:
+    commands = {
+        "encode": _encode,
+        "turns": _turns,
+        "draft-define": study.define_drafts,
+        "agree": study.agree,
+        "draft-notes": study.meaning_notes,
+        "roundtrip": _roundtrip,
+    }
     try:
-        if args.blueprints_command == "encode":
-            return _encode(args)
-        if args.blueprints_command == "turns":
-            return _turns(args)
-        return _roundtrip(args)
+        return commands[args.blueprints_command](args)
     except (ConfigError, SourceError, OSError, BlueprintError) as error:
         print(f"nde blueprints: {error}", file=sys.stderr)
         return 2

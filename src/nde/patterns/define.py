@@ -6,11 +6,12 @@ budget cap picks up where it left off. Identical calls come from the response ca
 """
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
-from pydantic import Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from nde.files import write_text_lf
 from nde.llm.cache import ResponseCache
@@ -94,9 +95,24 @@ class Analyst:
     max_repairs: int
 
 
+# A schema for a story with this many paragraphs: `bounded` for structural definitions,
+# or another, such as the draft blueprint format's (nde.blueprints.draft).
+type Schema[T: BaseModel] = Callable[[int], type[T]]
+
+
 def define_one(
     gateway: Gateway, analyst: Analyst, story: tuple[str, str, list[str]]
 ) -> tuple[StructuralDefinition, list[dict[str, object]]]:
+    """One story's structural definition and the records of every call it took."""
+    return define_with(gateway, analyst, story, bounded)
+
+
+def define_with[T: BaseModel](
+    gateway: Gateway,
+    analyst: Analyst,
+    story: tuple[str, str, list[str]],
+    schema: Schema[T],
+) -> tuple[T, list[dict[str, object]]]:
     """One story's definition and the records of every call it took."""
     title, author, paragraphs = story
     prompt = Prompt(
@@ -111,7 +127,7 @@ def define_one(
         result = gateway.structured(
             analyst.binding,
             prompt,
-            bounded(len(paragraphs)),
+            schema(len(paragraphs)),
             seed=analyst.seed,
             max_repairs=analyst.max_repairs,
         )
@@ -133,7 +149,9 @@ class DefineReport:
     stopped: str | None = None
 
 
-def run(loaded: LoadedDefine, options: DefineOptions) -> DefineReport:
+def run(
+    loaded: LoadedDefine, options: DefineOptions, schema: Schema[BaseModel] = bounded
+) -> DefineReport:
     config = loaded.config
     manifest = read_manifest(loaded.resolve(config.manifest))
     raw_dir, out_dir = loaded.resolve(config.raw_dir), loaded.resolve(config.out_dir)
@@ -143,7 +161,7 @@ def run(loaded: LoadedDefine, options: DefineOptions) -> DefineReport:
     gateway = gateway_for(loaded, options)
     analyst = Analyst(config.analyst, template, config.seed, config.max_repairs)
     try:
-        return _define_all(gateway, analyst, manifest.stories, (raw_dir, out_dir))
+        return _define_all(gateway, analyst, manifest.stories, (raw_dir, out_dir), schema)
     finally:
         gateway.close()
 
@@ -153,6 +171,7 @@ def _define_all(
     analyst: Analyst,
     sources: list[PatternSource],
     folders: tuple[Path, Path],
+    schema: Schema[BaseModel],
 ) -> DefineReport:
     raw_dir, out_dir = folders
     report = DefineReport([], [], {})
@@ -162,8 +181,11 @@ def _define_all(
             report.skipped.append(source.id)
             continue
         try:
-            definition, records = define_one(
-                gateway, analyst, (source.title, source.author, story_paragraphs(source, raw_dir))
+            definition, records = define_with(
+                gateway,
+                analyst,
+                (source.title, source.author, story_paragraphs(source, raw_dir)),
+                schema,
             )
         except BudgetExceededError as error:
             report.stopped = str(error)
@@ -179,7 +201,7 @@ def _define_all(
 def save(
     folder: Path,
     source: PatternSource | None,
-    definition: StructuralDefinition,
+    definition: BaseModel,
     records: list[dict[str, object]],
 ) -> None:
     folder.mkdir(parents=True, exist_ok=True)

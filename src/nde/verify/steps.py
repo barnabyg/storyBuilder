@@ -33,6 +33,10 @@ _SECRET_SCAN_EXCLUDES: dict[str, str] = {
     # pattern pilot cuts its stories from. YAML written for exact source identity; review
     # this exception if the manifest gains any field that is not a checksum.
     "data/manifest.patterns.yaml": "pattern pilot source checksums",
+    # The same public checksums, in the blueprint format study's two subsets of that
+    # manifest (copied unchanged); the same review applies.
+    "data/manifest.format-study.yaml": "format study source checksums",
+    "data/manifest.format-holdout.yaml": "format study held-out source checksums",
     # HexHighEntropyString: exact SHA-256 of the synthetic embedded source and
     # evidence spans. JSON cannot carry an inline pragma. Revisit if this fixture
     # gains non-checksum high-entropy fields; source identity is verified in tests.
