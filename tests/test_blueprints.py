@@ -6,8 +6,8 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
+from nde.blueprints import cli, roundtrip, turns
 from nde.blueprints import codebook as cb
-from nde.blueprints import roundtrip, turns
 from nde.blueprints.blueprint import (
     Blueprint,
     BlueprintError,
@@ -352,6 +352,73 @@ def test_encode_then_round_trip_from_the_command_line(
     # The define call; the two repetitions are the same request, so the second is cached;
     # then the source encoded again.
     assert fake_llm.call_count == 3
+
+
+def test_scene_breaks_go_before_each_written_scene_even_after_repairs() -> None:
+    scenes = [
+        ["Ann waits at the gate.", "Rain falls."],
+        ["Ben arrives at noon with the letter.", "He hands it over."],
+        ["That night the house is quiet.", "Ann reads."],
+    ]
+    # A repair reworded the second scene's opening and split a paragraph.
+    story = [
+        "Ann waits at the gate.",
+        "Rain falls.",
+        "Ben arrives at noon with a letter.",
+        "He hands it over.",
+        "That night the house is quiet.",
+        "Ann",
+        "reads.",
+    ]
+
+    marked = cli.scene_marked(story, scenes)
+
+    assert marked == [*story[:2], "* * *", *story[2:4], "* * *", *story[4:]]
+    with pytest.raises(ValueError, match="scene 3's opening is not in the story"):
+        cli.scene_marked(story[:4], scenes)
+
+
+def test_the_round_trip_can_mark_the_written_scene_breaks(
+    tmp_path: Path,
+    fake_llm: FakeOpenAI,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("FAKE_API_KEY", "test-key")
+    fake_llm.default = lambda _body: completion(json.dumps(tiny_definition()))
+    config = define_config(tmp_path, fake_llm.base_url)
+    calls = ["--cache", str(tmp_path / "c.sqlite"), "--ledger", str(tmp_path / "l.sqlite")]
+    assert main(["patterns", "define", str(config), *calls]) == 0
+    assert main(["blueprints", "encode", str(config), "tiny", "--out", str(tmp_path / "bp")]) == 0
+    story = tmp_path / "run/stories/decoded/brief-03/r1"
+    (story / "attempts/1").mkdir(parents=True)
+    (story / "attempts/1/scene-01.md").write_text("First line of the first paragraph.\n", "utf-8")
+    (story / "attempts/1/scene-02.md").write_text("Second one.\n", "utf-8")
+    (story / "story.md").write_text(
+        "# A New Story\n\nFirst line of the first paragraph.\n\nSecond one.\n", "utf-8"
+    )
+    (story / "plan.json").write_text(json.dumps({"title": "A New Story"}), "utf-8")
+
+    def trip(out: str) -> int:
+        return main(
+            [
+                *["blueprints", "roundtrip", str(config)],
+                *["--blueprint", str(tmp_path / "bp/tiny.sbf")],
+                *["--run", str(tmp_path / "run"), "--condition", "decoded"],
+                *["--out", str(tmp_path / out), "--scene-breaks", *calls],
+            ]
+        )
+
+    trip("trip")
+
+    assert (tmp_path / "trip/brief-03/story-with-breaks.md").read_text("utf-8") == (
+        "First line of the first paragraph.\n\n* * *\n\nSecond one.\n"
+    )
+    # The define call, then the decoded story with its break as paragraph 2.
+    assert "[2] * * *\n\n[3] Second one." in last_user_message(fake_llm.requests[1].body)
+    (story / "attempts/1/scene-02.md").write_text("Something else entirely.\n", "utf-8")
+    calls_before = fake_llm.call_count
+    assert trip("trip2") == 2
+    assert fake_llm.call_count == calls_before
 
 
 def test_a_main_reversal_and_a_later_twist_are_kept_as_two_turns() -> None:

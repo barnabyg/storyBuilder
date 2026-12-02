@@ -7,6 +7,7 @@ import json
 import os
 import sys
 from dataclasses import replace
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from nde.blueprints import roundtrip, turns
@@ -50,6 +51,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     trip.add_argument("--run", type=Path, required=True, help="the run with decoded stories")
     trip.add_argument("--condition", required=True, help="the run's decoded condition")
     trip.add_argument("--out", type=Path, required=True, help="where to save the round trip")
+    trip.add_argument(
+        "--scene-breaks",
+        action="store_true",
+        help="mark where each written scene starts before encoding",
+    )
     trip.add_argument("--cache", type=Path, default=Path(DEFAULT_CACHE_PATH))
     trip.add_argument("--ledger", type=Path, default=Path(DEFAULT_LEDGER_PATH))
     check = sub.add_parser("turns", help="ask the AI judge which big turns stories have")
@@ -112,6 +118,64 @@ def story_text_paragraphs(text: str) -> list[str]:
     return [p.strip() for p in text.split("\n\n") if p.strip() and not p.startswith("#")]
 
 
+# Issue 118: decoded stories carry no scene breaks, and the encoder split them into up to
+# five times as many scenes as were written. With `--scene-breaks`, a break line goes
+# before each written scene after the first, found in the finished (repaired) story by
+# its opening paragraph.
+SCENE_BREAK = "* * *"
+MARKED = "story-with-breaks.md"
+# A scene's opening is found if its words match the story within this many words of its
+# start; repairs sometimes reword the first few.
+MAX_OPENING_SKIP = 20
+_STRAIGHT = str.maketrans({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
+
+
+def written_scenes(story: Path) -> list[list[str]]:
+    """The scenes of the story's last writing attempt, as paragraphs."""
+    attempts = sorted(
+        (p for p in (story / "attempts").glob("*") if p.name.isdigit()), key=lambda p: int(p.name)
+    )
+    if not attempts:
+        raise ValueError(f"{story} has no writing attempts")
+    scenes = sorted(attempts[-1].glob("scene-*.md"))
+    return [story_text_paragraphs(p.read_text(encoding="utf-8")) for p in scenes]
+
+
+def _words(paragraphs: list[str]) -> list[str]:
+    return [
+        word.lower().translate(_STRAIGHT) for paragraph in paragraphs for word in paragraph.split()
+    ]
+
+
+def scene_marked(paragraphs: list[str], scenes: list[list[str]]) -> list[str]:
+    """`paragraphs` with a scene-break line before each written scene after the first.
+
+    Repairs reword, join and split paragraphs, so the scenes are aligned with the story
+    word by word. A break goes before the paragraph holding a scene's first word.
+    """
+    story = _words(paragraphs)
+    paragraph_of = [n for n, p in enumerate(paragraphs) for _ in p.split()]
+    written = [_words(scene) for scene in scenes]
+    all_written = [word for scene in written for word in scene]
+    blocks = SequenceMatcher(None, all_written, story, autojunk=False).get_matching_blocks()
+    starts: list[int] = []
+    offset = 0
+    for number, scene in enumerate(written, start=1):
+        if number > 1:
+            block = next((b for b in blocks if b.size and b.a + b.size > offset), None)
+            if block is None or block.a - offset > MAX_OPENING_SKIP:
+                raise ValueError(f"scene {number}'s opening is not in the story")
+            start = paragraph_of[block.b + max(0, offset - block.a)]
+            if start <= (starts[-1] if starts else 0):
+                raise ValueError(f"scene {number} starts inside the scene before it")
+            starts.append(start)
+        offset += len(scene)
+    marked = list(paragraphs)
+    for start in reversed(starts):
+        marked.insert(start, SCENE_BREAK)
+    return marked
+
+
 def _encode_again(
     gateway: Gateway,
     analyst: define.Analyst,
@@ -138,20 +202,31 @@ def _roundtrip(args: argparse.Namespace) -> int:
     if not stories:
         print(f"nde blueprints: no {args.condition} stories in {args.run}", file=sys.stderr)
         return 2
+    texts: list[tuple[str, str, list[str]]] = []
+    for path in stories:
+        # The first repetition keeps the brief's bare name; later ones add theirs.
+        rep = path.parent.name
+        brief = path.parents[1].name + ("" if rep == "r1" else f"-{rep}")
+        plan = json.loads((path.parent / "plan.json").read_text(encoding="utf-8"))
+        paragraphs = story_text_paragraphs(path.read_text(encoding="utf-8"))
+        if args.scene_breaks:
+            try:
+                paragraphs = scene_marked(paragraphs, written_scenes(path.parent))
+            except ValueError as error:
+                print(f"nde blueprints: {brief}: {error}", file=sys.stderr)
+                return 2
+            (args.out / brief).mkdir(parents=True, exist_ok=True)
+            write_text_lf(args.out / brief / MARKED, "\n\n".join(paragraphs) + "\n")
+        texts.append((brief, plan["title"], paragraphs))
     gateway = define.gateway_for(
         loaded, define.DefineOptions(dict(os.environ), args.cache, args.ledger)
     )
     comparisons: list[roundtrip.Comparison] = []
     decoded: list[roundtrip.Comparison] = []
     try:
-        for path in stories:
-            # The first repetition keeps the brief's bare name; later ones add theirs.
-            rep = path.parent.name
-            brief = path.parents[1].name + ("" if rep == "r1" else f"-{rep}")
-            plan = json.loads((path.parent / "plan.json").read_text(encoding="utf-8"))
-            paragraphs = story_text_paragraphs(path.read_text(encoding="utf-8"))
+        for brief, title, paragraphs in texts:
             definition = _encode_again(
-                gateway, analyst, (plan["title"], "unknown", paragraphs), args.out / brief
+                gateway, analyst, (title, "unknown", paragraphs), args.out / brief
             )
             name = f"{args.condition}-{brief}"
             new = from_definition(definition, paragraphs, source=name, encoder=encoder)
