@@ -1,0 +1,287 @@
+# Stage 2b pattern pilot (issue 115): 25 well-regarded public-domain short stories whose
+# structure is analysed. Each text is lines start_line+1 to end_line-1 (1-based, after
+# LF normalisation) of the source file, whose raw bytes must match sha256. start_line is
+# the story's heading, or the line before the story where an epigraph comes first.
+# Sources were fetched from the official Project Gutenberg mirror on 1 December 2026,
+# while gutenberg.org was down for maintenance.
+#
+# The three G-schema stories (data/manifest.gschema-20261027.yaml) and their authors
+# (Bierce, O. Henry, Stockton) are excluded: they are the answer key for checking the
+# structural definitions, and that manifest protects them from tuning cohorts.
+
+stories:
+- id: tell-tale-heart
+  title: "The Tell-Tale Heart"
+  author: Edgar Allan Poe
+  published: 1843
+  kind: horror
+  ebook: 2148
+  source: https://gutenberg.pglaf.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1843
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e
+  start_line: 9279
+  end_line: 9488
+- id: cask-of-amontillado
+  title: "The Cask of Amontillado"
+  author: Edgar Allan Poe
+  published: 1846
+  kind: revenge
+  ebook: 2148
+  source: https://gutenberg.pglaf.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1846
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e
+  start_line: 4888
+  end_line: 5228
+- id: yellow-wallpaper
+  title: "The Yellow Wallpaper"
+  author: Charlotte Perkins Gilman
+  published: 1892
+  kind: psychological
+  ebook: 1952
+  source: https://gutenberg.pglaf.org/cache/epub/1952/pg1952.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1892
+  sha256: 20c7788eeae2fe3a0efd51a1f08b6723366a4be0778d65db219149a3522651d4
+  start_line: 32
+  end_line: 877
+- id: desirees-baby
+  title: "Désirée's Baby"
+  author: Kate Chopin
+  published: 1893
+  kind: tragedy
+  ebook: 46650
+  source: https://gutenberg.pglaf.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1893
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1
+  start_line: 3301
+  end_line: 3548
+- id: beyond-the-bayou
+  title: "Beyond the Bayou"
+  author: Kate Chopin
+  published: 1893
+  kind: quiet literary
+  ebook: 46650
+  source: https://gutenberg.pglaf.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1893
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1
+  start_line: 2232
+  end_line: 2510
+- id: diamond-necklace
+  title: "The Diamond Necklace"
+  author: Guy de Maupassant
+  published: 1884
+  kind: twist
+  ebook: 3090
+  source: https://gutenberg.pglaf.org/cache/epub/3090/pg3090.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1884
+  sha256: 4749cdd03298a4b504efa904ee1842be16b55ba54c7cb263104357782d96cc53
+  start_line: 18541
+  end_line: 18951
+- id: piece-of-string
+  title: "The Piece of String"
+  author: Guy de Maupassant
+  published: 1883
+  kind: social tragedy
+  ebook: 3090
+  source: https://gutenberg.pglaf.org/cache/epub/3090/pg3090.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1883
+  sha256: 4749cdd03298a4b504efa904ee1842be16b55ba54c7cb263104357782d96cc53
+  start_line: 40202
+  end_line: 40518
+- id: the-bet
+  title: "The Bet"
+  author: Anton Chekhov
+  published: 1889
+  kind: moral fable
+  ebook: 55283
+  source: https://gutenberg.pglaf.org/cache/epub/55283/pg55283.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1889
+  sha256: 7f46ed4a590c1b37ba965a4cea6ec3e344382e1b3abe044d04f96896337c4ac9
+  start_line: 92
+  end_line: 378
+- id: lady-with-the-dog
+  title: "The Lady with the Dog"
+  author: Anton Chekhov
+  published: 1899
+  kind: romance
+  ebook: 13415
+  source: https://gutenberg.pglaf.org/cache/epub/13415/pg13415.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1899
+  sha256: 79eb6eeed77023b08bea36499bd1ac60ec6d84852b59714bb0b88cee21992a27
+  start_line: 71
+  end_line: 782
+- id: to-build-a-fire
+  title: "To Build a Fire"
+  author: Jack London
+  published: 1908
+  kind: survival
+  ebook: 2429
+  source: https://gutenberg.pglaf.org/cache/epub/2429/pg2429.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1908
+  sha256: 1ffdf4b6e733fca15f7c4c57c409a6db4eb33129e8ff9a8f3dcc2867836b8c7d
+  start_line: 1086
+  end_line: 1681
+- id: monkeys-paw
+  title: "The Monkey's Paw"
+  author: W. W. Jacobs
+  published: 1902
+  kind: supernatural
+  ebook: 12133
+  source: https://gutenberg.pglaf.org/cache/epub/12133/pg12133.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1902
+  sha256: 165535a7cf5c4b5e80f04ea5f9e503ca15ca229081925b698e488c02545bf022
+  start_line: 643
+  end_line: 1178
+- id: lady-of-the-barge
+  title: "The Lady of the Barge"
+  author: W. W. Jacobs
+  published: 1902
+  kind: comedy
+  ebook: 12133
+  source: https://gutenberg.pglaf.org/cache/epub/12133/pg12133.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1902
+  sha256: 165535a7cf5c4b5e80f04ea5f9e503ca15ca229081925b698e488c02545bf022
+  start_line: 77
+  end_line: 643
+- id: open-window
+  title: "The Open Window"
+  author: Saki
+  published: 1914
+  kind: comic twist
+  ebook: 269
+  source: https://gutenberg.pglaf.org/cache/epub/269/pg269.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587
+  start_line: 1256
+  end_line: 1400
+- id: sredni-vashtar
+  title: "Sredni Vashtar"
+  author: Saki
+  published: 1911
+  kind: dark comedy
+  ebook: 3688
+  source: https://gutenberg.pglaf.org/cache/epub/3688/pg3688.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1911
+  sha256: fdcfd2a238a8667549492119a94715d0f64bacc46812252ea2b116deca1bf50a
+  start_line: 1858
+  end_line: 2042
+- id: interlopers
+  title: "The Interlopers"
+  author: Saki
+  published: 1919
+  kind: ironic tragedy
+  ebook: 1477
+  source: https://gutenberg.pglaf.org/cache/epub/1477/pg1477.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1919
+  sha256: 06ffef218f648c669deffea8c9c1af037d5865ee64973070d178bb6fcf52103f
+  start_line: 2856
+  end_line: 3084
+- id: araby
+  title: "Araby"
+  author: James Joyce
+  published: 1914
+  kind: coming of age
+  ebook: 2814
+  source: https://gutenberg.pglaf.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c
+  start_line: 725
+  end_line: 962
+- id: eveline
+  title: "Eveline"
+  author: James Joyce
+  published: 1914
+  kind: quiet literary
+  ebook: 2814
+  source: https://gutenberg.pglaf.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c
+  start_line: 962
+  end_line: 1147
+- id: garden-party
+  title: "The Garden Party"
+  author: Katherine Mansfield
+  published: 1922
+  kind: coming of age
+  ebook: 1429
+  source: https://gutenberg.pglaf.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1922
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79
+  start_line: 1661
+  end_line: 2364
+- id: miss-brill
+  title: "Miss Brill"
+  author: Katherine Mansfield
+  published: 1920
+  kind: quiet literary
+  ebook: 1429
+  source: https://gutenberg.pglaf.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1920
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79
+  start_line: 5108
+  end_line: 5296
+- id: the-voyage
+  title: "The Voyage"
+  author: Katherine Mansfield
+  published: 1921
+  kind: quiet literary
+  ebook: 1429
+  source: https://gutenberg.pglaf.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1921
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79
+  start_line: 4736
+  end_line: 5108
+- id: young-goodman-brown
+  title: "Young Goodman Brown"
+  author: Nathaniel Hawthorne
+  published: 1835
+  kind: allegory
+  ebook: 512
+  source: https://gutenberg.pglaf.org/cache/epub/512/pg512.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1835
+  sha256: d9a0cc1df0c41f87ffe61076e23383a4223369105223318542dca83914b156d4
+  start_line: 2249
+  end_line: 2788
+- id: bride-yellow-sky
+  title: "The Bride Comes to Yellow Sky"
+  author: Stephen Crane
+  published: 1898
+  kind: western comedy
+  ebook: 45524
+  source: https://gutenberg.pglaf.org/cache/epub/45524/pg45524.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1898
+  sha256: 0ebacd153c0ed8e37227d5a41e01da7cee5723ed50b29a15da9e824161793840
+  start_line: 1903
+  end_line: 2421
+- id: hands
+  title: "Hands"
+  author: Sherwood Anderson
+  published: 1919
+  kind: character study
+  ebook: 416
+  source: https://gutenberg.pglaf.org/cache/epub/416/pg416.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1919
+  sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc
+  start_line: 514
+  end_line: 742
+- id: the-lagoon
+  title: "The Lagoon"
+  author: Joseph Conrad
+  published: 1897
+  kind: adventure tragedy
+  ebook: 1202
+  source: https://gutenberg.pglaf.org/1/2/0/1202/1202-0.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1897
+  sha256: 904504c83d0241ae3b9e5663cfab01cf7f68f92a5dd763f70db063d4ad78dbcc
+  start_line: 5630
+  end_line: 6157
+- id: rikki-tikki-tavi
+  title: "Rikki-Tikki-Tavi"
+  author: Rudyard Kipling
+  published: 1894
+  kind: adventure
+  ebook: 236
+  source: https://gutenberg.pglaf.org/cache/epub/236/pg236.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1894
+  sha256: 571353c4c69d127020fb16cd6a566f1d80101bc0fc3cf2b0c2ea5678bf4c769f
+  start_line: 3307
+  end_line: 3908

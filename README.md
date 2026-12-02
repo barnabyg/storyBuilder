@@ -56,7 +56,8 @@ Benchmark briefs (format, drafting, freezing) are described in
 [docs/briefs.md](docs/briefs.md), and the rubric in [docs/rubric.md](docs/rubric.md).
 Blind evaluation (batches, the reader and reports) is described in
 [docs/evaluation.md](docs/evaluation.md), and the Phase 1 instrument check in
-[docs/instrument-check.md](docs/instrument-check.md).
+[docs/instrument-check.md](docs/instrument-check.md). A one-day trial of Claude models as
+judge and writer is in [docs/claude-trial.md](docs/claude-trial.md).
 
 ## Archived diffusion and corpus code
 

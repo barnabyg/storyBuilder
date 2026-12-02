@@ -1,0 +1,48 @@
+# Claude credit trial (2 December 2026): the Stage 2 thesis-test pairs (batch
+# stage2-layered-20261130, docs/stage2.md) judged again by Claude, an exploratory check of
+# the registered result, which stands. Only counts once this judge has passed the
+# planted-damage check (configs/claude/review-judges-damage.yaml). The owner approved
+# spending up to US$90 of Anthropic credit that expires on 3 December 2026.
+#
+#   source .nde/claude-env.sh   # the key, from the machine environment
+#   nde run configs/claude/stage2-judges.yaml
+#   nde review compare stage2-layered-20261130 --judge anthropic/claude-fable-5-2
+#
+# The judge is from another family than the writer (gpt-6.1-sol). Same prompt and rules
+# as the registered OpenAI judge.
+#
+# Price: Anthropic's list price for claude-fable-5-2, checked 2 December 2026: $8 input
+# and $40 output per million tokens; thinking bills as output.
+name: claude-stage2-judges
+seed: 2400
+prompts_dir: ../../prompts
+
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 600
+
+judges:
+  batch: stage2-layered-20261130
+  batches_dir: ../../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  min_families: 1   # one judge per run
+  panel:
+    - provider: anthropic
+      model: claude-fable-5-2
+      family: anthropic
+      params: {effort: high, max_tokens: 16000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  anthropic/claude-fable-5-2: {input_per_mtok: 8.00, output_per_mtok: 40.00}
+
+budget:
+  # 20 pairs x 2 orders = 40 calls.
+  per_run_usd: 8.00

@@ -34,6 +34,20 @@ def _planted_damage(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
     return PlantedDamage.from_params(raw)
 
 
+def _patterned(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
+    # Imported on use, like the continuity pipeline it extends.
+    from nde.patterns.pipeline import Patterned  # noqa: PLC0415
+
+    return Patterned.from_params(raw)
+
+
+def _decoded(raw: Mapping[str, JsonValue]) -> Pipeline[Any]:
+    # Imported on use, like the continuity pipeline it extends.
+    from nde.blueprints.decode import Decoded  # noqa: PLC0415
+
+    return Decoded.from_params(raw)
+
+
 PIPELINES: dict[str, PipelineFactory] = {
     "baseline_a": BaselineA.from_params,
     "baseline_b": BaselineB.from_params,
@@ -42,5 +56,7 @@ PIPELINES: dict[str, PipelineFactory] = {
     "continuity": _continuity,
     "layered": _layered,
     "planted_damage": _planted_damage,
+    "patterned": _patterned,
+    "decoded": _decoded,
     "baseline_b_scrambled": BaselineBScrambled.from_params,
 }

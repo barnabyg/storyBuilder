@@ -1,0 +1,69 @@
+# Blueprint trial (issue 118): run-to-run variation of version 2 of the decoded pipeline,
+# which names the ending without explaining it and does not mark the twist
+# (notes: 2). Four times per brief, to compare with version 3's repeats in
+# configs/blueprints/decode-repeats.yaml. Repetition 1 is the same request as version 2's
+# story, so it comes from the response cache. See docs/blueprints.md.
+#
+# Prices are the standard rates on https://developers.openai.com/api/docs/pricing,
+# checked 30 October 2026. Each run stays under US$3 (AGENTS.md); when one stops at its
+# budget, run it again, and the stories already written come from the cache.
+name: blueprint-decode-repeats-v2
+seed: 2100
+prompts_dir: ../../prompts
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+    retry:
+      max_retries: 1
+      base_delay_s: 1
+      max_delay_s: 10
+roles:
+  planner:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+  prose:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 12000
+  critic:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+stories:
+  briefs_dir: ../../benchmark
+  briefs:
+    split: dev
+    ids:
+    - brief-03
+    - brief-08
+  repeat: 4
+  length:
+    tolerance: 0.1
+    max_attempts: 4
+  conditions:
+  - name: decoded
+    pipeline: decoded
+    params:
+      blueprint: data/blueprints/interlopers.sbf
+      notes: 2
+structured:
+  max_repairs: 3
+prices:
+  openai/gpt-6.1-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0

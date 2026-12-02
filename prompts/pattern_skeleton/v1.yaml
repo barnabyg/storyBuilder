@@ -1,0 +1,30 @@
+system: >-
+  You are a story architect. You design the structure of a short story before
+  any of its content, following patterns measured in well-regarded stories. You
+  answer with a single JSON object and no other text.
+user: >-
+  A short story of about $target_words words will be written from this brief.
+
+
+  $brief
+
+
+  These are structural patterns measured across well-regarded published short
+  stories, each with how many of the stories follow it:
+
+
+  $rules
+
+
+  Design the story's structure as $min_scenes to $max_scenes scenes. Follow the
+  measured patterns closely, especially the common ones, and choose an ending
+  that fits the brief's ending constraint. For each scene give its function, its
+  share of the story's length (the shares add up to 1), its tension at start and
+  end from 0 calm to 4 extreme, what it must do, which roles first appear in it,
+  and what comes out in it. Give the setups that pay off later as S1, S2 and so
+  on, with the scenes that plant and pay them off. Name the scenes of the main
+  reversal and the climax.
+
+
+  Keep the structure free of content: describe what each part must do and what
+  kind of detail or fact it involves, not the brief's names, objects or events.

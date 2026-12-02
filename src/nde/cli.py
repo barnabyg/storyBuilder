@@ -18,6 +18,7 @@ from nde import (
     tiers,
 )
 from nde.annotations import cli as annotation_cli
+from nde.blueprints import cli as blueprints_cli
 from nde.continuity import cli as continuity_cli
 from nde.corpus import provenance
 from nde.env import load_dotenv
@@ -28,6 +29,7 @@ from nde.gui import cli as gui_cli
 from nde.llm.cache import DEFAULT_CACHE_PATH
 from nde.llm.ledger import DEFAULT_LEDGER_PATH
 from nde.narrative import cli as narrative_cli
+from nde.patterns import cli as patterns_cli
 from nde.runs import prompts
 from nde.runs.config import ConfigError
 from nde.runs.records import read_manifest
@@ -88,6 +90,8 @@ def build_parser() -> argparse.ArgumentParser:
     for name, configure, description in (
         ("gd-report", gd_report.configure, "report a closed registered G-D batch"),
         ("review", review.configure, "check the AI reviewer on planted damage and past scores"),
+        ("patterns", patterns_cli.configure, "structure from well-regarded stories (issue 115)"),
+        ("blueprints", blueprints_cli.configure, "encode and decode story blueprints (issue 118)"),
         ("gd", gd_cli.configure, "registered D-versus-C gate workflow"),
         ("control-report", controllability.configure, "report plan-only structural edit evidence"),
         ("diversity-report", diversity.configure, "compare structures across seeds"),
@@ -291,6 +295,8 @@ def _briefs(args: argparse.Namespace) -> int:
 _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
     "gd-report": gd_report.run,
     "review": review.run,
+    "patterns": patterns_cli.run,
+    "blueprints": blueprints_cli.run,
     "gd": gd_cli.run,
     "control-report": controllability.run,
     "diversity-report": diversity.run,

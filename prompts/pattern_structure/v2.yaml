@@ -1,0 +1,41 @@
+system: >-
+  You are a careful literary analyst who maps the structure of published short
+  stories. You record only what the text shows, cite paragraph numbers, and
+  answer with a single JSON object and no other text.
+user: |-
+  This is the short story "$title" by $author, with numbered paragraphs:
+
+  $story
+
+  Map its structure, not its wording.
+
+  - Scenes: divide the story into its scenes, in order. A new scene starts where
+    the time, place or main action changes. Give each scene's first paragraph,
+    its main function in the story, a one-sentence summary, how tense it is at
+    its start and at its end from 0 (calm) to 4 (extreme), and how much story
+    time is skipped before it.
+  - Characters: everyone who acts or speaks, their role, and the paragraph where
+    they first appear.
+  - Reveals: every fact that matters when it comes out, who learns it ("reader"
+    if only the reader does), the paragraph, whether the story deliberately held
+    it back until then, and whether it changes how the whole story is understood.
+  - Setups: details planted early that pay off later, with both paragraphs, and
+    whether the payoff fulfils, reverses or ironically twists what was planted.
+  - The central question, the viewpoint, how the ending answers the question,
+    whether the protagonist is changed, the paragraph of the main reversal (or
+    null if there is none) and the paragraph of the climax.
+
+  For how the ending answers the central question, choose exactly one:
+  - "as_hoped": the central question is answered the way the protagonist
+    hoped.
+  - "against_hope": the central question is answered against what the
+    protagonist hoped.
+  - "ironic": the answer comes about through the characters' own intentions or
+    actions, in a way that mocks what they meant or expected.
+  - "open": the story ends before the central question is answered.
+  - "twist": a revelation held back until the end answers the central question
+    in a way the reader did not expect and recasts what came before; it comes
+    from outside what the reader was shown, so an outcome the characters bring
+    on themselves is irony, not a twist.
+
+  Judge tension from the text, not from what you know of the story's reputation.

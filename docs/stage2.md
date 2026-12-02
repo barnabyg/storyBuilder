@@ -38,12 +38,15 @@ judged by AI, at their extra cost. It would not be a reader-rated result.
 uv run nde run configs/stage2-layered.yaml
 uv run nde eval batch stage2-layered-20261130 --seed 2503 --from runs/<last run> continuity --from runs/<last run> layered
 uv run nde run configs/stage2-judges.yaml
-uv run nde review compare stage2-layered-20261130 --protocol benchmark/prereg/stage2-layered-20261130.json
+uv run nde review compare stage2-layered-20261130 --protocol benchmark/prereg/stage2-layered-20261130.json --judge openai/gpt-6.2-sol
 ```
 
 Each story run is capped at US$3. When one stops at its cap, run it again: stories already
 written come from the response cache at no cost. Use the last run once it has all 40
 stories.
+
+The batch also holds a Claude judge's verdicts from the [Claude credit trial](claude-trial.md),
+so the compare command names the registered judge.
 
 ## Result
 

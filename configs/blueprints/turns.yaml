@@ -1,0 +1,42 @@
+# Blueprint trial (issue 118): the turns check. The AI judge reads each decoded story
+# from the version 2, 3 and 4 repeats, and The Interlopers itself, and says whether it
+# has a mid-story reversal and what kind of ending it has, with the codebook's ending
+# meanings. It shows whether the decoded stories lack the blueprint's two turns or the
+# encoder misses them. The verdict rule is fixed in src/nde/blueprints/turns.py.
+#
+#   nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns --set v2 <run> runs/blueprints/roundtrip-repeats-v2 --set v3 ... --set v4 ...
+#
+# The judge is gpt-6.2-sol at high reasoning effort, the validated judge (docs/review.md).
+# It is also the encoder's model, at medium effort with another prompt, so it is a second
+# reading, not an independent one. Price:
+# https://developers.openai.com/api/docs/models/gpt-6.2-sol, checked 29 November 2026.
+# Each run stays under US$3; run it again after a budget stop and saved answers are kept.
+seed: 2700
+prompts_dir: ../../prompts
+manifest: ../../data/manifest.patterns.yaml
+raw_dir: ../../.nde/pattern-sources/raw
+# Not used by the turns check; required by the definition config it shares.
+out_dir: ../../runs/patterns/definitions
+prompt:
+  template: blueprint_turns
+  version: 1
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+analyst:
+  provider: openai
+  model: gpt-6.2-sol
+  family: openai
+  params:
+    reasoning_effort: high
+    max_completion_tokens: 16000
+prices:
+  openai/gpt-6.2-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0
+max_repairs: 2

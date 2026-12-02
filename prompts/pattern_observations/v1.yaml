@@ -1,0 +1,21 @@
+system: >-
+  You are a careful literary analyst comparing the structure of well-regarded
+  short stories. You answer with a single JSON object and no other text.
+user: |-
+  These are structural definitions of $count well-regarded short stories. Each
+  gives the story's length, ending, viewpoint, where its climax falls, its
+  central question, and its scenes in order, each with its function, its tension
+  from start to end on a scale of 0 to 4, and a one-sentence summary.
+
+  $definitions
+
+  Code has already measured where turns, reversals, climaxes and tension peaks
+  fall, how often tension eases, when characters enter, and how far planted
+  details are from their payoffs. Look for other structural patterns these
+  stories share: how they open, how scenes follow one another, how the central
+  question is posed and answered, how the ending relates to the opening, and how
+  information is held back. Describe structure, never subject matter or style.
+
+  Give up to 12 rules, each in one plain sentence that a writer could follow,
+  with the ids of exactly the stories that follow it. Include a rule only if
+  most of the stories follow it.

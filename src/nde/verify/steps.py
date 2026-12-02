@@ -29,6 +29,10 @@ _SECRET_SCAN_EXCLUDES: dict[str, str] = {
     # into the owner's G-schema packet. Preserve those exact manifest bytes;
     # review this exception if the manifest is regenerated or its fields change.
     "data/manifest.gschema-20261027.yaml": "immutable gold source checksums",
+    # Hex High Entropy String: the public SHA-256 of each Project Gutenberg source file the
+    # pattern pilot cuts its stories from. YAML written for exact source identity; review
+    # this exception if the manifest gains any field that is not a checksum.
+    "data/manifest.patterns.yaml": "pattern pilot source checksums",
     # HexHighEntropyString: exact SHA-256 of the synthetic embedded source and
     # evidence spans. JSON cannot carry an inline pragma. Revisit if this fixture
     # gains non-checksum high-entropy fields; source identity is verified in tests.

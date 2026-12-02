@@ -1,0 +1,57 @@
+# Claude credit trial (2 December 2026): gpt-6.1-sol against claude-fable-5-2 as the
+# writer of current Story Builder, on the 10 development briefs (batch
+# claude-writers-fable-dev). Two judges from the two families; a writer wins a pair only
+# when both judges prefer it in both reading orders, so neither judge's taste for its own
+# family decides a pair. The owner approved spending up to US$90 of Anthropic credit that
+# expires on 3 December 2026.
+#
+#   source .nde/claude-env.sh   # the Anthropic key, from the machine environment
+#   nde run configs/claude/writers-fable-judges.yaml
+#   nde review compare claude-writers-fable-dev
+#
+# Prices: claude-fable-5-2 $8 input and $40 output per million tokens (Anthropic, checked
+# 2 December 2026); gpt-6.2-sol $2 and $10 (OpenAI, checked 29 November 2026).
+name: claude-writers-fable-judges
+seed: 2400
+prompts_dir: ../../prompts
+
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 600
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 300
+
+judges:
+  batch: claude-writers-fable-dev
+  batches_dir: ../../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  min_families: 2
+  allow_generator_families: true  # each judge shares a family with one writer; both must agree
+  panel:
+    - provider: anthropic
+      model: claude-fable-5-2
+      family: anthropic
+      params: {effort: high, max_tokens: 16000}
+    - provider: openai
+      model: gpt-6.2-sol
+      family: openai
+      params: {reasoning_effort: high, max_completion_tokens: 16000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  anthropic/claude-fable-5-2: {input_per_mtok: 8.00, output_per_mtok: 40.00}
+  openai/gpt-6.2-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+
+budget:
+  # 10 pairs x 2 orders x 2 judges = 40 calls.
+  per_run_usd: 3.00  # AGENTS.md: runs with OpenAI calls stay at US$3 or less; rerun if it stops

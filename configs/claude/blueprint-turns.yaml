@@ -1,0 +1,38 @@
+# Claude credit trial (2 December 2026): the blueprint turns check (configs/blueprints/turns.yaml)
+# with Claude as the judge, an independent reading beside the gpt-6.2-sol one. The owner approved spending up to
+# US$90 of Anthropic credit that expires on 3 December 2026.
+#
+#   source .nde/claude-env.sh   # the key, from the machine environment
+#   nde blueprints turns configs/claude/blueprint-turns.yaml ... (docs/blueprints.md)
+#
+# Price: Anthropic's list price for claude-fable-5-2, checked 2 December 2026: $8 input
+# and $40 output per million tokens; thinking bills as output.
+seed: 2700
+prompts_dir: ../../prompts
+manifest: ../../data/manifest.patterns.yaml
+raw_dir: ../../.nde/pattern-sources/raw
+out_dir: ../../runs/patterns/definitions
+prompt:
+  template: blueprint_turns
+  version: 1
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 600
+analyst:
+  provider: anthropic
+  model: claude-fable-5-2
+  family: anthropic
+  params:
+    effort: high
+    max_tokens: 16000
+prices:
+  anthropic/claude-fable-5-2:
+    input_per_mtok: 8.0
+    output_per_mtok: 40.0
+budget:
+  per_run_usd: 6.0
+max_repairs: 2
