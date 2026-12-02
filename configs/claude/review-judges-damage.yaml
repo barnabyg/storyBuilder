@@ -1,0 +1,46 @@
+# Claude credit trial (2 December 2026): a Claude judge on the planted-damage batch
+# review-damage-dev, the check gpt-6.2-sol passed in Stage 1b (docs/review.md). The owner
+# approved spending up to US$90 of Anthropic credit that expires on 3 December 2026.
+#
+#   source .nde/claude-env.sh   # the key, from the machine environment
+#   nde run configs/claude/review-judges-damage.yaml
+#   nde review damage-report review-damage-dev --judge anthropic/claude-fable-5-2
+#
+# The judge is from another family than the writer (gpt-6.1-sol), so no family rule is
+# waived. Same prompt and rules as the OpenAI judge.
+#
+# Price: Anthropic's list price for claude-fable-5-2, checked 2 December 2026: $8 input
+# and $40 output per million tokens; thinking bills as output.
+name: claude-review-judges-damage
+seed: 2400
+prompts_dir: ../../prompts
+
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 600
+
+judges:
+  batch: review-damage-dev
+  batches_dir: ../../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  min_families: 1   # one judge per run
+  panel:
+    - provider: anthropic
+      model: claude-fable-5-2
+      family: anthropic
+      params: {effort: high, max_tokens: 16000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  anthropic/claude-fable-5-2: {input_per_mtok: 8.00, output_per_mtok: 40.00}
+
+budget:
+  # 69 pairs x 2 orders = 138 calls.
+  per_run_usd: 15.00

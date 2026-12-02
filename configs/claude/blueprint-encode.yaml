@@ -1,0 +1,38 @@
+# Claude credit trial (2 December 2026): the blueprint encoder (pattern_structure v2, as in
+# configs/blueprints/encode-v2.yaml) with Claude, to re-code decoded stories independently. The owner approved spending up to
+# US$90 of Anthropic credit that expires on 3 December 2026.
+#
+#   source .nde/claude-env.sh   # the key, from the machine environment
+#   nde blueprints roundtrip configs/claude/blueprint-encode.yaml ... --scene-breaks
+#
+# Price: Anthropic's list price for claude-fable-5-2, checked 2 December 2026: $8 input
+# and $40 output per million tokens; thinking bills as output.
+seed: 2600
+prompts_dir: ../../prompts
+manifest: ../../data/manifest.patterns.yaml
+raw_dir: ../../.nde/pattern-sources/raw
+out_dir: ../../runs/blueprints/definitions-claude
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 600
+prompt:
+  template: pattern_structure
+  version: 2
+analyst:
+  provider: anthropic
+  model: claude-fable-5-2
+  family: anthropic
+  params:
+    effort: medium
+    max_tokens: 32000
+prices:
+  anthropic/claude-fable-5-2:
+    input_per_mtok: 8.0
+    output_per_mtok: 40.0
+budget:
+  per_run_usd: 8.0
+max_repairs: 2
