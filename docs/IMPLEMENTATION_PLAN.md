@@ -2,7 +2,7 @@
 
 **Status:** Working plan v3; tooling through Phase 7 implemented; G-schema passed; G1 and its retest did not pass; diffusion track stopped; separate continuity approach accepted by the owner
 **Created:** 18 October 2026
-**Updated:** 30 November 2026, recording the reopened thesis test's result and the owner's pattern pilot
+**Updated:** 2 December 2026, recording the pattern pilot, blueprints and the Claude trial
 **Source:** [Narrative_Diffusion_Writing_Engine_Proposal.md](../Narrative_Diffusion_Writing_Engine_Proposal.md)
 
 ## Current position
@@ -63,10 +63,24 @@
   D7, the trained-model track is closed and the frozen diffusion and corpus code is
   archived. See [Stage 2](stage2.md). Those layers were invented by the AI, not taken
   from successful stories, so the proposal's core premise is still untested.
-- **The pattern pilot is next (30 November 2026):** the owner organised a pilot that
-  takes structural definitions from 20–30 well-regarded public-domain stories, derives a
-  rulebook, and writes new stories to a structure that follows it. See
-  [Stage 2b](original-intent-plan.md#stage-2b-the-pattern-pilot) and [issue 115](https://github.com/barnabyg/storyBuilder/issues/115).
+- **The pattern pilot (1 December 2026):** a rulebook from 25 well-regarded
+  public-domain stories, and new stories written to a structure that follows it. Judged
+  by AI on the 10 development briefs, the pattern-based version won 7 pairs, lost none
+  and tied 3. That gives a 39% chance of passing a full test, below the 50% the standing
+  rule needs, so the full test waits for the owner's decision. See
+  [the pattern pilot](patterns.md).
+- **Blueprints (1–2 December 2026):** a coded, content-free record of a story's
+  structure (codebook SBF1), encoded from *The Interlopers* and decoded into new stories
+  with a round trip. See [blueprints](blueprints.md). A
+  [format study](blueprint-format.md) found that a small core of the blueprint decodes
+  into more coherent stories than the full one, but cores borrowed from four other
+  stories lost to current Story Builder in 8 of 10 pairs. All judged by AI.
+- **A Claude trial (2 December 2026):** Claude passed the planted-damage check as a
+  judge, and `claude-fable-5-2` as the writer won 3 pairs against `gpt-6.1-sol` with no
+  losses. See [the Claude trial](claude-trial.md).
+- **Next, a free local model:** [issue 122](https://github.com/barnabyg/storyBuilder/issues/122)
+  sets up a local model on KoboldCpp and calibrates it as a judge and encoder, so that
+  bulk analysis no longer needs paid credit.
 
 | Phase | Implementation status on `main` | Implementation issues | Operating guide |
 | --- | --- | --- | --- |

@@ -118,3 +118,6 @@ costs about US$0.54 a story at list price, against US$0.43 for the current versi
 A full test on the 20 held-out briefs with Stage 2's seed would reuse Stage 2's
 current-version stories from the cache, so it would pay only for 20 pattern-based stories
 and the judging: about US$12.
+
+**What followed.** The owner asked for [blueprints](blueprints.md): a coded record of one
+story's structure, encoded and decoded, as a step towards encoding many stories.

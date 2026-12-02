@@ -71,9 +71,12 @@ modules stay, because the calibration stories, G-schema evidence and the C and D
 planners use them.
 
 Stage 2 tested structure the AI invented by itself, not structure taken from successful
-stories, so the proposal's core premise is still untested. The owner's
-[pattern pilot](docs/original-intent-plan.md#stage-2b-the-pattern-pilot) ([issue 115](https://github.com/barnabyg/storyBuilder/issues/115))
-tests it, and may restore parts of the archived corpus code.
+stories. The owner's [pattern pilot](docs/patterns.md) then wrote stories to a rulebook
+drawn from 25 well-regarded stories: judged by AI, they won 7 of 10 pairs against
+current Story Builder, with no losses. A full test on held-out briefs waits for the
+owner's decision. [Blueprints](docs/blueprints.md) followed: a coded record of one
+story's structure, decoded into new stories, and a
+[study of the blueprint format](docs/blueprint-format.md).
 
 ## Verification
 
