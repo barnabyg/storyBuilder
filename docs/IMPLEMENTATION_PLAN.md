@@ -2,7 +2,7 @@
 
 **Status:** Working plan v3; tooling through Phase 7 implemented; G-schema passed; G1 and its retest did not pass; diffusion track stopped; separate continuity approach accepted by the owner
 **Created:** 18 October 2026
-**Updated:** 30 November 2026, recording the reopened thesis test's result
+**Updated:** 30 November 2026, recording the reopened thesis test's result and the owner's pattern pilot
 **Source:** [Narrative_Diffusion_Writing_Engine_Proposal.md](../Narrative_Diffusion_Writing_Engine_Proposal.md)
 
 ## Current position
@@ -60,8 +60,13 @@
 - **The reopened thesis test did not pass (30 November 2026):** on 20 held-out briefs,
   the validated AI judge preferred layered plans in 7 pairs, the continuity stories in 7,
   and found 6 ties, against 15 layered wins required. Under the owner's decisions D6 and
-  D7, diffusion is closed and the frozen diffusion and corpus code is to be archived. See
-  [Stage 2](stage2.md).
+  D7, the trained-model track is closed and the frozen diffusion and corpus code is
+  archived. See [Stage 2](stage2.md). Those layers were invented by the AI, not taken
+  from successful stories, so the proposal's core premise is still untested.
+- **The pattern pilot is next (30 November 2026):** the owner organised a pilot that
+  takes structural definitions from 20–30 well-regarded public-domain stories, derives a
+  rulebook, and writes new stories to a structure that follows it. See
+  [Stage 2b](original-intent-plan.md#stage-2b-the-pattern-pilot) and [issue 115](https://github.com/barnabyg/storyBuilder/issues/115).
 
 | Phase | Implementation status on `main` | Implementation issues | Operating guide |
 | --- | --- | --- | --- |

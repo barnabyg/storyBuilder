@@ -70,6 +70,11 @@ which also holds its documentation. The corpus provenance, records and exemplar-
 modules stay, because the calibration stories, G-schema evidence and the C and D
 planners use them.
 
+Stage 2 tested structure the AI invented by itself, not structure taken from successful
+stories, so the proposal's core premise is still untested. The owner's
+[pattern pilot](docs/original-intent-plan.md#stage-2b-the-pattern-pilot) ([issue 115](https://github.com/barnabyg/storyBuilder/issues/115))
+tests it, and may restore parts of the archived corpus code.
+
 ## Verification
 
 One canonical, non-mutating command runs every gate in order:
