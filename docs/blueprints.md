@@ -104,10 +104,12 @@ uv run nde review compare blueprint-decode-dev
 uv run nde run configs/blueprints/decode-repeats.yaml
 uv run nde run configs/blueprints/decode-repeats-v2.yaml
 uv run nde run configs/blueprints/decode-repeats-v4.yaml
+uv run nde run configs/blueprints/decode-repeats-v5.yaml
 uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-enc2
 uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-breaks --scene-breaks
 uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-breaks-s2610 --scene-breaks --seed 2610
 uv run nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns --set v2 runs/<v2 run> runs/blueprints/roundtrip-repeats-v2 --set v3 runs/<v3 run> runs/blueprints/roundtrip-repeats --set v4 runs/<v4 run> runs/blueprints/roundtrip-repeats-v4
+uv run nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns-v5 --set v4 runs/<v4 run> runs/blueprints/roundtrip-repeats-v4-breaks --set v5 runs/<v5 run> runs/blueprints/roundtrip-repeats-v5-breaks
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
 
@@ -504,3 +506,36 @@ again was a twist every time.
   on noise.
 
 The two extra encodings cost US$0.88. The blueprint trial has cost US$19.05 in all.
+
+### Version 5: the central question
+
+Version 5 of the notes adds one line for a twist ending: the central question is the one
+the twist answers, and the story is not built around trouble the protagonist causes by
+their own mistake. Config `configs/blueprints/decode-repeats-v5.yaml`, same seed as
+version 4; stories in `runs/20261202T103325Z-blueprint-decode-repeats-v5-6d8c1f`. Encoded
+with encoder v2 and the scene breaks marked (`runs/blueprints/roundtrip-repeats-v5-breaks`),
+and checked by the AI judge beside version 4 (`runs/blueprints/turns-v5`).
+
+| Breaks marked, encoder v2 | Version 4 | Version 5 |
+| --- | --- | --- |
+| Twist endings, by the judge | 7 of 8 | 4 of 8 |
+| Both turns, by the judge | 7 of 8 | 4 of 8 |
+| Twist endings, by the encoder | 2 of 8 | 3 of 8 |
+| Encoder's ending agrees with the judge | 3 of 8 | 7 of 8 |
+| Main reversal within 100 of the source | 7 of 8 | 3 of 8 |
+| Encoder's main reversal after 900 | 1 of 8 | 5 of 8 |
+| Scene roles passed | 8 of 8 | 2 of 8 |
+| Passed the round trip | 1 | 0 |
+
+- **The endings are clearer but fewer are twists.** The encoder and the judge now agree
+  on 7 of the 8 endings, against 3 for version 4. But the judge finds only 4 twists,
+  against 7.
+- **The main reversal moved to the end again.** The judge still finds a mid-story
+  reversal in every story, at 604 to 725. The encoder, though, puts the main reversal
+  after 900 in five stories, taking the twist as the biggest turn, as it did for version
+  3. Scene roles also failed, in six stories.
+- **Version 4 stays the default.** Asking for the twist's central question traded one
+  failure for another. Version 5 is kept, so its prompts can be reproduced.
+
+Writing the version 5 stories cost US$4.92 over two capped runs, encoding them US$0.42
+and the turns check US$0.12. The blueprint trial has cost US$24.51 in all.
