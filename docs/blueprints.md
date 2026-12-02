@@ -89,6 +89,8 @@ The pass criteria were fixed in code before the first round trip
 Viewpoint, protagonist change and character entries are reported but not required. For
 reference, the source story is also encoded a second time with another seed: two
 encodings of the same story differ too, and decoded stories should be read against that.
+With `--scene-breaks`, a break line marks where each written scene starts before the
+decoded story is encoded.
 
 ## Commands
 
@@ -103,6 +105,7 @@ uv run nde run configs/blueprints/decode-repeats.yaml
 uv run nde run configs/blueprints/decode-repeats-v2.yaml
 uv run nde run configs/blueprints/decode-repeats-v4.yaml
 uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-enc2
+uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-breaks --scene-breaks
 uv run nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns --set v2 runs/<v2 run> runs/blueprints/roundtrip-repeats-v2 --set v3 runs/<v3 run> runs/blueprints/roundtrip-repeats --set v4 runs/<v4 run> runs/blueprints/roundtrip-repeats-v4
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
@@ -434,3 +437,33 @@ twist, with the main reversal at 683.
   the encoder starts new scenes at small shifts in time or action.
 
 Encoding again with version 2 cost US$0.98. The blueprint trial has cost US$17.77 in all.
+
+### Scene breaks marked
+
+The round trip's `--scene-breaks` option puts a `* * *` line before each written scene
+after the first, then encodes the story. The writer saves each scene of its last attempt,
+and repairs reword, join and split paragraphs after that, so the scenes are aligned with
+the finished story word by word; the break goes before the paragraph holding the scene's
+first word. The marked stories are saved as `story-with-breaks.md`. The five break lines
+add 15 words to about 2,000, under 1% of any position. Encoder version 2, the same version
+4 stories; round trip in `runs/blueprints/roundtrip-repeats-v4-breaks`.
+
+| Version 4 stories, encoder v2 | Unmarked | Breaks marked |
+| --- | --- | --- |
+| Scenes found (6 written) | 9 to 22 | 6 in 4 stories, 7 in 2, 12 and 13 in 2 |
+| Scene roles passed (60%) | 2 of 8 | 8 of 8 |
+| Main reversal within 100 of the source | 6 of 8 | 7 of 8 |
+| Twist endings | 4 of 8 | 2 of 8 |
+| Passed the round trip | 0 | 1 (brief 08 run 3) |
+
+- **Marking the breaks fixes the scene splitting.** Scene roles pass in every story, at 67%
+  to 83%; the source encoded again matches 67%. One decoded story passes the whole round
+  trip for the first time.
+- **The ending is now the main failure.** Six stories fail only on the ending; one fails
+  on the climax and main reversal.
+- **The encoder's ending call is unstable.** Between the unmarked and marked runs, five of
+  the eight stories changed ending code, though the text differed only by the break lines.
+  Twists fell from 4 to 2; the judge found 7. One encoding at medium effort is not a
+  reliable reading of the ending.
+
+Encoding again with the breaks cost US$0.40. The blueprint trial has cost US$18.17 in all.
