@@ -102,6 +102,7 @@ uv run nde review compare blueprint-decode-dev
 uv run nde run configs/blueprints/decode-repeats.yaml
 uv run nde run configs/blueprints/decode-repeats-v2.yaml
 uv run nde run configs/blueprints/decode-repeats-v4.yaml
+uv run nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns --set v2 runs/<v2 run> runs/blueprints/roundtrip-repeats-v2 --set v3 runs/<v3 run> runs/blueprints/roundtrip-repeats --set v4 runs/<v4 run> runs/blueprints/roundtrip-repeats-v4
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
 
@@ -361,5 +362,41 @@ All three repeated versions, eight stories each:
   not see them: a twist and an ironic ending are close, and the source's own ending could
   be read either way. Nobody has read the stories to check.
 
-Version 4 cost US$4.23 to decode and US$0.45 to encode again. The blueprint trial has cost
-US$16.33 in all.
+Version 4 cost US$4.23 to decode and US$0.45 to encode again.
+
+### The turns check: writer or encoder?
+
+To find out whether the decoded stories lack the two turns or the encoder misses them,
+the AI judge (gpt-6.2-sol, high reasoning) read each of the 24 repeated stories and *The
+Interlopers*, and answered three questions: where the biggest mid-story reversal is, how
+the ending answers the central question (with the codebook's ending meanings), and which
+turn is bigger ([prompt](../prompts/blueprint_turns/v1.yaml)). A story has **both turns**
+when its ending is a twist and its mid-story reversal comes at least 150 thousandths
+before the ending's answer. The verdict rule was committed before the check: 2 or fewer of
+the 24 with both turns would mean the stories lack them; 6 or more, that the encoder
+misses them ([`turns.py`](../src/nde/blueprints/turns.py)). Results in
+`runs/blueprints/turns`.
+
+The judge found both turns in the source, so the check can tell the two apart.
+
+| Version | Both turns (judge) | Of those, reversal within 100 of the source | Encoder called the ending a twist | Encoder put the main reversal at the end |
+| --- | --- | --- | --- | --- |
+| 2 | 0 of 8 | | | |
+| 3 | 5 of 8 | 2 | 3 of 5 | 4 of 5 |
+| 4 | 7 of 8 | 6 | 1 of 7 | 2 of 7 |
+
+- **The verdict: the encoder misses them.** The judge found both turns in 12 of 24
+  stories. The encoder called 8 of those 12 endings ironic or as hoped, and in 6 it took
+  the twist for the main reversal.
+- **By the judge's reading, version 4 works.** Seven of its eight stories have both turns,
+  six with the main reversal where the blueprint puts it. Version 2's stories have none:
+  without the ending meanings, the writer wrote irony, as the encoder said.
+- **The encoder's prompt is the likely cause.** It is never told what each ending means
+  (the codebook notes this), and a twist that follows a mid-story reversal is easy to
+  read as irony.
+- **Limits.** The judge is the encoder's model with a different prompt and more
+  reasoning, so this is a second reading, not an independent one. It saw the same ending
+  meanings as the version 3 and 4 writers, which may make it readier to see a twist.
+  Nobody has read the stories.
+
+The check cost US$0.46. The blueprint trial has cost US$16.79 in all.
