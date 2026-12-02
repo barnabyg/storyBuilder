@@ -1,0 +1,46 @@
+# Blueprint format study (issue 118, 2 December 2026): stories decoded from the core of cask-of-
+# amontillado's blueprint (data/blueprints/core/cask-of-amontillado.sbf) against current Story
+# Builder's stories for the same dev briefs (01, 04, 07) and seed. Judged by Claude alone; a version
+# wins a pair only when the judge prefers it in both orders. See docs/blueprint-format.md.
+#
+#   source .nde/claude-env.sh
+#   nde run configs/blueprints/format/judges-corpus-cask-of-amontillado.yaml
+#   nde review compare blueprint-core-cask-of-amontillado
+#
+# Prices: claude-fable-5-2 $8 input and $40 output per million tokens (Anthropic, checked
+# 2 December 2026).
+name: blueprint-core-cask-of-amontillado-judges
+seed: 2400
+prompts_dir: ../../../prompts
+
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 600
+
+judges:
+  batch: blueprint-core-cask-of-amontillado
+  batches_dir: ../../../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  # Claude alone: the owner's OpenAI account was nearly empty. Both versions of every pair
+  # were written by gpt-6.1-sol, so neither shares the judge's family.
+  min_families: 1
+  panel:
+    - provider: anthropic
+      model: claude-fable-5-2
+      family: anthropic
+      params: {effort: high, max_tokens: 16000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  anthropic/claude-fable-5-2: {input_per_mtok: 8.00, output_per_mtok: 40.00}
+
+budget:
+  # 3 pairs (2 for the stories with two briefs) x 2 orders = 6 calls at most.
+  per_run_usd: 3.00

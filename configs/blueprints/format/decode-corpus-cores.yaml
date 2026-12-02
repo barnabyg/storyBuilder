@@ -1,0 +1,82 @@
+# Blueprint format study (issue 118, 2 December 2026): does the core blueprint's advantage hold
+# beyond The Interlopers? The cores of four more corpus stories (nde.blueprints.decode.core, from
+# their SBF1 encodings in runs/blueprints/format/sbf1-openai) decoded on dev briefs 01, 04 and 07,
+# one story each, to compare with current Story Builder's stories for the same briefs and seed
+# (runs/20261129T224034Z-layered-gate-dev-v1-e9dc7c, condition continuity). Notes version 4.
+# See docs/blueprint-format.md. Each run stays under US$3; rerun when one stops at its cap.
+name: blueprint-core-corpus
+seed: 2100
+prompts_dir: ../../../prompts
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+    retry:
+      max_retries: 1
+      base_delay_s: 1
+      max_delay_s: 10
+roles:
+  planner:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+  prose:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 12000
+  critic:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+stories:
+  briefs_dir: ../../../benchmark
+  briefs:
+    split: dev
+    ids:
+    - brief-01
+    - brief-04
+    - brief-07
+  repeat: 1
+  length:
+    tolerance: 0.1
+    max_attempts: 4
+  conditions:
+  - name: open-window
+    pipeline: decoded
+    params:
+      blueprint: data/blueprints/core/open-window.sbf
+      notes: 4
+  - name: desirees-baby
+    pipeline: decoded
+    params:
+      blueprint: data/blueprints/core/desirees-baby.sbf
+      notes: 4
+  - name: cask-of-amontillado
+    pipeline: decoded
+    params:
+      blueprint: data/blueprints/core/cask-of-amontillado.sbf
+      notes: 4
+  - name: tell-tale-heart
+    pipeline: decoded
+    params:
+      blueprint: data/blueprints/core/tell-tale-heart.sbf
+      notes: 4
+structured:
+  max_repairs: 3
+prices:
+  openai/gpt-6.1-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0
