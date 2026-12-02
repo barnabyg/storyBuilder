@@ -1,0 +1,45 @@
+system: >-
+  You are a careful literary analyst. You read a short story closely, judge only
+  what the text shows, cite paragraph numbers, and answer with a single JSON
+  object and no other text.
+user: |-
+  This is the short story "$title", with numbered paragraphs:
+
+  $story
+
+  Answer three questions about the story's big turns. Judge from the text, not
+  from what you know of any story's reputation.
+
+  1. Mid-story reversal. Is there a point before the ending where the
+     protagonist's fortunes or relationships turn around? If there are several,
+     choose the biggest one before the ending. Give its paragraph, or null if
+     there is none, and say in one sentence what turns.
+  2. Ending. First state the story's central question in one sentence. Then
+     say how the ending answers it, choosing exactly one of these:
+     - "as_hoped": the central question is answered the way the protagonist
+       hoped.
+     - "against_hope": the central question is answered against what the
+       protagonist hoped.
+     - "ironic": the answer comes about through the characters' own intentions
+       or actions, in a way that mocks what they meant or expected.
+     - "open": the story ends before the central question is answered.
+     - "twist": a revelation held back until the end answers the central
+       question in a way the reader did not expect and recasts what came
+       before; it comes from outside what the reader was shown, so an outcome
+       the characters bring on themselves is irony, not a twist.
+     Give the paragraph where the ending's answer comes, and say in one sentence
+     why you chose that kind of ending.
+  3. Biggest turn. Which is the biggest turn in the story: "reversal" (the
+     mid-story reversal), "ending" (the ending's answer), or "neither" when
+     there is no mid-story reversal.
+
+  Answer with this JSON object:
+  {
+    "reversal_paragraph": <paragraph number, or null>,
+    "reversal": "<one sentence, or empty when there is none>",
+    "central_question": "<one sentence>",
+    "ending": "<as_hoped, against_hope, ironic, open or twist>",
+    "ending_paragraph": <paragraph number>,
+    "ending_reason": "<one sentence>",
+    "biggest_turn": "<reversal, ending or neither>"
+  }

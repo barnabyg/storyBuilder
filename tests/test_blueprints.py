@@ -3,9 +3,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 from pydantic import ValidationError
 
-from nde.blueprints import roundtrip
+from nde.blueprints import roundtrip, turns
 from nde.blueprints.blueprint import (
     Blueprint,
     BlueprintError,
@@ -367,3 +368,78 @@ def test_a_main_reversal_and_a_later_twist_are_kept_as_two_turns() -> None:
     assert "The twist in scene 4 comes later and does not replace it." in notes
     assert "separate from the main reversal in scene 3" in "".join(scene_lines(blueprint, 4))
     assert "two big turns" not in describe(blueprint, 3)
+
+
+def test_the_turns_check_reads_each_story_once_and_gives_a_verdict(
+    tmp_path: Path,
+    fake_llm: FakeOpenAI,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("FAKE_API_KEY", "test-key")
+    answer = {
+        "reversal_paragraph": 1,
+        "reversal": "The rivals make peace.",
+        "central_question": "Will they escape?",
+        "ending": "twist",
+        "ending_paragraph": 2,
+        "ending_reason": "Wolves come, unforeseen.",
+        "biggest_turn": "reversal",
+    }
+    fake_llm.default = lambda _body: completion(json.dumps(answer))
+    config = define_config(tmp_path, fake_llm.base_url)
+    raw = yaml.safe_load(config.read_text("utf-8"))
+    config.write_text(
+        yaml.safe_dump(raw | {"prompt": {"template": "blueprint_turns", "version": 1}}), "utf-8"
+    )
+    blueprint = tmp_path / "source.sbf"
+    blueprint.write_text(render(encoded(ending="twist")), "utf-8")
+    story = tmp_path / "run/stories/decoded/brief-03/r1"
+    story.mkdir(parents=True)
+    (story / "story.md").write_text("First line of the first paragraph.\n\nSecond one.\n", "utf-8")
+    (story / "plan.json").write_text(json.dumps({"title": "A New Story"}), "utf-8")
+    trip = tmp_path / "trip"
+    trip.mkdir()
+    (trip / "decoded-brief-03.sbf").write_text(render(encoded()), "utf-8")
+    args = [
+        "blueprints",
+        "turns",
+        str(config),
+        "--blueprint",
+        str(blueprint),
+        "--set",
+        "v4",
+        str(tmp_path / "run"),
+        str(trip),
+        "--condition",
+        "decoded",
+        "--out",
+        str(tmp_path / "turns"),
+        "--cache",
+        str(tmp_path / "c.sqlite"),
+        "--ledger",
+        str(tmp_path / "l.sqlite"),
+    ]
+
+    assert main(args) == 0
+    out = capsys.readouterr().out
+    assert "| v4 brief-03 | 0 | ET | 750 | reversal | yes | EI | 600 |" in out
+    assert "1 of 1 decoded stories have both turns: the stories lack them." in out
+    calls = len(fake_llm.requests)
+    assert main(args) == 0
+    assert len(fake_llm.requests) == calls
+
+
+def test_the_turns_check_rejects_paragraphs_the_story_lacks() -> None:
+    with pytest.raises(ValidationError):
+        turns.bounded(2).model_validate(
+            {
+                "reversal_paragraph": 3,
+                "reversal": "",
+                "central_question": "Q?",
+                "ending": "open",
+                "ending_paragraph": 2,
+                "ending_reason": "r",
+                "biggest_turn": "neither",
+            }
+        )

@@ -9,7 +9,7 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
-from nde.blueprints import roundtrip
+from nde.blueprints import roundtrip, turns
 from nde.blueprints.blueprint import (
     ROW_FIELDS,
     Blueprint,
@@ -21,14 +21,15 @@ from nde.blueprints.blueprint import (
 )
 from nde.files import write_text_lf
 from nde.llm.cache import DEFAULT_CACHE_PATH
-from nde.llm.gateway import Gateway
+from nde.llm.gateway import Gateway, Prompt
 from nde.llm.ledger import DEFAULT_LEDGER_PATH, BudgetExceededError
 from nde.llm.structured import StructuredOutputError
 from nde.patterns import define
 from nde.patterns.sources import SourceError, read_manifest, story_paragraphs
-from nde.patterns.structure import StructuralDefinition
-from nde.runs.config import ConfigError
-from nde.runs.prompts import load_template
+from nde.patterns.structure import StructuralDefinition, render_numbered
+from nde.runs.config import ConfigError, PromptRef
+from nde.runs.prompts import PromptTemplate, load_template
+from nde.runs.state import Attribution, call_record
 
 REPORT = "roundtrip.md"
 RESULT = "roundtrip.json"
@@ -51,6 +52,21 @@ def configure(parser: argparse.ArgumentParser) -> None:
     trip.add_argument("--out", type=Path, required=True, help="where to save the round trip")
     trip.add_argument("--cache", type=Path, default=Path(DEFAULT_CACHE_PATH))
     trip.add_argument("--ledger", type=Path, default=Path(DEFAULT_LEDGER_PATH))
+    check = sub.add_parser("turns", help="ask the AI judge which big turns stories have")
+    check.add_argument("config", type=Path, help="the turns config (a definition config)")
+    check.add_argument("--blueprint", type=Path, required=True, help="the source blueprint")
+    check.add_argument(
+        "--set",
+        nargs=3,
+        action="append",
+        required=True,
+        metavar=("NAME", "RUN", "ROUNDTRIP"),
+        help="a set of decoded stories: its name, its run and its round-trip folder",
+    )
+    check.add_argument("--condition", required=True, help="the runs' decoded condition")
+    check.add_argument("--out", type=Path, required=True, help="where to save the check")
+    check.add_argument("--cache", type=Path, default=Path(DEFAULT_CACHE_PATH))
+    check.add_argument("--ledger", type=Path, default=Path(DEFAULT_LEDGER_PATH))
 
 
 def encoder_name(loaded: define.LoadedDefine) -> str:
@@ -170,10 +186,116 @@ def _roundtrip(args: argparse.Namespace) -> int:
     return 0 if all(c.passed for c in decoded) else 1
 
 
+TURNS = "turns.json"
+TURNS_REPORT = "turns.md"
+TURNS_PROMPT = PromptRef(template="blueprint_turns", version=1)
+
+
+def _turns_of(
+    gateway: Gateway,
+    analyst: define.Analyst,
+    story: tuple[str, list[str]],
+    folder: Path,
+) -> turns.Turns:
+    if (folder / TURNS).is_file():
+        return turns.Turns.model_validate_json((folder / TURNS).read_text(encoding="utf-8"))
+    title, paragraphs = story
+    template: PromptTemplate = analyst.template
+    prompt = Prompt(
+        template.name,
+        template.version,
+        template.render({"title": title, "story": render_numbered(paragraphs)}),
+    )
+    first = len(gateway.history)
+    try:
+        result = gateway.structured(
+            analyst.binding,
+            prompt,
+            turns.bounded(len(paragraphs)),
+            seed=analyst.seed,
+            max_repairs=analyst.max_repairs,
+        )
+    finally:
+        records = [
+            call_record(gateway, Attribution(call=f"turns/{title}", repetition=0), n, c).model_dump(
+                mode="json"
+            )
+            for n, c in enumerate(gateway.history[first:])
+        ]
+        folder.mkdir(parents=True, exist_ok=True)
+        write_text_lf(folder / define.CALLS, "".join(json.dumps(r) + "\n" for r in records))
+    value = turns.Turns.model_validate(result.value.model_dump())
+    write_text_lf(folder / TURNS, value.model_dump_json(indent=2) + "\n")
+    return value
+
+
+def _encoded(path: Path) -> tuple[str, int | None] | None:
+    if not path.is_file():
+        return None
+    blueprint = parse(path.read_text(encoding="utf-8"))
+    return blueprint.ending, blueprint.point("MR")
+
+
+def _turns(args: argparse.Namespace) -> int:
+    loaded = define.load(args.config)
+    config = loaded.config
+    if config.prompt != TURNS_PROMPT:
+        raise ConfigError(f"the turns config must use the {TURNS_PROMPT.template} prompt")
+    template = load_template(
+        loaded.resolve(config.prompts_dir), config.prompt.template, config.prompt.version
+    )
+    analyst = define.Analyst(config.analyst, template, config.seed, config.max_repairs)
+    source = parse(args.blueprint.read_text(encoding="utf-8"))
+    gateway = define.gateway_for(
+        loaded, define.DefineOptions(dict(os.environ), args.cache, args.ledger)
+    )
+    readings: list[turns.Reading] = []
+    original: turns.Reading | None = None
+    try:
+        for name, run_dir, trip in args.set:
+            stories = sorted((Path(run_dir) / "stories" / args.condition).glob("*/r*/story.md"))
+            for path in stories:
+                rep = path.parent.name
+                brief = path.parents[1].name + ("" if rep == "r1" else f"-{rep}")
+                plan = json.loads((path.parent / "plan.json").read_text(encoding="utf-8"))
+                paragraphs = story_text_paragraphs(path.read_text(encoding="utf-8"))
+                found = _turns_of(
+                    gateway, analyst, (plan["title"], paragraphs), args.out / name / brief
+                )
+                encoded = _encoded(Path(trip) / f"{args.condition}-{brief}.sbf")
+                readings.append(turns.reading(f"{name} {brief}", found, paragraphs, encoded))
+        manifest = read_manifest(loaded.resolve(config.manifest))
+        story = next((s for s in manifest.stories if s.id == source.source), None)
+        if story is not None:
+            paragraphs = story_paragraphs(story, loaded.resolve(config.raw_dir))
+            found = _turns_of(gateway, analyst, (story.title, paragraphs), args.out / story.id)
+            original = turns.reading(
+                f"{story.id} (source)", found, paragraphs, (source.ending, source.point("MR"))
+            )
+    finally:
+        gateway.close()
+    text = turns.report(readings, original)
+    write_text_lf(args.out / TURNS_REPORT, text)
+    print(text, end="")
+    print(f"new spend recorded in {args.out}: US${_spent(args.out):.4f}")
+    return 0
+
+
+def _spent(out_dir: Path) -> float:
+    total = 0.0
+    for path in out_dir.rglob(define.CALLS):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line:
+                total += float(json.loads(line)["cost_usd"])
+    return total
+
+
 def run(args: argparse.Namespace) -> int:
     try:
         if args.blueprints_command == "encode":
             return _encode(args)
+        if args.blueprints_command == "turns":
+            return _turns(args)
         return _roundtrip(args)
     except (ConfigError, SourceError, OSError, BlueprintError) as error:
         print(f"nde blueprints: {error}", file=sys.stderr)
