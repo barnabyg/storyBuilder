@@ -75,7 +75,7 @@ def sse(text: str, stop_reason: str = "end_turn") -> bytes:
 def client_answering(handler: "httpx2.MockTransport") -> AnthropicClient:
     return AnthropicClient(
         "https://api.anthropic.test",
-        api_key="test-key",
+        api_key="test-key",  # pragma: allowlist secret - a fake key for a mock server
         timeout_s=5,
         http_client=httpx2.Client(transport=handler),
     )
@@ -138,7 +138,9 @@ def test_refusals_and_errors_map_to_the_projects_errors() -> None:
 def test_the_gateway_uses_the_anthropic_client_for_anthropic_providers() -> None:
     providers = {
         "anthropic": ProviderConfig(
-            base_url="https://api.anthropic.com", api="anthropic", api_key_env="KEY"
+            base_url="https://api.anthropic.com",
+            api="anthropic",
+            api_key_env="KEY",  # pragma: allowlist secret - a variable name
         ),
         "openai": ProviderConfig(base_url="https://api.openai.com/v1"),
     }
