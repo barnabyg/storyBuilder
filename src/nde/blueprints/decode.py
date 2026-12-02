@@ -108,6 +108,21 @@ def ending_line(blueprint: Blueprint) -> str:
     return f"{ENDINGS[blueprint.ending]}: {MEANINGS[blueprint.ending]}."
 
 
+def core(blueprint: Blueprint) -> Blueprint:
+    """The blueprint's core: scenes, entries, main reversal, climax, ending and twist.
+
+    The format study (docs/blueprint-format.md) found stories decoded from the core more
+    coherent than those decoded from the whole blueprint.
+    """
+    reveal = twist(blueprint)
+    kept = [
+        m
+        for m in blueprint.markers
+        if isinstance(m, SceneMarker | EntryMarker | PointMarker) or m is reveal
+    ]
+    return blueprint.model_copy(update={"markers": kept})
+
+
 def two_turns(blueprint: Blueprint) -> tuple[int, RevealMarker] | None:
     """The main reversal's position and the twist, when a blueprint has both."""
     reveal = twist(blueprint)

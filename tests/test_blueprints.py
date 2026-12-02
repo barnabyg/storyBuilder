@@ -16,7 +16,7 @@ from nde.blueprints.blueprint import (
     render,
     rows,
 )
-from nde.blueprints.decode import describe, scene_lines
+from nde.blueprints.decode import core, describe, scene_lines
 from nde.cli import main
 from nde.patterns.structure import StructuralDefinition
 from tests.conftest import write_config
@@ -570,3 +570,11 @@ def test_meaning_notes_reach_the_planner_and_every_scene(
     ]
     expected = "What the structure means: The central question is a danger question. A turn at 50%."
     assert all(expected in scene for scene in scenes)
+
+
+def test_the_core_keeps_scenes_entries_turns_and_the_twist_only() -> None:
+    data = Path(__file__).resolve().parents[1] / "data" / "blueprints"
+    full = parse((data / "interlopers.sbf").read_text("utf-8"))
+    kept = core(full)
+    assert render(kept) == (data / "interlopers-core.sbf").read_text("utf-8")
+    assert describe(kept).count("A fact comes out") == 1
