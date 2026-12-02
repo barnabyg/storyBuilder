@@ -24,6 +24,12 @@ Run `nde-verify --quick --no-dashboard` and the affected tests. A local full run
 times out in the tests and misses the gates after them. For a `uv` version mismatch, see
 `docs/verification.md`.
 
+## Paid gate tests
+
+Before registering any gate test (a run with a pass rule), pilot it on at least 10
+development pairs and register it only if its chance of passing is at least 50%. Make
+the registered run stop once its result is settled. See `docs/agents/test-costs.md`.
+
 ## Guided owner review
 
 For manual testing or qualitative judgement that needs the owner, use the
