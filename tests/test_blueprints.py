@@ -6,6 +6,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
+from nde.blueprints import codebook as cb
 from nde.blueprints import roundtrip, turns
 from nde.blueprints.blueprint import (
     Blueprint,
@@ -443,3 +444,13 @@ def test_the_turns_check_rejects_paragraphs_the_story_lacks() -> None:
                 "biggest_turn": "neither",
             }
         )
+
+
+def test_the_encoder_prompt_gives_the_codebook_ending_meanings() -> None:
+    text = (Path(__file__).resolve().parents[1] / "prompts/pattern_structure/v2.yaml").read_text(
+        "utf-8"
+    )
+    flat = " ".join(text.split())
+
+    for name, meaning in cb.ENDING_MEANINGS.items():
+        assert f'"{name}": {meaning}.' in flat

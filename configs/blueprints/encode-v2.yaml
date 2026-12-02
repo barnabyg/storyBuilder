@@ -1,0 +1,35 @@
+# Blueprint trial (issue 118): the encoder with its prompt at version 2, which adds the
+# codebook's ending meanings. Used to encode decoded stories again in the round trip, after
+# the turns check found the version 1 encoder calling twists ironic. The pattern pilot's
+# definitions (configs/patterns/define.yaml) stay at version 1. See docs/blueprints.md.
+#
+# Same model, settings, prices and seed as configs/patterns/define.yaml; each run stays
+# under US$3.
+seed: 2600
+prompts_dir: ../../prompts
+manifest: ../../data/manifest.patterns.yaml
+raw_dir: ../../.nde/pattern-sources/raw
+out_dir: ../../runs/blueprints/definitions-v2
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+prompt:
+  template: pattern_structure
+  version: 2
+analyst:
+  provider: openai
+  model: gpt-6.2-sol
+  family: openai
+  params:
+    reasoning_effort: medium
+    max_completion_tokens: 32000
+prices:
+  openai/gpt-6.2-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0
+max_repairs: 2

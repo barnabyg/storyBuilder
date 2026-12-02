@@ -41,7 +41,8 @@ ENDINGS: Final[dict[Ending, str]] = {
 
 # What each ending means: how the ending answers the story's central question. Decoding
 # shows these to the planner and writer. Added 1 December 2026, after decoded stories
-# meant for a twist were encoded as ironic; the encoder's prompt does not show them yet.
+# meant for a twist were encoded as ironic. The encoder's prompt shows them from
+# pattern_structure version 2 (2 December 2026); a test keeps the two the same.
 ENDING_MEANINGS: Final[dict[Ending, str]] = {
     "as_hoped": "the central question is answered the way the protagonist hoped",
     "against_hope": "the central question is answered against what the protagonist hoped",
