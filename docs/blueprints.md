@@ -539,3 +539,10 @@ and checked by the AI judge beside version 4 (`runs/blueprints/turns-v5`).
 
 Writing the version 5 stories cost US$4.92 over two capped runs, encoding them US$0.42
 and the turns check US$0.12. The blueprint trial has cost US$24.51 in all.
+
+### The format study
+
+On 2 December 2026 the format itself was tested: which fields two model families encode
+alike, and how much of a blueprint the decoder needs. A 16-line core of *The Interlopers*'
+blueprint gave more coherent stories than the full 59 lines, and meaning notes made them
+worse. See [blueprint-format.md](blueprint-format.md).

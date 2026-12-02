@@ -115,7 +115,8 @@ three runs under the US$3 per-run cap; the reruns resume from the cache).
 ## Spend and next steps
 
 The trial spent US$64.47 of Anthropic credit (Fable US$47.68, Opus US$16.79) and under
-US$2 of OpenAI judging.
+US$2 of OpenAI judging. The [blueprint format study](blueprint-format.md) then used US$15.80
+more, for US$80.27 of Anthropic credit in all.
 
 - Keep a two-family judge panel for any comparison of writers from different families.
 - If Fable's cost is acceptable, a registered test of Fable 5.2 as the writer on new
