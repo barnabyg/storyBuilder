@@ -398,13 +398,13 @@ def test_the_round_trip_can_mark_the_written_scene_breaks(
     )
     (story / "plan.json").write_text(json.dumps({"title": "A New Story"}), "utf-8")
 
-    def trip(out: str) -> int:
+    def trip(out: str, *extra: str) -> int:
         return main(
             [
                 *["blueprints", "roundtrip", str(config)],
                 *["--blueprint", str(tmp_path / "bp/tiny.sbf")],
                 *["--run", str(tmp_path / "run"), "--condition", "decoded"],
-                *["--out", str(tmp_path / out), "--scene-breaks", *calls],
+                *["--out", str(tmp_path / out), "--scene-breaks", *extra, *calls],
             ]
         )
 
@@ -415,6 +415,11 @@ def test_the_round_trip_can_mark_the_written_scene_breaks(
     )
     # The define call, then the decoded story with its break as paragraph 2.
     assert "[2] * * *\n\n[3] Second one." in last_user_message(fake_llm.requests[1].body)
+    # Another seed encodes the story and the source again, as new requests.
+    calls_before = fake_llm.call_count
+    trip("trip-seed", "--seed", "77")
+    assert fake_llm.call_count == calls_before + 2
+    assert [r.body["seed"] for r in fake_llm.requests[-2:]] == [77, 78]
     (story / "attempts/1/scene-02.md").write_text("Something else entirely.\n", "utf-8")
     calls_before = fake_llm.call_count
     assert trip("trip2") == 2

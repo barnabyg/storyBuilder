@@ -56,6 +56,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="mark where each written scene starts before encoding",
     )
+    trip.add_argument("--seed", type=int, help="encode with this seed instead of the config's")
     trip.add_argument("--cache", type=Path, default=Path(DEFAULT_CACHE_PATH))
     trip.add_argument("--ledger", type=Path, default=Path(DEFAULT_LEDGER_PATH))
     check = sub.add_parser("turns", help="ask the AI judge which big turns stories have")
@@ -196,7 +197,8 @@ def _roundtrip(args: argparse.Namespace) -> int:
     template = load_template(
         loaded.resolve(config.prompts_dir), config.prompt.template, config.prompt.version
     )
-    analyst = define.Analyst(config.analyst, template, config.seed, config.max_repairs)
+    seed = config.seed if args.seed is None else args.seed
+    analyst = define.Analyst(config.analyst, template, seed, config.max_repairs)
     encoder = encoder_name(loaded)
     stories = sorted((args.run / "stories" / args.condition).glob("*/r*/story.md"))
     if not stories:
@@ -239,7 +241,7 @@ def _roundtrip(args: argparse.Namespace) -> int:
             paragraphs = story_paragraphs(original, loaded.resolve(config.raw_dir))
             definition = _encode_again(
                 gateway,
-                replace(analyst, seed=config.seed + 1),
+                replace(analyst, seed=seed + 1),
                 (original.title, original.author, paragraphs),
                 args.out / AGAIN,
             )
