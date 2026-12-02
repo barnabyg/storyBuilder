@@ -452,9 +452,9 @@ def test_version_5_ties_the_central_question_to_the_twist() -> None:
     )
     line = "The central question is the one the twist answers."
 
-    assert describe(blueprint).splitlines()[1].startswith(line)
-    assert line not in describe(blueprint, 4)
-    assert line not in describe(encoded(ending="ironic"))
+    assert describe(blueprint, 5).splitlines()[1].startswith(line)
+    assert line not in describe(blueprint)
+    assert line not in describe(encoded(ending="ironic"), 5)
 
 
 def test_the_turns_check_reads_each_story_once_and_gives_a_verdict(

@@ -63,11 +63,12 @@ PAYOFFS = {
 # and marks the twist. 4 also keeps the main reversal and a later twist apart as two
 # turns, after version 3's twist mark drew the main reversal to the end. 5 also ties the
 # central question to the twist, after version 4's stories built their middles around a
-# problem the protagonist caused, which the encoder read as an ironic ending.
+# problem the protagonist caused, which the encoder read as an ironic ending. Version 5
+# gave fewer twists and pulled the main reversal to the end again, so 4 is the default.
 NOTES_EXPLAINED: Final = 3
 NOTES_SEPARATE_TURNS: Final = 4
 NOTES_CENTRAL_QUESTION: Final = 5
-NOTES: Final = NOTES_CENTRAL_QUESTION
+NOTES: Final = NOTES_SEPARATE_TURNS
 
 
 def person(code: str) -> str:
