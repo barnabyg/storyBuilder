@@ -10,6 +10,7 @@ from typing import Any
 from pydantic import BaseModel, ValidationError
 
 from nde.llm import structured
+from nde.llm.anthropic_client import AnthropicClient
 from nde.llm.cache import CacheMode, CacheStats, ResponseCache, cache_key
 from nde.llm.client import ChatRequest, ChatResult, Message, OpenAICompatibleClient
 from nde.llm.config import ModelBinding, ProviderConfig, RetryConfig
@@ -61,8 +62,8 @@ class Gateway:
     history: list[Completion] = field(default_factory=list[Completion])
     sleep: Callable[[float], None] = time.sleep
     jitter: random.Random = field(default_factory=secrets.SystemRandom)
-    _clients: dict[str, OpenAICompatibleClient] = field(
-        default_factory=dict[str, OpenAICompatibleClient]
+    _clients: dict[str, OpenAICompatibleClient | AnthropicClient] = field(
+        default_factory=dict[str, OpenAICompatibleClient | AnthropicClient]
     )
 
     def close(self) -> None:
@@ -74,11 +75,12 @@ class Gateway:
         if self.ledger is not None:
             self.ledger.close()
 
-    def _client(self, provider: str) -> OpenAICompatibleClient:
+    def _client(self, provider: str) -> OpenAICompatibleClient | AnthropicClient:
         if provider not in self._clients:
             config = self.providers[provider]
             api_key = self.environ.get(config.api_key_env) if config.api_key_env else None
-            self._clients[provider] = OpenAICompatibleClient(
+            kind = AnthropicClient if config.api == "anthropic" else OpenAICompatibleClient
+            self._clients[provider] = kind(
                 config.resolved_base_url(self.environ),
                 api_key=api_key,
                 timeout_s=config.timeout_s,

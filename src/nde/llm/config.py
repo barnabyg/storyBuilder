@@ -1,6 +1,7 @@
 """Gateway configuration: providers and the model bound to each role."""
 
 from collections.abc import Mapping
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator
 
@@ -23,6 +24,9 @@ class RetryConfig(Strict):
 
 class ProviderConfig(Strict):
     base_url: str
+    # Which API the provider speaks: OpenAI-compatible chat completions, or Anthropic's
+    # Messages API.
+    api: Literal["openai", "anthropic"] = "openai"
     # Environment variable that, when set, overrides base_url.
     base_url_env: str | None = None
     # Environment variable holding the API key. None for servers that need no key.
