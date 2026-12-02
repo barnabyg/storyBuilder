@@ -197,15 +197,49 @@ ending's answers, and each turn's kind, direction and size, all in codes with no
   had to reconcile two descriptions of one structure with a brief about something else.
   No judge's reasons were recorded, so this is a guess.
 
+## Core blueprints against current Story Builder
+
+The core is better than the full blueprint, but is it better than no blueprint? The cores
+of four more corpus stories ([`core.sbf` files](../data/blueprints/core/), made by
+`nde.blueprints.decode.core` from their SBF1 encodings) were decoded on dev briefs 01, 04
+and 07 ([`decode-corpus-cores.yaml`](../configs/blueprints/format/decode-corpus-cores.yaml)),
+and each story was compared with current Story Builder's story for the same brief and
+seed (`runs/20261129T224034Z-layered-gate-dev-v1-e9dc7c`). *The Interlopers*' core stories
+for briefs 03 and 08 (first repeat) were compared the same way.
+
+The owner's OpenAI account was nearly empty, so the run was stopped after 10 of the 12
+stories (two briefs each for *The Open Window* and *Désirée's Baby*), and the pairs were
+judged by Claude alone. One writer, `gpt-6.1-sol`, wrote both sides of every pair, and in
+the thesis test the two judges never contradicted each other on such pairs.
+
+| Core blueprint | Scenes | Core wins | Story Builder wins | Ties |
+| --- | --- | --- | --- | --- |
+| *The Interlopers* (briefs 03, 08) | 6 | 1 | 0 | 1 |
+| *The Cask of Amontillado* | 10 | 1 | 2 | 0 |
+| *The Tell-Tale Heart* | 9 | 1 | 2 | 0 |
+| *The Open Window* (briefs 01, 04) | 6 | 0 | 2 | 0 |
+| *Désirée's Baby* (briefs 01, 04) | 13 | 0 | 2 | 0 |
+| All | | 3 | 8 | 1 |
+
+- **Current Story Builder mostly wins.** A borrowed core beat it in only 3 of 12 pairs, and
+  only *The Interlopers*' core held its own. That is the blueprint the decoder's notes were
+  revised on (versions 2 to 5), so its result may not carry over.
+- **Briefs matter.** Story Builder won every pair on briefs 01 and 04; both other core wins
+  were on brief 07.
+- **So the core's gain over the full blueprint is a smaller loss, not a gain over Story
+  Builder.** A borrowed structure, even cut to its core, does not yet make a decoded story
+  more coherent than Story Builder's own plan.
+
 ## Directions
 
 These are leads from small samples, judged by AI.
 
-1. **Decode from a small core, not a full blueprint.** The clearest result: a 16-line
-   core (scenes, entries, main reversal, climax, ending, twist) gave more coherent stories
-   than the 59-line blueprint and kept the big turns. More instructions, whether fine
-   markers or meaning notes, made stories worse. The next test is the core blueprints of
-   other corpus stories, against current Story Builder.
+1. **Decode from a small core, not a full blueprint, but expect no gain over Story Builder
+   yet.** A 16-line core gave more coherent stories than the 59-line blueprint and kept
+   the big turns, and more instructions (fine markers or meaning notes) made stories worse.
+   But against current Story Builder, borrowed cores lost 8 of 12 pairs. A structure that
+   suits the brief, chosen from many blueprints rather than imposed from one, is the
+   untested next step.
 2. **Keep the fine layer for analysis, under rules.** Reveals and details are worth
    recording only with a rule for what counts, as in the drafts; without one, the analysis
    measures the encoder's habits. Payoffs stayed unreliable under every rule tried, so they
@@ -227,8 +261,9 @@ blueprints already made.
 
 ## Cost and commands
 
-The study spent US$15.80 of Anthropic credit (encoding about US$9, judging about US$7)
-and about US$8 of OpenAI calls (encoding, decoding the 24 stories and the round trips).
+The study spent US$18.83 of Anthropic credit (encoding about US$9, judging about US$10)
+and about US$15 of OpenAI calls (encoding, decoding 34 stories and the round trips; the
+corpus cores alone cost US$6.89, more than expected).
 
 ```powershell
 source .nde/claude-env.sh   # in Git Bash, for the Claude configs
@@ -246,7 +281,11 @@ uv run nde blueprints draft-notes configs/blueprints/format/draft-claude.yaml in
 The other configs in [`configs/blueprints/format/`](../configs/blueprints/format/) follow
 the same pattern: `sbf1-*`, `draft-*` and `draft2-*` encode the study stories,
 `holdout-*` the held-out ones, `decode-major` and `decode-meaning` decode, and
-`judges-major` and `judges-meaning` judge. Decoded runs:
+`judges-major` and `judges-meaning` judge, and `decode-corpus-cores` with
+`judges-corpus-*` test the corpus cores. Decoded runs:
 `runs/20261202T160026Z-blueprint-depth-core-b41429`,
 `runs/20261202T160026Z-blueprint-depth-major-bd2f78` and
-`runs/20261202T162146Z-blueprint-depth-meaning-3eff2e`.
+`runs/20261202T162146Z-blueprint-depth-meaning-3eff2e`; the corpus cores in
+`runs/20261202T172943Z-blueprint-core-corpus-cask-of-amontillado-0839ed` and
+`-tell-tale-heart-cc22dd`, and `runs/20261202T181157Z-blueprint-core-corpus-two-d4d0ac`
+(the finished *Open Window* and *Désirée's Baby* stories, collected from the cache).
