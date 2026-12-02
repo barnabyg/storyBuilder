@@ -1,0 +1,68 @@
+# Blueprint format study (issue 118, 2 December 2026): does meaning help the decoder? The full
+# blueprint with the meaning notes added (data/blueprints/interlopers-meaning.txt, made by
+# nde blueprints draft-notes from Claude's draft encoding of The Interlopers): the central
+# question's kind and opposition, the ending's answers and what each turn changes.
+# Otherwise identical to configs/blueprints/decode-repeats-v4.yaml (notes version 4, same
+# seed), so each story pairs with the full blueprint's story for the same brief and repeat.
+# See docs/blueprint-format.md. Each run stays under US$3; rerun when one stops at its cap.
+name: blueprint-depth-meaning
+seed: 2100
+prompts_dir: ../../../prompts
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY # pragma: allowlist secret - environment-variable name, no key value
+    json_schema: false
+    timeout_s: 300
+    retry:
+      max_retries: 1
+      base_delay_s: 1
+      max_delay_s: 10
+roles:
+  planner:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+  prose:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 12000
+  critic:
+    provider: openai
+    model: gpt-6.1-sol
+    family: openai
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 32000
+stories:
+  briefs_dir: ../../../benchmark
+  briefs:
+    split: dev
+    ids:
+    - brief-03
+    - brief-08
+  repeat: 4
+  length:
+    tolerance: 0.1
+    max_attempts: 4
+  conditions:
+  - name: meaning
+    pipeline: decoded
+    params:
+      blueprint: data/blueprints/interlopers.sbf
+      meaning: data/blueprints/interlopers-meaning.txt
+      notes: 4
+structured:
+  max_repairs: 3
+prices:
+  openai/gpt-6.1-sol:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+budget:
+  per_run_usd: 3.0

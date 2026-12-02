@@ -1,0 +1,128 @@
+# Blueprint format study (issue 118, 2 December 2026): the 11 shortest-to-encode stories of
+# the pattern pilot's manifest (data/manifest.patterns.yaml), copied unchanged, for a quick
+# test of which blueprint fields two encoders from different model families agree on.
+# Chosen by encoding size, with a mix of endings: twists (The Open Window, Desiree's Baby,
+# The Interlopers), epiphanies (Araby, Eveline, Miss Brill) and horror (Poe).
+
+stories:
+- id: tell-tale-heart
+  title: The Tell-Tale Heart
+  author: Edgar Allan Poe
+  published: 1843
+  kind: horror
+  ebook: 2148
+  source: https://gutenberg.pglaf.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1843
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e
+  start_line: 9279
+  end_line: 9488
+- id: cask-of-amontillado
+  title: The Cask of Amontillado
+  author: Edgar Allan Poe
+  published: 1846
+  kind: revenge
+  ebook: 2148
+  source: https://gutenberg.pglaf.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1846
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e
+  start_line: 4888
+  end_line: 5228
+- id: desirees-baby
+  title: Désirée's Baby
+  author: Kate Chopin
+  published: 1893
+  kind: tragedy
+  ebook: 46650
+  source: https://gutenberg.pglaf.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1893
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1
+  start_line: 3301
+  end_line: 3548
+- id: beyond-the-bayou
+  title: Beyond the Bayou
+  author: Kate Chopin
+  published: 1893
+  kind: quiet literary
+  ebook: 46650
+  source: https://gutenberg.pglaf.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1893
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1
+  start_line: 2232
+  end_line: 2510
+- id: piece-of-string
+  title: The Piece of String
+  author: Guy de Maupassant
+  published: 1883
+  kind: social tragedy
+  ebook: 3090
+  source: https://gutenberg.pglaf.org/cache/epub/3090/pg3090.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1883
+  sha256: 4749cdd03298a4b504efa904ee1842be16b55ba54c7cb263104357782d96cc53
+  start_line: 40202
+  end_line: 40518
+- id: open-window
+  title: The Open Window
+  author: Saki
+  published: 1914
+  kind: comic twist
+  ebook: 269
+  source: https://gutenberg.pglaf.org/cache/epub/269/pg269.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587
+  start_line: 1256
+  end_line: 1400
+- id: interlopers
+  title: The Interlopers
+  author: Saki
+  published: 1919
+  kind: ironic tragedy
+  ebook: 1477
+  source: https://gutenberg.pglaf.org/cache/epub/1477/pg1477.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1919
+  sha256: 06ffef218f648c669deffea8c9c1af037d5865ee64973070d178bb6fcf52103f
+  start_line: 2856
+  end_line: 3084
+- id: araby
+  title: Araby
+  author: James Joyce
+  published: 1914
+  kind: coming of age
+  ebook: 2814
+  source: https://gutenberg.pglaf.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c
+  start_line: 725
+  end_line: 962
+- id: eveline
+  title: Eveline
+  author: James Joyce
+  published: 1914
+  kind: quiet literary
+  ebook: 2814
+  source: https://gutenberg.pglaf.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c
+  start_line: 962
+  end_line: 1147
+- id: miss-brill
+  title: Miss Brill
+  author: Katherine Mansfield
+  published: 1920
+  kind: quiet literary
+  ebook: 1429
+  source: https://gutenberg.pglaf.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1920
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79
+  start_line: 5108
+  end_line: 5296
+- id: hands
+  title: Hands
+  author: Sherwood Anderson
+  published: 1919
+  kind: character study
+  ebook: 416
+  source: https://gutenberg.pglaf.org/cache/epub/416/pg416.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1919
+  sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc
+  start_line: 514
+  end_line: 742

@@ -1,0 +1,56 @@
+# Blueprint format study (issue 118, 2 December 2026): stories decoded from the full
+# blueprint with the meaning notes (data/blueprints/interlopers-meaning.txt) against those
+# decoded from it without them, same briefs, seeds and notes (version 4). Two judges from
+# two families; a version wins a pair only when both prefer it in both orders. See
+# docs/blueprint-format.md.
+#
+#   source .nde/claude-env.sh
+#   nde run configs/blueprints/format/judges-meaning.yaml
+#   nde review compare blueprint-depth-meaning
+#
+# Prices: claude-fable-5-2 $8 input and $40 output per million tokens (Anthropic, checked
+# 2 December 2026); gpt-6.2-sol $2 and $10 (OpenAI, checked 29 November 2026).
+name: blueprint-depth-meaning-judges
+seed: 2400
+prompts_dir: ../../../prompts
+
+providers:
+  anthropic:
+    api: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 600
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY  # pragma: allowlist secret - a variable name, not a key
+    json_schema: false
+    timeout_s: 300
+
+judges:
+  batch: blueprint-depth-meaning
+  batches_dir: ../../../batches
+  modes: [pairwise]
+  pairwise_prompt: {template: judge_coherence, version: 1}
+  min_families: 2
+  allow_generator_families: true  # the OpenAI judge shares the writer's family; both must agree
+  panel:
+    - provider: anthropic
+      model: claude-fable-5-2
+      family: anthropic
+      params: {effort: high, max_tokens: 16000}
+    - provider: openai
+      model: gpt-6.2-sol
+      family: openai
+      params: {reasoning_effort: high, max_completion_tokens: 16000}
+
+structured:
+  max_repairs: 2
+
+prices:
+  anthropic/claude-fable-5-2: {input_per_mtok: 8.00, output_per_mtok: 40.00}
+  openai/gpt-6.2-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+
+budget:
+  # 8 pairs x 2 orders x 2 judges = 32 calls.
+  per_run_usd: 3.00  # AGENTS.md: runs with OpenAI calls stay at US$3 or less; rerun if it stops
