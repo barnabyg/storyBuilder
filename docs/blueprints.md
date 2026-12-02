@@ -90,7 +90,7 @@ Viewpoint, protagonist change and character entries are reported but not require
 reference, the source story is also encoded a second time with another seed: two
 encodings of the same story differ too, and decoded stories should be read against that.
 With `--scene-breaks`, a break line marks where each written scene starts before the
-decoded story is encoded.
+decoded story is encoded; `--seed` encodes with another seed than the config's.
 
 ## Commands
 
@@ -106,6 +106,7 @@ uv run nde run configs/blueprints/decode-repeats-v2.yaml
 uv run nde run configs/blueprints/decode-repeats-v4.yaml
 uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-enc2
 uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-breaks --scene-breaks
+uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-breaks-s2610 --scene-breaks --seed 2610
 uv run nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns --set v2 runs/<v2 run> runs/blueprints/roundtrip-repeats-v2 --set v3 runs/<v3 run> runs/blueprints/roundtrip-repeats --set v4 runs/<v4 run> runs/blueprints/roundtrip-repeats-v4
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
@@ -461,9 +462,45 @@ add 15 words to about 2,000, under 1% of any position. Encoder version 2, the sa
   trip for the first time.
 - **The ending is now the main failure.** Six stories fail only on the ending; one fails
   on the climax and main reversal.
-- **The encoder's ending call is unstable.** Between the unmarked and marked runs, five of
+- **The break lines changed the ending call.** Between the unmarked and marked runs, five of
   the eight stories changed ending code, though the text differed only by the break lines.
-  Twists fell from 4 to 2; the judge found 7. One encoding at medium effort is not a
-  reliable reading of the ending.
+  Twists fell from 4 to 2; the judge found 7. Three encodings of the marked stories (below)
+  show the call does not vary by chance.
 
 Encoding again with the breaks cost US$0.40. The blueprint trial has cost US$18.17 in all.
+
+### The ending, encoded three times
+
+The round trip's `--seed` option encodes with another seed. The marked version 4 stories
+were encoded twice more, with seeds 2610 and 2620; round trips in
+`runs/blueprints/roundtrip-repeats-v4-breaks-s2610` and `-s2620`. The source encoded
+again was a twist every time.
+
+| Story | Judge | Unmarked | Marked, three seeds |
+| --- | --- | --- | --- |
+| brief 03 | ironic | against hope | ironic ×3 |
+| brief 03 run 2 | twist | twist | ironic ×3 |
+| brief 03 run 3 | twist | ironic | against hope ×3 |
+| brief 03 run 4 | twist | twist | twist ×3 |
+| brief 08 | twist | twist | ironic ×3 |
+| brief 08 run 2 | twist | ironic | ironic ×3 |
+| brief 08 run 3 | twist | twist | twist ×3 |
+| brief 08 run 4 | twist | ironic | ironic ×3 |
+
+- **The ending call is stable for a given text.** All three seeds gave every story the
+  same ending code, while scene counts and other details varied. So one encoding is
+  enough, and the round-trip results repeat: brief 08 run 3 passed all three times; scene
+  roles passed in 23 of the 24 encodings.
+- **The encoder and the judge answer different central questions.** In the three stories
+  checked (brief 08, brief 03 run 2, brief 08 run 4), the encoder records the late,
+  held-back reveal that the judge calls the twist. But it frames the central question
+  around the protagonist's mid-story problem, one the protagonist caused (crossed
+  speeches, a cleared fax). Measured against that question the ending is ironic. The
+  judge frames the question around the late reveal.
+- **So the decoded stories carry a second plot line the source lacks.** The source's
+  encodings always pick the twist's question. The decoded stories give the protagonist a
+  self-made problem that dominates the middle, and the ending code depends on which
+  question a reader takes as central. The round trip's ending check fails on that, not
+  on noise.
+
+The two extra encodings cost US$0.88. The blueprint trial has cost US$19.05 in all.
