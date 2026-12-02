@@ -1,9 +1,17 @@
 """Gateway configuration: providers and the model bound to each role."""
 
 from collections.abc import Mapping
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+)
 
 
 class Strict(BaseModel):
@@ -35,6 +43,15 @@ class ProviderConfig(Strict):
     # Whether the provider supports JSON-schema response mode (`response_format`).
     json_schema: bool = False
     retry: RetryConfig = Field(default_factory=RetryConfig)
+
+    @model_serializer(mode="wrap")
+    def _omit_default_api(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # Config hashes bind registered runs, so a provider on the default API serialises
+        # as it did before `api` existed.
+        data: dict[str, Any] = handler(self)
+        if self.api == "openai":
+            data.pop("api", None)
+        return data
 
     def resolved_base_url(self, environ: Mapping[str, str]) -> str:
         if self.base_url_env and environ.get(self.base_url_env):
