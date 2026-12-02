@@ -443,6 +443,20 @@ def test_a_main_reversal_and_a_later_twist_are_kept_as_two_turns() -> None:
     assert "two big turns" not in describe(blueprint, 3)
 
 
+def test_version_5_ties_the_central_question_to_the_twist() -> None:
+    blueprint = encoded(
+        ending="twist",
+        reveals=[
+            {"fact": "a", "learner": "reader", "paragraph": 9, "withheld": True, "major": True}
+        ],
+    )
+    line = "The central question is the one the twist answers."
+
+    assert describe(blueprint).splitlines()[1].startswith(line)
+    assert line not in describe(blueprint, 4)
+    assert line not in describe(encoded(ending="ironic"))
+
+
 def test_the_turns_check_reads_each_story_once_and_gives_a_verdict(
     tmp_path: Path,
     fake_llm: FakeOpenAI,

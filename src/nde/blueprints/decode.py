@@ -61,10 +61,13 @@ PAYOFFS = {
 # Versions of the structural notes, kept so each trial's prompts can be reproduced
 # exactly (docs/blueprints.md). 2 names the ending only. 3 explains what the ending means
 # and marks the twist. 4 also keeps the main reversal and a later twist apart as two
-# turns, after version 3's twist mark drew the main reversal to the end.
+# turns, after version 3's twist mark drew the main reversal to the end. 5 also ties the
+# central question to the twist, after version 4's stories built their middles around a
+# problem the protagonist caused, which the encoder read as an ironic ending.
 NOTES_EXPLAINED: Final = 3
 NOTES_SEPARATE_TURNS: Final = 4
-NOTES: Final = NOTES_SEPARATE_TURNS
+NOTES_CENTRAL_QUESTION: Final = 5
+NOTES: Final = NOTES_CENTRAL_QUESTION
 
 
 def person(code: str) -> str:
@@ -125,6 +128,18 @@ def _two_turns_line(blueprint: Blueprint) -> str:
         "main reversal is the biggest turn in the protagonist's fortunes or relationships. "
         "The twist comes later and recasts it; it does not replace it, and the main "
         "reversal is not held back to the end to serve as the twist."
+    )
+
+
+def _central_question_line(blueprint: Blueprint) -> str:
+    if twist(blueprint) is None:
+        return ""
+    return (
+        "The central question is the one the twist answers. Raise it early and keep the "
+        "whole story driving towards it, so the twist's answer settles it. Do not build "
+        "the story around trouble the protagonist causes by their own mistake: a central "
+        "question about putting right a problem the characters made themselves ends in "
+        "irony, not a twist."
     )
 
 
@@ -223,6 +238,8 @@ def describe(blueprint: Blueprint, notes: int = NOTES) -> str:
     ]
     if notes >= NOTES_SEPARATE_TURNS and two_turns(blueprint) is not None:
         lines.insert(1, _two_turns_line(blueprint))
+    if notes >= NOTES_CENTRAL_QUESTION and twist(blueprint) is not None:
+        lines.insert(1, _central_question_line(blueprint))
     for number in range(1, len(blueprint.scenes()) + 1):
         lines += scene_lines(blueprint, number, notes)
     return "\n".join(lines)
@@ -249,6 +266,8 @@ def decoding_brief(brief: Brief, blueprint: Blueprint, notes: int = NOTES) -> De
     )
     if notes >= NOTES_SEPARATE_TURNS and two_turns(blueprint) is not None:
         ending += " " + _two_turns_line(blueprint)
+    if notes >= NOTES_CENTRAL_QUESTION and twist(blueprint) is not None:
+        ending += " " + _central_question_line(blueprint)
     return DecodingBrief.model_validate(brief.model_dump() | {"structure_ending": ending})
 
 
@@ -259,7 +278,7 @@ class DecodedParams(ContinuityParams):
         default_factory=lambda: PromptRef(template="pattern_plan", version=1)
     )
     # Which version of the structural notes the prompts get; see NOTES.
-    notes: Literal[2, 3, 4] = NOTES
+    notes: Literal[2, 3, 4, 5] = NOTES
 
 
 class DecodedPlan(ContinuityPlan):
