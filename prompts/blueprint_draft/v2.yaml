@@ -1,0 +1,89 @@
+system: >-
+  You are a careful literary analyst who maps the structure of published short
+  stories. You record only what the text shows, cite paragraph numbers, and
+  answer with a single JSON object and no other text.
+user: |-
+  This is the short story "$title" by $author, with numbered paragraphs:
+
+  $story
+
+  Map its structure, not its wording. Another analyst will map the same story
+  independently, so follow the definitions below exactly rather than your own
+  sense of what matters.
+
+  The central question.
+  - The protagonist is the character whose wants the story follows most closely.
+  - The central question is the one question about the protagonist's situation
+    that the whole story keeps open and the ending settles. Choose the question
+    the ending answers, not a problem that dominates only the middle.
+  - Give its kind, taking the first of these that fits: "danger" (will they
+    survive or escape), "truth" (will a hidden truth come out, or stay
+    hidden), "relationship" (will a bond form, hold or break), "choice" (what
+    will they decide to do), "goal" (will they get or achieve something).
+  - Give what opposes the protagonist: "person", "nature", "society", "self"
+    (their own nature or fears) or "fate" (chance or forces no one controls).
+  - Give the paragraph where the question is first clearly raised and the
+    paragraph where it is answered (the last paragraph if it is never answered).
+
+  The ending, as plain answers rather than a label.
+  - answered: is the central question answered by the end?
+  - outcome for the protagonist: "wanted" (they get what they wanted),
+    "not_wanted", "mixed", or "unclear".
+  - late_reveal: in the last fifth of the story, does a fact held back until
+    then come out, so the earlier events read differently? This is a twist.
+  - realisation: near the end, does the protagonist come to see themselves or
+    their situation differently, without a new fact coming out? This is an
+    epiphany. A story can have both, or neither.
+  - self_caused: does the outcome come mainly from the protagonist's own
+    choices or actions?
+  - defeats_intent: does the outcome turn the protagonist's own intentions or
+    actions against what they meant?
+
+  The turns: the one to four biggest changes in the protagonist's situation.
+  - For each: the paragraph, its kind ("fortune": their prospects change;
+    "relationship": how characters stand with one another changes;
+    "knowledge": what they or the reader understand changes; "decision": they
+    commit to a new course), whether it is better or worse for the protagonist,
+    and its size from 1 (small) to 3 (it changes the whole story's direction).
+  - Mark exactly one turn as the main turn: the biggest change in the
+    protagonist's fortunes or relationships.
+  - twist_paragraph: the paragraph of the late reveal if there is one;
+    otherwise null. It is never also the main turn.
+
+  The climax: the paragraph of the decisive event, where the protagonist's
+  struggle comes to a head. A later explanation, reveal or reflection is not
+  the climax.
+
+  Scenes: divide the story into its scenes, in order. A scene is a continuous
+  stretch of action in one time and place. A new scene starts only where the
+  time or place changes, or a line of asterisks marks a break. A new topic of
+  talk, a remembered episode or a passage of description inside a scene does
+  not start a new one. Give each scene's first paragraph, its function, how tense it is at its
+  start and at its end from 0 (calm) to 4 (extreme). Functions:
+  - "setup": introduces the situation before anything disturbs it.
+  - "inciting": the event that disturbs it and raises the central question.
+  - "rising": pressure grows; obstacles, complications and escalations.
+  - "turn": a main turn or a major revelation happens here.
+  - "climax": the decisive event.
+  - "resolution": after the climax: consequences, aftermath or a closing image.
+
+  Characters: everyone who acts or speaks, their role, and the paragraph where
+  they first appear.
+
+  Key reveals: only facts whose coming out changes a character's goal or plan,
+  or changes how the reader understands the central question. Most stories have
+  two to six. For each: who learns it ("reader" if only the reader does), the
+  paragraph, and whether the story deliberately held it back until then.
+
+  Payoffs: only concrete details (an object, a habit, a remark, a fact)
+  planted in the first half that later decide or explain a main turn, the
+  climax or the ending. At most four, the most important first. Give both
+  paragraphs.
+
+  Viewpoint: "first_person", "close_third" (one character's mind throughout),
+  "distant_third" (outside every character's mind), or "shifting" (inside more
+  than one character's mind). Protagonist changes: whether the protagonist's
+  beliefs, attitude or sense of themselves change by the end, not only their
+  circumstances.
+
+  Judge from the text, not from what you know of the story's reputation.

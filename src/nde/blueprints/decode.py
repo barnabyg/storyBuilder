@@ -280,6 +280,10 @@ class DecodedParams(ContinuityParams):
     )
     # Which version of the structural notes the prompts get; see NOTES.
     notes: Literal[2, 3, 4, 5] = NOTES
+    # The format study (docs/blueprint-format.md): a text file of meaning notes, made by
+    # `nde blueprints draft-notes`, added to the structural notes and the brief's ending.
+    # Relative to the working directory the run starts in.
+    meaning: str | None = None
 
 
 class DecodedPlan(ContinuityPlan):
@@ -297,6 +301,7 @@ class Decoded(Continuity):
         super().__init__(params)
         self.decoded = params
         self._blueprint: Blueprint | None = None
+        self._meaning: str | None = None
 
     @classmethod
     @override
@@ -306,6 +311,19 @@ class Decoded(Continuity):
     @override
     def check_inputs(self) -> None:
         self.blueprint()
+        self.meaning()
+
+    def meaning(self) -> str:
+        """The meaning notes, or nothing when the run has none."""
+        if self.decoded.meaning is None:
+            return ""
+        if self._meaning is None:
+            path = Path(self.decoded.meaning)
+            try:
+                self._meaning = path.read_text(encoding="utf-8").strip()
+            except OSError as error:
+                raise ConfigError(f"cannot read the meaning notes {path}: {error}") from error
+        return self._meaning
 
     def blueprint(self) -> Blueprint:
         if self._blueprint is None:
@@ -330,6 +348,12 @@ class Decoded(Continuity):
         version = self.decoded.notes
         ctx.brief = decoding_brief(ctx.brief, blueprint, version)
         notes = describe(blueprint, version)
+        meaning = self.meaning()
+        if meaning:
+            heading = "What the structure means:"
+            notes = f"{notes}\n{heading}\n{meaning}"
+            ending = f"{ctx.brief.structure_ending} {heading} {' '.join(meaning.splitlines())}"
+            ctx.brief = ctx.brief.model_copy(update={"structure_ending": ending})
         ctx.keep("blueprint.sbf", render(blueprint))
         ctx.keep("blueprint.md", notes + "\n")
         count = len(blueprint.scenes())

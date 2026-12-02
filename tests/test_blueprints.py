@@ -540,3 +540,33 @@ def test_the_encoder_prompt_gives_the_codebook_ending_meanings() -> None:
 
     for name, meaning in cb.ENDING_MEANINGS.items():
         assert f'"{name}": {meaning}.' in flat
+
+
+def test_meaning_notes_reach_the_planner_and_every_scene(
+    tmp_path: Path, fake_llm: FakeOpenAI, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_API_KEY", "test-key")
+    fake_llm.default = fake_continuity(clean_audits())
+    meaning = tmp_path / "meaning.txt"
+    meaning.write_text("The central question is a danger question.\nA turn at 50%.\n", "utf-8")
+    params = {
+        "repair_tries": 0,
+        "blueprint": str(_blueprint_file(tmp_path)),
+        "meaning": str(meaning),
+    }
+    condition = {"name": "decoded", "pipeline": "decoded", "params": params}
+    config = story_config(fake_llm.base_url, [condition], briefs={"split": "dev", "ids": [BRIEF]})
+    config["roles"]["critic"] = {"provider": "fake", "model": "fake-model", "params": {}}
+
+    run(tmp_path, config)
+
+    plan_requests = [r for r in fake_llm.requests if "story planner" in str(r.body["messages"][0])]
+    planner = last_user_message(plan_requests[0].body)
+    assert "What the structure means:\nThe central question is a danger question." in planner
+    scenes = [
+        last_user_message(r.body)
+        for r in fake_llm.requests
+        if "Now write scene" in last_user_message(r.body)
+    ]
+    expected = "What the structure means: The central question is a danger question. A turn at 50%."
+    assert all(expected in scene for scene in scenes)
