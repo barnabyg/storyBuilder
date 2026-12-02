@@ -102,6 +102,7 @@ uv run nde review compare blueprint-decode-dev
 uv run nde run configs/blueprints/decode-repeats.yaml
 uv run nde run configs/blueprints/decode-repeats-v2.yaml
 uv run nde run configs/blueprints/decode-repeats-v4.yaml
+uv run nde blueprints roundtrip configs/blueprints/encode-v2.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<v4 run> --condition decoded --out runs/blueprints/roundtrip-repeats-v4-enc2
 uv run nde blueprints turns configs/blueprints/turns.yaml --blueprint data/blueprints/interlopers.sbf --condition decoded --out runs/blueprints/turns --set v2 runs/<v2 run> runs/blueprints/roundtrip-repeats-v2 --set v3 runs/<v3 run> runs/blueprints/roundtrip-repeats --set v4 runs/<v4 run> runs/blueprints/roundtrip-repeats-v4
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
@@ -399,4 +400,37 @@ The judge found both turns in the source, so the check can tell the two apart.
   meanings as the version 3 and 4 writers, which may make it readier to see a twist.
   Nobody has read the stories.
 
-The check cost US$0.46. The blueprint trial has cost US$16.79 in all.
+The check cost US$0.46.
+
+### Encoder version 2: the ending meanings
+
+The encoder's prompt at version 2 ([`pattern_structure` v2](../prompts/pattern_structure/v2.yaml))
+gives it the codebook's ending meanings; a test keeps the two the same. It encoded the
+version 4 stories again, and the version 2 stories as a control, since the judge found no
+twist in those. Config `configs/blueprints/encode-v2.yaml`; round trips in
+`runs/blueprints/roundtrip-repeats-v4-enc2` and `-v2-enc2`. The pattern pilot's
+definitions stay at version 1. The source encoded again with version 2 still passes: a
+twist, with the main reversal at 683.
+
+| Version 4 stories | Encoder v1 | Encoder v2 | Judge |
+| --- | --- | --- | --- |
+| Twist endings | 1 of 8 | 4 of 8 | 7 of 8 |
+| Ending agrees with the judge | 2 of 8 | 4 of 8 | |
+| Main reversal within 100 of the source | 6 of 8 | 6 of 8 | |
+| Twist ending and main reversal in place | 0 | 3 | |
+| Passed everything except scene roles | 0 | 3 | |
+
+- **The ending meanings help.** The encoder found twice as many twists in the version 4
+  stories, and for the first time three decoded stories (brief 03 run 2, brief 08 runs 1
+  and 3) have both the twist ending and the main reversal where the blueprint puts it.
+  They fail the round trip only on scene roles.
+- **No false twists.** All eight version 2 stories were still encoded as ironic, as the
+  judge read them.
+- **Still short of the judge.** The encoder calls 3 of the judge's 7 twists ironic, and in
+  2 stories it still takes the twist for the main reversal.
+- **Scene roles are now the main failure.** Every decoded story is still split into far
+  more scenes than were written (9 to 29 against 6). The decoded stories have many short
+  paragraphs (brief 08 run 1 has 176) and nothing marks where one written scene ends, so
+  the encoder starts new scenes at small shifts in time or action.
+
+Encoding again with version 2 cost US$0.98. The blueprint trial has cost US$17.77 in all.
