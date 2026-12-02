@@ -101,6 +101,7 @@ uv run nde run configs/blueprints/judges.yaml
 uv run nde review compare blueprint-decode-dev
 uv run nde run configs/blueprints/decode-repeats.yaml
 uv run nde run configs/blueprints/decode-repeats-v2.yaml
+uv run nde run configs/blueprints/decode-repeats-v4.yaml
 uv run nde blueprints roundtrip configs/patterns/define.yaml --blueprint data/blueprints/interlopers.sbf --run runs/<last run> --condition decoded --out runs/blueprints/roundtrip-repeats
 ```
 
@@ -316,4 +317,49 @@ Against version 3's repeats, eight stories each:
 
 The version 2 repeats cost US$3.88 to decode (one of the three capped runs was stopped
 by its time limit; its US$0.81 is counted from the cached responses) and US$0.34 to
-encode again. The blueprint trial has cost US$11.65 in all.
+encode again.
+
+### Version 4: two turns
+
+Version 4 keeps version 3's ending meanings and twist mark, and tells the planner and
+writer that the main reversal and the later twist are two separate turns: the main
+reversal is the biggest turn in the protagonist's fortunes or relationships, and the
+twist recasts it rather than replacing it (`notes: 4`). Four stories per brief, none from
+the cache. Runs `20261201T221518Z` and `20261201T232643Z-blueprint-decode-repeats-v4`;
+round trip in `runs/blueprints/roundtrip-repeats-v4`. No story passed.
+
+| Measure | Brief 03, runs 1 to 4 | Brief 08, runs 1 to 4 |
+| --- | --- | --- |
+| Ending | ironic, as hoped, ironic, twist | ironic in all four |
+| Main reversal (source 683) | 591, 592, 965, 966 | 650, 629, 644, 646 |
+| Climax (source 1000) | 978, 987, 982, 785 | 993, 695, 968, 587 |
+| Scenes (source 6) | 12, 11, 9, 12 | 17, 17, 20, 18 |
+| Scene roles, of 6 | 3, 4, 3, 3 | 2, 1, 4, 2 |
+| Planted details, of 12 | 11, 9, 10, 10 | 11, 11, 11, 11 |
+| Major reveals, of 7 | 5, 5, 6, 5 | 6, 7, 7, 3 |
+
+All three repeated versions, eight stories each:
+
+| Measure | Version 2 | Version 3 | Version 4 |
+| --- | --- | --- | --- |
+| Main reversal within 100 of the source | 6 | 1 | 6 |
+| Twist ending | 0 | 3 | 1 |
+| Climax within 100 of the source | 8 | 7 | 5 |
+| Scene roles matched, of 48 | 26 | 15 | 22 |
+| Major reveals matched, of 56 | 50 | 35 | 44 |
+| Planted details matched, of 96 | 89 | 87 | 84 |
+
+- **Asking for both turns did not get both.** Version 4 kept the main reversal in place as
+  often as version 2, but only one story ended in a twist, and in that story the main
+  reversal moved to the end again, as in version 3. Across 24 stories, no decoded story
+  has had the main reversal in place and a twist ending.
+- **It cost the climax.** In three version 4 stories the climax came well before the end
+  (587 to 785), close to the main reversal, which no earlier version did more than once.
+- **Version 2 remains the best at following the blueprint** on every measure except the
+  twist.
+- **What is not known** is whether the writer cannot write both turns or the encoder does
+  not see them: a twist and an ironic ending are close, and the source's own ending could
+  be read either way. Nobody has read the stories to check.
+
+Version 4 cost US$4.23 to decode and US$0.45 to encode again. The blueprint trial has cost
+US$16.33 in all.
