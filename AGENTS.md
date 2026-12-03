@@ -59,6 +59,9 @@ one-question-at-a-time approach that worked in the G-schema review:
 
 ## Live API testing
 
+**Paused on 2026-12-02:** the owner's OpenAI account is nearly empty. Make no OpenAI
+calls, cached runs excepted, until the owner says it has been topped up.
+
 As of 2026-10-30, agents may run live tests and small experiments against
 `openai` provider models without asking the owner first. Set
 `budget.per_run_usd` to 3 or less on every run. If a run needs more, ask the

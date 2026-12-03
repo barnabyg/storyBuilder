@@ -1,9 +1,10 @@
 # Plan: getting back to the original intent
 
-**Status:** Stages 0–2 done. Stage 2 did not pass on 30 November 2026: structure the AI
-invented by itself gave no gain (7 wins each, 6 ties). The proposal's core premise, that
-structure based on the patterns of successful stories helps, is still untested. The
-owner's [pattern pilot](#stage-2b-the-pattern-pilot) ([issue 115](https://github.com/barnabyg/storyBuilder/issues/115)) tests it next.
+**Status:** Stages 0–2b done. Stage 2 did not pass on 30 November 2026: structure the AI
+invented by itself gave no gain (7 wins each, 6 ties). The owner's
+[pattern pilot](#stage-2b-the-pattern-pilot) then tested structure from successful
+stories on development briefs: 7 wins, no losses, 3 ties, judged by AI. A full test on
+held-out briefs waits for the owner's decision. [Blueprints](blueprints.md) followed.
 **Source:** [the proposal](../Narrative_Diffusion_Writing_Engine_Proposal.md), §14, and the
 [implementation plan](IMPLEMENTATION_PLAN.md#current-position)
 
@@ -196,6 +197,14 @@ AI. It needs no trained model.
 
 Under D8, a full test on held-out briefs follows only if the pilot gives at least a 50%
 chance of passing. **Spend:** about US$15–20, which needs the owner's approval.
+
+**Result (1 December 2026, judged by AI):** the pattern-based version won 7 of 10 pairs,
+lost none and tied 3, for about US$7.60. That is a 39% chance of passing the full test,
+below the standing rule's 50%, so the full test (about US$12) waits for the owner's
+decision. See [the pattern pilot](patterns.md). The owner then asked for
+[blueprints](blueprints.md) ([issue 118](https://github.com/barnabyg/storyBuilder/issues/118)):
+a coded record of a story's structure that many stories can be encoded into and new
+stories decoded from.
 
 ## Stage 3: an editable plan in Story Builder (medium to large effort)
 

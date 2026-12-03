@@ -1,6 +1,6 @@
 # Claude credit trial
 
-**Status:** run on 2 December 2026, with Anthropic credit that expired on 3 December. The
+**Status:** run on 2 December 2026, with Anthropic credit that expires on 3 December. The
 owner approved up to US$90. All results are judged by AI; no person read the stories.
 
 The project's reviews had all come from one OpenAI judge, `gpt-6.2-sol`, of the same
