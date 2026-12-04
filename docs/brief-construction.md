@@ -25,3 +25,18 @@ directory to `uv run python -m nde.blueprints.screen_pair`. Expect two xhigh
 coherence comparisons in opposite orders and a separate knowledge audit for
 each outline. Disagreement stays explicit. This same-model screen cannot
 establish human preference or rule out knowledge gaps.
+
+## Direct construction
+
+Assign a saved core explicitly. From the same root run
+
+```powershell
+uv run python -m nde.blueprints.construct examples/creative-seed.json runs/brief-demo --core data/blueprints/core/cask-of-amontillado.sbf
+```
+
+Repeat with `tell-tale-heart.sbf` for a contrasting ending. The model sees
+only the seed, decoded structural fields, instructions and schema. The source
+snapshot stays private. Check the private construction mapping against the
+numbered outline events (starting at 1). Validation checks marker coverage
+and event references. Whether the proposed events realise the structure
+requires judgement. An unusual structure may itself be recognisable.

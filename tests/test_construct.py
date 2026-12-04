@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 from nde.blueprints.brief_local import MODEL
 from nde.blueprints.construct import Seed, generate
+from nde.blueprints.screen_pair import anonymous
 from nde.briefs import load_briefs
 
 SEED = Seed(genre="drama", theme="loyalty", setting="ferry")
@@ -78,4 +79,42 @@ def test_reject_extras_and_record_bad_reply(
     assert log["status"] == "failed"
     assert log["answer"] == "{}"
     assert log["usage"]["completion_tokens"] == 2
+    assert not list(tmp_path.glob("*/dev/*.yaml"))
+
+
+CORE = Path(__file__).resolve().parents[1] / "data/blueprints/core/cask-of-amontillado.sbf"
+
+
+def mapped() -> dict[str, object]:
+    return {
+        **draft(),
+        "mapping": {f"M{i}": {"event_number": 1, "detail": "departure"} for i in range(1, 16)},
+    }
+
+
+def test_actual_request_and_review_isolation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+
+    requests = respond(monkeypatch, mapped())
+    brief = generate(tmp_path, SEED, 1, CORE)
+    assert "M15" in requests[0]
+    for private in ("cask", "amontillado", "openai", "pattern_structure", "SRC ", str(CORE)):
+        assert private not in requests[0]
+    folder = tmp_path / brief.id
+    assert CORE.name in (folder / "private/source.json").read_text()
+    assert "M15" in (folder / "private/construction.json").read_text()
+    assert json.loads(anonymous(folder)) == draft()
+
+
+@pytest.mark.parametrize(
+    "mapping", [{}, {f"M{i}": {"event_number": 3, "detail": "missing"} for i in range(1, 16)}]
+)
+def test_invalid_mapping(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mapping: dict[str, object]
+) -> None:
+    respond(monkeypatch, {**draft(), "mapping": mapping})
+    with pytest.raises(ValueError, match="Mapping"):
+        generate(tmp_path, SEED, 1, CORE)
+    assert list(tmp_path.glob("*/private/failure.json"))
     assert not list(tmp_path.glob("*/dev/*.yaml"))

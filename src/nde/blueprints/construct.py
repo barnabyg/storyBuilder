@@ -9,6 +9,7 @@ from typing import Annotated
 import yaml
 from pydantic import Field
 
+from nde.blueprints.brief_core import DIRECT, load_core, marker_ids
 from nde.blueprints.brief_local import Local, save
 from nde.briefs import load_briefs
 from nde.files import write_text_lf
@@ -51,9 +52,28 @@ and who learns what and how (say if unchanged). Explain the climax and resolutio
 Keep the brief under 180 words and outline under 600 words. Use concrete details."""
 
 
-def generate(root: Path, seed: Seed, draw: int) -> Brief:
+class Correspondence(Strict):
+    event_number: int = Field(ge=1, description="One-based chronological outline event")
+    detail: Text
+
+
+class Mapped(Draft):
+    mapping: dict[str, Correspondence]
+
+    def check_mapping(self, core: dict[str, object]) -> None:
+        if set(self.mapping) != set(marker_ids(core)):
+            raise ValueError("Mapping must cover exactly the assigned markers")
+        if any(item.event_number > len(self.outline.events) for item in self.mapping.values()):
+            raise ValueError("Mapping refers to a missing outline event")
+
+
+def generate(root: Path, seed: Seed, draw: int, core_path: Path | None = None) -> Brief:
     inputs = seed.model_dump()
-    identity = {"version": 1, "seed": inputs, "draw": draw, "method": "seed"}
+    method = "seed" if core_path is None else "direct"
+    identity: dict[str, object] = {"version": 1, "seed": inputs, "draw": draw, "method": method}
+    core = load_core(core_path) if core_path else None
+    if core is not None:
+        identity["core"] = core
     key = json.dumps(identity, sort_keys=True).encode()
     brief_id = f"brief-{int(hashlib.sha256(key).hexdigest()[:16], 16):02d}"
     folder = root / brief_id
@@ -61,7 +81,19 @@ def generate(root: Path, seed: Seed, draw: int) -> Brief:
     private.mkdir(parents=True)
     save(private / "input.json", identity)
     try:
-        draft = Local(private, draw).ask("generate", COMMON + "\n" + json.dumps(inputs), Draft)
+        local = Local(private, draw)
+        if core is None or core_path is None:
+            draft = local.ask("generate", COMMON + "\n" + json.dumps(inputs), Draft)
+        else:
+            save(
+                private / "source.json",
+                {"path": str(core_path), "sbf": core_path.read_text(encoding="utf-8")},
+            )
+            prompt = "\n".join([COMMON, DIRECT, json.dumps(inputs), json.dumps(core)])
+            mapped = local.ask("generate", prompt, Mapped)
+            mapped.check_mapping(core)
+            save(private / "construction.json", mapped.model_dump(exclude={"brief", "outline"}))
+            draft = mapped
         brief = Brief(id=brief_id, split="dev", **draft.brief.model_dump())
         save(private / "outline.json", draft.outline.model_dump())
         dev = folder / "dev"
@@ -81,9 +113,10 @@ def main() -> None:
     parser.add_argument("seed", type=Path, help="JSON containing only genre, theme and setting")
     parser.add_argument("output", type=Path)
     parser.add_argument("--draw", type=int, default=2400, action="store")
+    parser.add_argument("--core", type=Path, help="Assigned SBF1 core for direct construction")
     args = parser.parse_args()
     seed = Seed.model_validate_json(args.seed.read_bytes())
-    print(generate(args.output, seed, args.draw).id)
+    print(generate(args.output, seed, args.draw, args.core).id)
 
 
 if __name__ == "__main__":
