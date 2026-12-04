@@ -1,0 +1,65 @@
+# Twelve planning briefs
+
+This exploratory pilot is the owner checkpoint for #134. Keep its report
+private until the blind [owner review](pilot-owner.md) is recorded.
+
+## Run from the repository root
+
+Use the pinned uv and [local Qwen server](local-llm.md) on 127.0.0.1 port
+5001 with 32,768 tokens of context. Allow several hours. The optional
+source fetch downloads missing public-domain volumes and checks their
+manifest hashes. Omit it if both originals are already cached.
+
+```powershell
+uv run python -m nde.blueprints.pilot_report runs/pilot134 --run --fetch-source
+```
+
+Expect a private report.json and a directory per seed and core. A fully
+successful run has 12 proposals, 12 pair comparisons and 108 local calls.
+Check that each seed-only input has a different draw and no core. Compare
+the forward and reverse packets. The stories should swap positions and the
+report should restore the method labels before counting agreement.
+
+Use a fresh output directory for an independent replay. Use only one writer
+per directory. Repeating the command skips existing attempt directories,
+including failed or interrupted ones. A missing result stays missing and
+causes a nonzero exit. Inspect failure.json and the individual request logs.
+Omit both flags to rebuild just the report offline. Keep the entire output
+directory for replay. Git ignores it. Sampling and the random creative
+presentation order can differ on replay. The saved requests and private
+keys preserve the actual orders.
+
+## Frozen comparison
+
+The [design](../examples/brief-pilot/design.json) fixes two new open prompts,
+two previously exercised Poe cores and the draw allocation before generation.
+The earlier ferry examples are excluded. The two cores contrast successful
+concealment with confession but share an author. Neither is a holdout.
+
+Each cell gets a fresh seed-only control, direct construction and backwards
+construction. All use the same generation allowance and no repairs. The
+extra planning notes consume part of that allowance. Every judge uses the
+same local model at xhigh. No hosted fallback or registered gate is involved.
+
+- Compare every pair for reading preference using the briefs alone with
+  their seed. Separately compare causal coherence with outlines. Reverse
+  both comparisons. A stable tie, an order disagreement and a missing vote
+  have different meanings.
+- Compare each proposal against both anonymous cores in both orders.
+  For controls the cell core is only a reference. Audit character knowledge
+  once per proposal independently of the pair votes.
+- Screen each proposal, including the control, against the cell original.
+  A flagged dimension warrants inspection. It does not prove copying.
+
+Read the individual rows before the marginal counts. Pair sides count
+each comparison twice, once per participant. There are only four matched
+cells and two independent seed prompts. Repeated comparisons share stories.
+A pooled win rate would overstate the evidence. Inspect reversals across
+seeds and cores, missing draws and order sensitivity. The generator also
+judges its own work. The deliberately balanced human sample cannot estimate
+population agreement.
+
+Expansion requires the owner's recorded decision after review and diagnosis.
+Replication depends on a promising development method. Full story writing
+depends on validation. Keep benchmark inputs, registered results and defaults
+unchanged throughout the pilot.

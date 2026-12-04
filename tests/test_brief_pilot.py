@@ -1,0 +1,185 @@
+"""Exercise the complete pilot command with a tiny corpus and a loopback stand-in."""
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+import yaml
+
+from nde.blueprints import pilot_report
+from nde.blueprints.brief_local import MODEL, URL
+from nde.patterns.sources import read_manifest
+
+
+@pytest.fixture
+def output(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    root = Path(__file__).resolve().parents[1]
+    raw = tmp_path / ".nde/pattern-sources/raw"
+    raw.mkdir(parents=True)
+    data = b"Heading\nOriginal passage.\nEnd.\n"
+    stories: list[dict[str, object]] = []
+    for name in ("cask-of-amontillado", "tell-tale-heart"):
+        source = next(
+            s for s in read_manifest(root / "data/manifest.patterns.yaml").stories if s.id == name
+        )
+        (raw / source.file_name).write_bytes(data)
+        stories.append(
+            {
+                **source.model_dump(),
+                "start_line": 1,
+                "end_line": 3,
+                "sha256": hashlib.sha256(data).hexdigest(),
+            }
+        )
+        target = tmp_path / "data/blueprints/core" / f"{name}.sbf"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((root / target.relative_to(tmp_path)).read_bytes())
+    (tmp_path / "data/manifest.patterns.yaml").write_text(yaml.safe_dump({"stories": stories}))
+    design = tmp_path / "examples/brief-pilot"
+    design.mkdir(parents=True)
+    for path in (root / "examples/brief-pilot").glob("*.json"):
+        (design / path.name).write_bytes(path.read_bytes())
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["pilot", "out", "--run"])
+    return tmp_path / "out"
+
+
+def test_failed_attempts_count_once_and_are_never_replaced(
+    output: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[int] = []
+
+    def fail(url: str, **options: Any) -> httpx.Response:
+        assert url == URL
+        calls.append(options["json"]["seed"])
+        raise httpx.ReadTimeout("interrupted")
+
+    monkeypatch.setattr(httpx, "post", fail)
+    for _ in range(2):
+        with pytest.raises(SystemExit, match="Incomplete"):
+            pilot_report.main()
+    assert calls == list(range(13401, 13413))
+    report = json.loads((output / "report.json").read_bytes())
+    assert len(report["pairs"]) == 12
+    assert report["usage"]["unknown_usage"] == 12
+    assert report["proposals"]["method=seed"]["generation"] == {"failed": 4}
+
+
+def replies() -> dict[str, object]:
+    root = Path(__file__).resolve().parents[1]
+    draft = json.loads((root / "examples/source-review/festival.json").read_bytes())
+    mapping = {f"M{i}": {"event_number": 1, "detail": "private mapping"} for i in range(1, 16)}
+    mapped = {**draft, "mapping": mapping}
+    plan = dict.fromkeys(
+        [
+            "ending_obligations",
+            "required_climax",
+            "reversal",
+            "motivations",
+            "initial_circumstances",
+            "forward_causal_check",
+            "forward_knowledge_check",
+        ],
+        "private plan",
+    )
+    fit = dict.fromkeys(
+        [
+            "scene_boundaries_and_roles",
+            "major_turns_and_reversal_setup",
+            "climax_and_resolution",
+            "motivation_and_causal_links",
+        ],
+        "event one",
+    )
+    evidence: dict[str, object] = {
+        **fit,
+        "fit": "partial",
+        "forced_coincidences": [],
+        "missing_evidence": [],
+    }
+    parallel = {"severity": "none", "uncertain": False, "evidence": "different events"}
+    return {
+        "Draft": draft,
+        "Mapped": mapped,
+        "Backwards": {
+            "plan": {**plan, "dependencies": ["arrival"], "unresolved_conflicts": []},
+            "final": mapped,
+        },
+        "Comparison": {"A": evidence, "B": evidence, "better_fit": "tie", "reason": "equal"},
+        "Knowledge": {
+            "traces": [
+                {
+                    "actor": "Rhea",
+                    "action_and_required_fact": "invitation",
+                    "earlier_source_or_gap": "meeting",
+                    "verdict": "uncertain",
+                }
+            ]
+        },
+        "Assessment": {
+            "shared_structure": "reversal",
+            **dict.fromkeys(
+                ["characters", "relationships", "devices", "revelations", "event_sequence"],
+                parallel,
+            ),
+        },
+        "Vote": {
+            "preferred": "tie",
+            **dict.fromkeys(
+                [
+                    "appeal",
+                    "originality",
+                    "motivation",
+                    "dramatic_potential",
+                    "thematic_integration",
+                    "seed_fidelity",
+                ],
+                "equal",
+            ),
+        },
+        "_Comparison": {"preferred": "A", "reason": "first"},
+    }
+
+
+def test_complete_cross_and_blind_orders(output: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    answers = replies()
+    calls: list[str] = []
+
+    def post(url: str, **options: Any) -> httpx.Response:
+        assert url == URL
+        body = options["json"]
+        prompt, schema = body["messages"][0]["content"].rsplit("\n", 1)
+        name = json.loads(schema)["title"]
+        calls.append(name)
+        if name == "Draft":
+            assert "markers" not in prompt
+        if name not in {"Draft", "Mapped", "Backwards"}:
+            assert body["reasoning_effort"] == "xhigh"
+            assert "private mapping" not in prompt
+            assert "private plan" not in prompt
+        message = {"reasoning_content": "thinking", "content": json.dumps(answers[name])}
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={
+                "model": MODEL,
+                "usage": {"prompt_tokens": 2, "completion_tokens": 1},
+                "choices": [{"finish_reason": "stop", "message": message}],
+            },
+        )
+
+    monkeypatch.setattr(httpx, "post", post)
+    pilot_report.main()
+    pilot_report.main()
+    report = json.loads((output / "report.json").read_bytes())
+    assert report["complete"]
+    assert len(calls) == report["usage"]["calls"] == 108
+    assert calls.count("Knowledge") == 12
+    assert report["pair_sides"]["method=direct"]["coherence"] == {"disagreement": 8}
+    assert report["pair_sides"]["method=seed"]["preference"] == {"tie": 8}
+    assert report["usage"]["prompt_tokens"] == 216
+    assert report["usage"]["cost_usd"] == 0

@@ -22,7 +22,7 @@ class _Knowledge(BaseModel):
     evidence: str = Field(min_length=1)
 
 
-def _compare(first: str, second: str, step: str, ask: Ask) -> _Comparison:
+def compare_order(first: str, second: str, step: str, ask: Ask) -> _Comparison:
     prompt = f"""Compare the causal coherence of these two proposed stories.
 Check each outline against its own brief. Do motives, timing and prior events support
 each major decision, climax and resolution? Ignore order, length, style and novelty.
@@ -52,8 +52,8 @@ Return JSON only.
 
 def screen(left: str, right: str, ask: Ask) -> dict[str, object]:
     """Use independent xhigh calls. Propagate missing or invalid orders as failures."""
-    forward = _compare(left, right, "coherence-forward-v1", ask)
-    reverse = _compare(right, left, "coherence-reverse-v1", ask)
+    forward = compare_order(left, right, "coherence-forward-v1", ask)
+    reverse = compare_order(right, left, "coherence-reverse-v1", ask)
     first = {"A": "left", "B": "right", "tie": "tie"}[forward.preferred]
     second = {"A": "right", "B": "left", "tie": "tie"}[reverse.preferred]
     return {

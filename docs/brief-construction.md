@@ -59,6 +59,9 @@ how the model arrived at the story.
 
 ## Evaluating the same draws
 
+For the frozen twelve-brief comparison and blind owner checkpoint, see
+[the pilot instructions](brief-pilot.md).
+
 Keep the draw directories intact. Each evaluation reads a different selection
 of the saved material. Use a fresh output directory for each comparison.
 

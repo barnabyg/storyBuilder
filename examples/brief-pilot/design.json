@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "base": "0e6a2fa5c0e2f1469960d62c02786667d1f9be96",
+  "seeds": ["garden", "orbit"],
+  "cores": ["cask-of-amontillado", "tell-tale-heart"],
+  "methods": ["seed", "direct", "backwards"],
+  "first_draw": 13401,
+  "allocation": "Increment once per attempt in listed order, method fastest. Never replace failures.",
+  "analysis": "All within-cell pairs, both orders for preference and coherence. Separate knowledge, two-core fit and assigned-source resemblance for every usable draw including controls. Count disagreements, ties and missing separately. Describe each cell and marginal counts. Only two seeds, no population claim.",
+  "review": "Select six readable pairs, targeting two per contrast, both seeds and cores equally, and examples of guided wins and non-wins or disagreement where available. Balance presentation. Collect blind preferences before disclosure. No expansion without owner decision."
+}
