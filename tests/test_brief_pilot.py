@@ -10,7 +10,7 @@ import httpx
 import pytest
 import yaml
 
-from nde.blueprints import pilot_report
+from nde.blueprints import pilot_owner, pilot_report
 from nde.blueprints.brief_local import MODEL, URL
 from nde.patterns.sources import read_manifest
 
@@ -174,6 +174,7 @@ def test_complete_cross_and_blind_orders(output: Path, monkeypatch: pytest.Monke
 
     monkeypatch.setattr(httpx, "post", post)
     pilot_report.main()
+    pilot_owner.prepare(output)
     pilot_report.main()
     report = json.loads((output / "report.json").read_bytes())
     assert report["complete"]
