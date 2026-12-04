@@ -1,4 +1,4 @@
-"""A loopback-only, replayable call for exploratory brief construction."""
+"""Loopback-only, replayable calls for brief construction and evaluation."""
 
 import json
 import time
@@ -64,15 +64,23 @@ class Local:
             response = httpx.post(
                 URL, json=body, timeout=7200, trust_env=False, follow_redirects=False
             )
+            log["http_status"] = response.status_code
             response.raise_for_status()
             data = response.json()
+            # Even an unusable choice can have billable token counts.
+            log.update(model=data.get("model"), usage=data.get("usage"))
             choice = data["choices"][0]
             finish = choice["finish_reason"]
+            log["finish"] = finish
             message = choice["message"]
             answer = final_answer(message, finish) if judge else message["content"]
-            log.update(model=data["model"], usage=data["usage"], finish=finish, answer=answer)
+            log["answer"] = answer
             if data["model"] != MODEL or finish != "stop":
                 raise ValueError("Unexpected local model or incomplete answer")
+            if judge and not answer:
+                raise ValueError("Missing or invalid KoboldCpp thinking response")
+            if not data.get("usage"):
+                raise ValueError("Missing KoboldCpp token usage")
             result = schema.model_validate_json(
                 answer.strip().removeprefix("```json").removesuffix("```").strip()
             )
