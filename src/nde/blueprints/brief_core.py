@@ -6,6 +6,7 @@ from typing import cast
 from nde.blueprints import codebook as cb
 from nde.blueprints import decode
 from nde.blueprints.blueprint import (
+    Blueprint,
     EntryMarker,
     Marker,
     PointMarker,
@@ -46,8 +47,12 @@ def _describe(marker: Marker) -> str:
 
 
 def load_core(path: Path) -> dict[str, object]:
+    return project_core(parse(path.read_text(encoding="utf-8")))
+
+
+def project_core(blueprint: Blueprint) -> dict[str, object]:
     """Project through the codebook, omitting even the source word count and encoder."""
-    blueprint = decode.core(parse(path.read_text(encoding="utf-8")))
+    blueprint = decode.core(blueprint)
     return {
         "viewpoint": decode.VIEWPOINTS[blueprint.viewpoint],
         "ending": decode.ending_line(blueprint),
