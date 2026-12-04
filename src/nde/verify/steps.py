@@ -15,6 +15,10 @@ from pathlib import Path
 
 # Files excluded from the secret scan, each with its justification.
 _SECRET_SCAN_EXCLUDES: dict[str, str] = {
+    # Hex High Entropy String: the public Git commit in the frozen pilot design.
+    # JSON cannot carry an inline pragma. Preserve the exact pre-run bytes and
+    # review this exception if the design changes or gains any other identifiers.
+    "examples/brief-pilot/design.json": "frozen pilot base commit",
     # SHA-256 checksums of prompt templates: high-entropy hex by design, and
     # JSON has no comments to carry an inline allowlist pragma.
     "prompts/checksums.json": "prompt template checksums",
