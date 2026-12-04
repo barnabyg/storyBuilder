@@ -59,6 +59,8 @@ one-question-at-a-time approach that worked in the G-schema review:
 
 ## Live API testing
 
+Agents may freely use [zero-priced local KoboldCpp](docs/local-llm.md) for development. Use xhigh in both orders for first-pass coherence checks and review knowledge leaks separately.
+
 **Paused on 2026-12-02:** the owner's OpenAI account is nearly empty. Make no OpenAI
 calls, cached runs excepted, until the owner says it has been topped up.
 

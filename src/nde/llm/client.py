@@ -1,7 +1,7 @@
 """A minimal client for OpenAI-compatible chat-completions endpoints."""
 
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, TypedDict, cast
@@ -84,10 +84,20 @@ class OpenAICompatibleClient:
     def close(self) -> None:
         self._http.close()
 
+    def _body(self, request: ChatRequest) -> dict[str, Any]:
+        return request.body()
+
+    @staticmethod
+    def _answer(message: Mapping[str, object], _finish: str | None, /) -> str:
+        content = message.get("content")
+        return content if isinstance(content, str) else ""
+
     def chat(self, request: ChatRequest) -> ChatResult:
         started = time.monotonic()
-        response = self._request("POST", "chat/completions", body=request.body())
-        result = _parse_completion(response, request.model, time.monotonic() - started)
+        response = self._request("POST", "chat/completions", body=self._body(request))
+        result = _parse_completion(
+            response, request.model, time.monotonic() - started, self._answer
+        )
         if result.finish_reason == "content_filter":
             raise ContentRefusedError("the provider's content filter stopped the response")
         return result
@@ -149,14 +159,18 @@ def _status_error(response: httpx.Response) -> ProviderError:
     return InvalidRequestError(text, status=status)
 
 
-def _parse_completion(response: httpx.Response, requested_model: str, latency: float) -> ChatResult:
+def _parse_completion(
+    response: httpx.Response,
+    requested_model: str,
+    latency: float,
+    answer: Callable[[Mapping[str, object], str | None], str],
+) -> ChatResult:
     try:
         data: dict[str, Any] = response.json()
         choice: dict[str, Any] = data["choices"][0]
-        content: object = choice["message"].get("content")
         usage: dict[str, Any] = data.get("usage") or {}
         return ChatResult(
-            text=content if isinstance(content, str) else "",
+            text=answer(choice["message"], choice.get("finish_reason")),
             model=str(data.get("model") or requested_model),
             input_tokens=int(usage.get("prompt_tokens", 0)),
             output_tokens=int(usage.get("completion_tokens", 0)),

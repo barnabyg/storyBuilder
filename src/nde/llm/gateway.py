@@ -15,6 +15,7 @@ from nde.llm.cache import CacheMode, CacheStats, ResponseCache, cache_key
 from nde.llm.client import ChatRequest, ChatResult, Message, OpenAICompatibleClient
 from nde.llm.config import ModelBinding, ProviderConfig, RetryConfig
 from nde.llm.errors import ProviderError, RateLimitedError
+from nde.llm.kobold import KoboldThinkingClient
 from nde.llm.ledger import CostLedger, Pricing
 from nde.llm.structured import StructuredOutputError, StructuredResult
 
@@ -79,7 +80,11 @@ class Gateway:
         if provider not in self._clients:
             config = self.providers[provider]
             api_key = self.environ.get(config.api_key_env) if config.api_key_env else None
-            kind = AnthropicClient if config.api == "anthropic" else OpenAICompatibleClient
+            kind = {
+                "anthropic": AnthropicClient,
+                "openai": OpenAICompatibleClient,
+                "kobold-thinking": KoboldThinkingClient,
+            }[config.api]
             self._clients[provider] = kind(
                 config.resolved_base_url(self.environ),
                 api_key=api_key,
@@ -145,8 +150,11 @@ class Gateway:
         )
 
     def _cache_key(self, binding: ModelBinding, prompt: Prompt, request: ChatRequest) -> str:
-        base_url = self.providers[binding.provider].resolved_base_url(self.environ)
-        return cache_key(binding.provider, base_url, prompt.template, prompt.version, request)
+        provider = self.providers[binding.provider]
+        base_url = provider.resolved_base_url(self.environ)
+        key = cache_key(binding.provider, base_url, prompt.template, prompt.version, request)
+        # Ordinary cached text has never passed the thinking and finish checks.
+        return f"kobold-thinking:{key}" if provider.api == "kobold-thinking" else key
 
     def _chat_with_retries(self, provider: str, request: ChatRequest) -> tuple[ChatResult, int]:
         """Call the provider, retrying retryable errors under its policy."""

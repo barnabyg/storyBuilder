@@ -34,7 +34,7 @@ class ProviderConfig(Strict):
     base_url: str
     # Which API the provider speaks: OpenAI-compatible chat completions, or Anthropic's
     # Messages API.
-    api: Literal["openai", "anthropic"] = "openai"
+    api: Literal["openai", "anthropic", "kobold-thinking"] = "openai"
     # Environment variable that, when set, overrides base_url.
     base_url_env: str | None = None
     # Environment variable holding the API key. None for servers that need no key.
