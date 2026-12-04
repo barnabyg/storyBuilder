@@ -90,17 +90,17 @@ def construct_cell(cell: Path, seed: Seed, core: Path, methods: list[str], start
                 if json.loads(path.read_bytes()) != expected:
                     raise ValueError(f"Existing draw differs from the frozen allocation: {path}")
             continue
-        try:
-            generate(
+        attempt(
+            folder,
+            partial(
+                generate,
                 folder,
                 seed,
                 number,
                 None if method == "seed" else core,
                 backwards=method == "backwards",
-            )
-        except Exception as error:
-            folder.mkdir(parents=True, exist_ok=True)
-            save(folder / "failure.json", {"error": str(error)})
+            ),
+        )
 
 
 def resemblance(draw: Path, original: str, out: Path) -> None:
