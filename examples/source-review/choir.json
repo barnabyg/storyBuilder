@@ -1,0 +1,28 @@
+{
+  "brief": {
+    "genre": "community drama",
+    "premise": "I run a pay-what-you-can choir. On concert day the hall manager wants numbered seats sold at a flat rate to cover a sudden shortfall.",
+    "protagonist": {"name": "Jo", "description": "A stubborn conductor who believes the back row belongs to anyone willing to sing."},
+    "central_conflict": "Can I keep admission free and still pay the hall by the end of the night?",
+    "themes": ["belonging", "the cost of access"],
+    "ending_constraint": {"kind": "happy", "detail": "I keep the doors open, and months later another choir uses our arrangement."},
+    "min_scenes": 10,
+    "max_scenes": 10
+  },
+  "outline": {
+    "events": [
+      {"event": "I lay out donation bowls while the hall manager counts chairs.", "motivation": "I want every neighbour to come. He needs to cover costs.", "cause": "Tonight is our winter concert.", "knowledge_change": "We both expect the council subsidy."},
+      {"event": "A council notice defers payment until spring. The manager prints tickets.", "motivation": "He cannot extend more credit.", "cause": "The council has frozen disbursements.", "knowledge_change": "We know the size of the shortfall."},
+      {"event": "Our treasurer arrives with the empty cash box.", "motivation": "She wants us to postpone.", "cause": "We paid the accompanist in advance.", "knowledge_change": "I learn there is no reserve."},
+      {"event": "I ask the choir to pledge what they can.", "motivation": "I want to cover admission.", "cause": "Our reserves are gone.", "knowledge_change": "The total covers only half."},
+      {"event": "The manager sets up a ticket desk. Families turn away.", "motivation": "He needs cash tonight.", "cause": "The pledges fall short.", "knowledge_change": "He sees how many would be excluded."},
+      {"event": "The treasurer reads the itemised bill aloud. Half is for resetting the hall for tomorrow's market.", "motivation": "She wants to explain why we must cancel.", "cause": "The singers demand an accounting.", "knowledge_change": "I realise we can pay the balance in labour."},
+      {"event": "I offer the choir as the reset crew. The manager crosses out the charge and opens the doors.", "motivation": "I insist on free entry.", "cause": "The singers agree to stay late.", "knowledge_change": "The families learn they may come in."},
+      {"event": "After the encore we race to unfold the market tables before the caretaker locks up.", "motivation": "We must honour the deal.", "cause": "The concert ran late.", "knowledge_change": "I see how little time remains."},
+      {"event": "The manager signs our receipt as the last table goes up.", "motivation": "He recognises the work.", "cause": "We finish on time.", "knowledge_change": "I know we owe nothing."},
+      {"event": "In spring another choir invites me to help set up stalls after their free concert.", "motivation": "I want the arrangement to last.", "cause": "The manager offered them our terms.", "knowledge_change": "I learn the idea has spread."}
+    ],
+    "climax": "The manager accepts labour and opens the doors.",
+    "resolution": "We pay our debt and the arrangement spreads."
+  }
+}
