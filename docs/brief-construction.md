@@ -56,3 +56,61 @@ claims. The plan, mapping, brief and outline share the same single response
 allowance as the other methods. Extra notes consume some of that allowance.
 The requested field order encourages backward construction but cannot prove
 how the model arrived at the story.
+
+## Ferry pilot, 4 December 2026
+
+All five first attempts loaded as ordinary dev briefs. Each used the example
+seed, draw 2400 and local Qwen3.8-27B Q4_K_M. Generation cost US$0. The saved
+requests contained no source labels or encoder metadata. The baseline supplied
+no plot values. Each guided response mapped all 15 assigned markers to existing
+events. Input and output counts below are provider tokens, including notes.
+
+| Method | Core | Brief ID after `brief-` | In | Out | Proposed ending |
+| --- | --- | --- | ---: | ---: | --- |
+| Seed | None | 16823629181805491360 | 1040 | 935 | Elena saves the ferry and loses a colleague's trust. |
+| Direct | Cask | 13766891710860140643 | 1701 | 1717 | Elias calls for rescue and everyone survives. |
+| Direct | Tell-Tale | 1991046594542918008 | 1692 | 1763 | An audit clears Elias but costs his friend the job. |
+| Backwards | Cask | 8643580889727162754 | 2140 | 2984 | Mara intervenes and vindicates her loyalty. |
+| Backwards | Tell-Tale | 734092100445911991 | 2131 | 2530 | Aris tries to shield his team and faces public blame. |
+
+Both guided methods changed the outcome with the assigned ending. Check the
+direct Cask mapping at M15. It claims a reflection weeks later, although the
+referenced outline event ends at rescue. Both backwards plans reported no
+unresolved conflicts. Inspect those claims independently too. All five stories
+converged on workplace safety, so this single seed says little about variety.
+
+Replay records stay in the local `runs/brief-demo` directory, which Git ignores.
+The examples above regenerate the inputs from tracked files. Use a fresh root
+if those draws already exist. For example, after generating the seed and direct
+Cask draws, run this from the repository root for the two-order screen
+
+```powershell
+uv run python -m nde.blueprints.screen_pair runs/brief-demo/brief-16823629181805491360 runs/brief-demo/brief-13766891710860140643 runs/brief-demo/seed-direct
+```
+
+Read `result.json` in the last directory. Left and right follow the command
+arguments even when the judge sees the reverse order. Keep this development
+example separate from the later blinded experiment. It reuses a baseline and
+has no registered pass rule.
+
+### Same-model screening
+
+| Local result directory | Left | Right | Coherence across orders |
+| --- | --- | --- | --- |
+| seed-direct | Seed | Direct Cask | Direct Cask twice |
+| backwards-seed | Backwards Cask | Seed | Disagreement, second item each time |
+| direct-backwards | Direct Tell-Tale | Backwards Tell-Tale | Direct Tell-Tale twice |
+
+Qwen found no knowledge gap in the baseline on either presentation. It returned
+**uncertain** for every guided outline. In the Cask pair of examples, how does
+Elias know the captain's profit motive, and how does Mara learn of the shortcut
+plot? In the Tell-Tale examples, what can the auditor verify about Elias, and
+why does Aris expect layoffs? These are questions for review. A coherence win
+does not settle them. The generator also judged its own work, and the three
+comparisons cover different pairs. They cannot rank the methods reliably.
+
+Across five generation calls, six xhigh comparisons and six separate xhigh
+knowledge checks, the local server reported 26,002 input and 50,826 output
+tokens. All 17 calls completed at US$0 with no failures, retries or repairs.
+Elapsed times include waiting for the shared server. No stories were drafted,
+no human preferences collected and no registered results changed.
