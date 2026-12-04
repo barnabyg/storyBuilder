@@ -238,8 +238,9 @@ These are leads from small samples, judged by AI.
    yet.** A 16-line core gave more coherent stories than the 59-line blueprint and kept
    the big turns, and more instructions (fine markers or meaning notes) made stories worse.
    But against current Story Builder, borrowed cores lost 8 of 12 pairs. A structure that
-   suits the brief, chosen from many blueprints rather than imposed from one, is the
-   untested next step.
+   suits the brief is worth testing. The [brief matching pilot](brief-matching.md)
+   compares two fixed cores with a choice based on how much aftermath the ending needs.
+   A wider library remains untested.
 2. **Keep the fine layer for analysis, under rules.** Reveals and details are worth
    recording only with a rule for what counts, as in the drafts; without one, the analysis
    measures the encoder's habits. Payoffs stayed unreliable under every rule tried, so they
