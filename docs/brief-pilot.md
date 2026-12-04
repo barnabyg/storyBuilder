@@ -60,6 +60,8 @@ judges its own work. The deliberately balanced human sample cannot estimate
 population agreement.
 
 Expansion requires the owner's recorded decision after review and diagnosis.
+For the 4 December run the facilitator keeps the diagnosis in the local
+run directory as findings.md until disclosure. The decision is pending.
 Replication depends on a promising development method. Full story writing
 depends on validation. Keep benchmark inputs, registered results and defaults
 unchanged throughout the pilot.
