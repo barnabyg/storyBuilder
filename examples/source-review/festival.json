@@ -1,0 +1,22 @@
+{
+  "brief": {
+    "genre": "workplace drama",
+    "premise": "At a masked broadcasting festival, a disgraced producer promises a proud critic the first hearing of a disputed lost recording.",
+    "protagonist": {"name": "Rhea", "description": "A producer who has smiled through years of professional slights and wants revenge for one final insult."},
+    "central_conflict": "Rhea wants to destroy Victor's reputation while keeping his trust and escaping blame.",
+    "themes": ["pride", "revenge"],
+    "ending_constraint": {"kind": "happy", "detail": "Rhea gets the revenge she sought and recalls it decades later without facing consequences."}
+  },
+  "outline": {
+    "events": [
+      {"event": "Rhea recalls the insult she could never forgive and how warmly she continued to greet Victor.", "motivation": "She wants revenge without repercussions.", "cause": "Victor ridiculed her latest production.", "knowledge_change": "Victor still thinks they are friends."},
+      {"event": "During the masked festival she says she may have overpaid for a lost master recording and will ask rival critic Len to authenticate it.", "motivation": "She counts on Victor's pride in his ear.", "cause": "She meets the tipsy critic among the revellers.", "knowledge_change": "Victor hears about the recording and dismisses Len's ability."},
+      {"event": "Victor insists on going below the studio to hear it. Rhea repeatedly offers to turn back because the damp archive aggravates his cough, mentioning Len each time.", "motivation": "Victor wants to prove himself superior.", "cause": "Each offer renews his determination.", "knowledge_change": "Rhea sees he will persist."},
+      {"event": "In the deepest booth Victor judges the recording aloud and discovers that his confident endorsement of a fake has gone out live.", "motivation": "Rhea wants him to understand who ruined him.", "cause": "She arranged the broadcast before the festival.", "knowledge_change": "Victor recognises the trap."},
+      {"event": "Victor laughs as if this were a joke, then begs her to retract it. Rhea echoes his plea and signs off.", "motivation": "She refuses him a way back.", "cause": "He realises his career is over.", "knowledge_change": "Victor knows there will be no correction."},
+      {"event": "Fifty years later Rhea says nobody has ever questioned who arranged the transmission.", "motivation": "She savours her impunity.", "cause": "The public blamed Victor's vanity.", "knowledge_change": "The listener learns she escaped blame."}
+    ],
+    "climax": "Victor recognises the trap in the innermost booth.",
+    "resolution": "Rhea leaves his reputation ruined and confesses decades later."
+  }
+}
