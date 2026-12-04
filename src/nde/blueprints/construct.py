@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated
 
@@ -17,6 +18,7 @@ from nde.llm.config import Strict
 from nde.schema.brief import Brief, BriefContent
 
 Text = Annotated[str, Field(pattern=r"\S")]
+REVISED = 2
 
 
 class Seed(Strict):
@@ -93,16 +95,56 @@ class Backwards(Strict):
     final: Mapped
 
 
+class SimplePlan(Strict):
+    ending: Text
+    necessary_cause: Text
+    knowledge: Text
+
+
+class SimpleBackwards(Strict):
+    plan: SimplePlan
+    final: Mapped
+
+
+SIMPLE = """Work backwards from the assigned ending. In one sentence each, identify the
+ending, its necessary cause and how the deciding character knows enough to act.
+Build one believable conflict around that cause. Remove dispensable twists, devices
+and coincidences. Then write the brief and chronological outline. Map every marker
+ID to an event. Keep the planning notes and marker labels out of the brief and outline."""
+
+
+@dataclass(frozen=True)
+class Construction:
+    core: Path | None
+    backwards: bool
+    version: int
+
+
 def generate(
-    root: Path, seed: Seed, draw: int, core_path: Path | None = None, *, backwards: bool = False
+    root: Path,
+    seed: Seed,
+    draw: int,
+    core_path: Path | None = None,
+    *,
+    backwards: bool = False,
 ) -> Brief:
+    return construct(root, seed, draw, Construction(core_path, backwards, 1))
+
+
+def construct(root: Path, seed: Seed, draw: int, design: Construction) -> Brief:
+    core_path, backwards, version = design.core, design.backwards, design.version
     if backwards and core_path is None:
         raise ValueError("Backwards construction requires an assigned core")
     inputs = seed.model_dump()
     method = "seed" if core_path is None else "direct"
     if backwards:
         method = "backwards"
-    identity: dict[str, object] = {"version": 1, "seed": inputs, "draw": draw, "method": method}
+    identity: dict[str, object] = {
+        "version": version,
+        "seed": inputs,
+        "draw": draw,
+        "method": method,
+    }
     core = load_core(core_path) if core_path else None
     if core is not None:
         identity["core"] = core
@@ -113,7 +155,7 @@ def generate(
     private.mkdir(parents=True)
     save(private / "input.json", identity)
     try:
-        local = Local(private, draw)
+        local = Local(private, draw, normalize_ending=version == REVISED)
         if core is None or core_path is None:
             draft = local.ask("generate", COMMON + "\n" + json.dumps(inputs), Draft)
         else:
@@ -121,10 +163,13 @@ def generate(
                 private / "source.json",
                 {"path": str(core_path), "sbf": core_path.read_text(encoding="utf-8")},
             )
-            instruction = BACKWARDS if backwards else DIRECT
+            planning = SIMPLE if version == REVISED else BACKWARDS
+            instruction = planning if backwards else DIRECT
             prompt = "\n".join([COMMON, instruction, json.dumps(inputs), json.dumps(core)])
             if backwards:
-                result = local.ask("generate", prompt, Backwards)
+                result = local.ask(
+                    "generate", prompt, SimpleBackwards if version == REVISED else Backwards
+                )
                 save(private / "plan.json", result.plan.model_dump())
                 mapped = result.final
             else:

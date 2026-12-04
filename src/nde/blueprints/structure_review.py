@@ -9,7 +9,7 @@ from pydantic import Field
 
 from nde.blueprints.brief_core import load_core
 from nde.blueprints.brief_local import Local, save
-from nde.blueprints.construct import Draft, Text
+from nde.blueprints.construct import REVISED, Draft, Text
 from nde.blueprints.screen_pair import anonymous
 from nde.llm.config import Strict
 
@@ -99,6 +99,7 @@ def _judge(
     story: dict[str, object],
     cores: dict[str, dict[str, object]],
     assigned: str | None,
+    version: int,
 ) -> dict[str, object]:
     orders: dict[str, object] = {}
     failures: dict[str, str] = {}
@@ -115,12 +116,19 @@ def _judge(
         votes.append(vote)
         orders[step] = {"labels": labels, "vote": vote, "assessment": result.model_dump()}
     knowledge = None
+    instruction = KNOW
+    if version == REVISED:
+        instruction += (
+            " Return just the most consequential trace per acting character. "
+            "Use event numbers and at most twelve words per evidence field. "
+            "Prioritise any gap over routine supported actions."
+        )
     try:
         knowledge = local.ask(
-            "knowledge-v1", KNOW + "\n" + json.dumps(story), Knowledge
+            f"knowledge-v{version}", instruction + "\n" + json.dumps(story), Knowledge
         ).model_dump()
     except Exception as error:
-        failures["knowledge-v1"] = str(error)
+        failures[f"knowledge-v{version}"] = str(error)
     return {
         "assigned": assigned,
         "fit": _outcome(votes, assigned),
@@ -132,9 +140,26 @@ def _judge(
 
 
 def review(
-    draw: Path, first: Path, second: Path, output: Path, *, omit_event: int | None = None
+    draw: Path,
+    first: Path,
+    second: Path,
+    output: Path,
+    *,
+    omit_event: int | None = None,
+) -> dict[str, object]:
+    return review_pair(draw, (first, second), output, version=1, omit_event=omit_event)
+
+
+def review_pair(
+    draw: Path,
+    candidates: tuple[Path, Path],
+    output: Path,
+    *,
+    version: int,
+    omit_event: int | None = None,
 ) -> dict[str, object]:
     """Freeze both candidates and the private key before any independent calls."""
+    first, second = candidates
     cores = {"first": load_core(first), "second": load_core(second)}
     if cores["first"] == cores["second"]:
         raise ValueError("Choose two distinct anonymous structures")
@@ -144,7 +169,7 @@ def review(
     save(
         output / "design.json",
         {
-            "version": 1,
+            "version": version,
             "draw": str(draw),
             "paths": [str(first), str(second)],
             "cores": cores,
@@ -153,7 +178,7 @@ def review(
             "story": story,
         },
     )
-    report = _judge(Local(output, 2400, judge=True), story, cores, assigned)
+    report = _judge(Local(output, 2400, judge=True), story, cores, assigned, version)
     save(output / "result.json", report)
     return report
 

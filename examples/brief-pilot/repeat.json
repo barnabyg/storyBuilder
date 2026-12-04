@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "base": "4eec494 plus the version 2 prompts saved in each request",
+  "seeds": ["garden", "orbit"],
+  "cores": ["cask-of-amontillado", "tell-tale-heart"],
+  "methods": ["seed", "direct", "backwards"],
+  "first_draw": 13421,
+  "allocation": "Increment once per attempt in listed order, method fastest. No replacements. Same development material, fresh independent draws. Preserve raw spelling before lowercasing ending kinds.",
+  "analysis": "As in pilot 1, compare all within-cell pairs in both orders for preference and coherence, and audit fit, knowledge and resemblance separately. Inspect plausibility and unnecessary complexity separately. Changed prompts and draws confound comparisons between pilots. No gate.",
+  "review": "Balance six pairs as before, including guided wins and non-wins if available. Present exact packet text. Record blind preferences before disclosure. Require owner decision before expansion."
+}

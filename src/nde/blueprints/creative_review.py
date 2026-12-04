@@ -10,7 +10,7 @@ from typing import Literal
 import httpx
 
 from nde.blueprints.brief_local import Local, save
-from nde.blueprints.construct import Seed, Text
+from nde.blueprints.construct import REVISED, Seed, Text
 from nde.briefs import load_briefs
 from nde.files import write_text_lf
 from nde.llm.config import Strict
@@ -30,6 +30,11 @@ class Vote(Strict):
     dramatic_potential: Text
     thematic_integration: Text
     seed_fidelity: Text
+
+
+class ReaderVote(Vote):
+    plausibility: Text
+    unnecessary_complexity: Text
 
 
 @dataclass(frozen=True)
@@ -64,7 +69,9 @@ def aggregate(forward: Vote | None, reverse: Vote | None) -> str:
     return forward.preferred if forward.preferred == restored else "disagreement"
 
 
-def compare(left: Path, right: Path, output: Path, *, export_only: bool = False) -> str:
+def compare(
+    left: Path, right: Path, output: Path, *, export_only: bool = False, version: int = 1
+) -> str:
     a, b = read_draw(left), read_draw(right)
     if a.seed != b.seed:
         raise ValueError("Both draws must have the same creative seed")
@@ -83,9 +90,20 @@ def compare(left: Path, right: Path, output: Path, *, export_only: bool = False)
     judge = Local(private, 2400, judge=True)
     votes: dict[str, Vote | None] = {}
     errors: dict[str, str] = {}
+    instruction = INSTRUCTION
+    if version == REVISED:
+        instruction += (
+            " Consider how interesting and realistic each story feels within its setting. "
+            "Separately compare plausibility and unnecessary complexity. Identify any "
+            "contrivance or dispensable complication, or say none."
+        )
     for order, pair in (("forward", packet(a, b)), ("reverse", packet(b, a))):
         try:
-            votes[order] = judge.ask(f"creative-{order}-v1", INSTRUCTION + "\n\n" + pair, Vote)
+            votes[order] = judge.ask(
+                f"creative-{order}-v{version}",
+                instruction + "\n\n" + pair,
+                ReaderVote if version == REVISED else Vote,
+            )
         except (
             httpx.HTTPError,
             ValueError,

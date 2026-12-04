@@ -64,3 +64,31 @@ The [4 December findings](brief-pilot-findings.md) reveal methods and votes.
 Replication depends on a promising development method. Full story writing
 depends on validation. Keep benchmark inputs, registered results and defaults
 unchanged throughout the pilot.
+
+## Revised repeat
+
+With the same prerequisites, run this from the repository root.
+
+```powershell
+uv run python -m nde.blueprints.pilot_report runs/pilot134-repeat --run --repeat --fetch-source
+```
+
+The [repeat design](../examples/brief-pilot/repeat.json) keeps both seeds,
+both cores and the original budgets. Draws 13421–13432 are fresh. Expect
+the same maximum of 108 calls. Keep the two output roots separate. A
+different design in an existing root causes an error before generation.
+
+Only this version lowercases generated ending labels before validation,
+retaining raw answers and logging spelling changes. Unknown labels still
+fail. Direct construction keeps its prompt. Backwards planning asks for an
+ending, a necessary cause and a source of knowledge. The creative judge
+records plausibility and unnecessary complexity separately in each order.
+Knowledge traces prioritise each actor's most consequential decision, so
+secondary gaps may be missed. Other screens retain their original prompts.
+
+Follow the [owner review](pilot-owner.md) using the repeat directory. Show
+each numbered packet verbatim. Check it against the matching forward or
+reverse creative request. Only the judge instructions and response schema
+should be additional. Record the owner's words before disclosure. Changes
+in both draws and prompts prevent attributing any difference to a single
+revision. This is still development material.

@@ -10,7 +10,7 @@ from nde.blueprints import creative_review, source_review, structure_review
 from nde.blueprints.brief_core import load_core
 from nde.blueprints.brief_local import Local, save
 from nde.blueprints.brief_screen import compare_order
-from nde.blueprints.construct import Draft, Seed, generate
+from nde.blueprints.construct import Construction, Draft, Seed, construct
 from nde.blueprints.screen_pair import anonymous
 from nde.files import checksum_lf
 from nde.llm.config import Strict
@@ -42,8 +42,8 @@ class Design(Strict):
         return itertools.product(self.seeds, self.cores)
 
 
-def freeze(root: Path, path: Path) -> Path:
-    target = root / path.name
+def freeze(root: Path, path: Path, name: str | None = None) -> Path:
+    target = root / (name or path.name)
     if not target.exists():
         target.write_bytes(path.read_bytes())
     if checksum_lf(target.read_bytes()) != checksum_lf(path.read_bytes()):
@@ -74,13 +74,13 @@ def usable(folder: Path) -> Path | None:
     return draw
 
 
-def construct_cell(cell: Path, seed: Seed, core: Path, methods: list[str], start: int) -> None:
-    for number, method in enumerate(methods, start):
+def construct_cell(cell: Path, seed: Seed, core: Path, design: Design, start: int) -> None:
+    for number, method in enumerate(design.methods, start):
         folder = cell / method
         if folder.exists():
             for path in folder.glob("brief-*/private/input.json"):
                 expected: dict[str, object] = {
-                    "version": 1,
+                    "version": design.version,
                     "seed": seed.model_dump(),
                     "draw": number,
                     "method": method,
@@ -93,12 +93,13 @@ def construct_cell(cell: Path, seed: Seed, core: Path, methods: list[str], start
         attempt(
             folder,
             partial(
-                generate,
+                construct,
                 folder,
                 seed,
                 number,
-                None if method == "seed" else core,
-                backwards=method == "backwards",
+                Construction(
+                    None if method == "seed" else core, method == "backwards", design.version
+                ),
             ),
         )
 
@@ -119,14 +120,20 @@ def coherence(first: Path, second: Path, out: Path) -> None:
     save(out / "result.json", vote.model_dump())
 
 
-def evaluate(cell: Path, methods: list[str], core: Path, alternative: Path, original: str) -> None:
+def evaluate(cell: Path, design: Design, core: Path, alternative: Path, original: str) -> None:
+    methods = design.methods
     draws = {m: usable(cell / m) for m in methods}
     for method, draw in draws.items():
         if draw is None:
             continue
         fit = cell / "fit" / method
         source = cell / "source" / method
-        attempt(fit, partial(structure_review.review, draw, core, alternative, fit))
+        attempt(
+            fit,
+            partial(
+                structure_review.review_pair, draw, (core, alternative), fit, version=design.version
+            ),
+        )
         attempt(source, partial(resemblance, draw, original, source))
     for left, right in itertools.combinations(methods, 2):
         a, b = draws[left], draws[right]
@@ -134,15 +141,16 @@ def evaluate(cell: Path, methods: list[str], core: Path, alternative: Path, orig
             continue
         pair = cell / "pairs" / f"{left}-{right}"
         creative = pair / "creative"
-        attempt(creative, partial(creative_review.compare, a, b, creative))
+        attempt(creative, partial(creative_review.compare, a, b, creative, version=design.version))
         for order, first, second in (("forward", a, b), ("reverse", b, a)):
             out = pair / order
             attempt(out, partial(coherence, first, second, out))
 
 
-def run(root: Path, *, fetch: bool = False) -> None:
+def run(root: Path, *, fetch: bool = False, repeat: bool = False) -> None:
     root.mkdir(parents=True, exist_ok=True)
-    design = Design.model_validate_json(freeze(root, DESIGN / "design.json").read_bytes())
+    source = DESIGN / ("repeat.json" if repeat else "design.json")
+    design = Design.model_validate_json(freeze(root, source, "design.json").read_bytes())
     seeds = {
         s: Seed.model_validate_json(freeze(root, DESIGN / f"{s}.json").read_bytes())
         for s in design.seeds
@@ -157,9 +165,9 @@ def run(root: Path, *, fetch: bool = False) -> None:
             root / seed / core,
             seeds[seed],
             cores[core],
-            design.methods,
+            design,
             design.first_draw + index * len(design.methods),
         )
     for seed, core in design.cells():
         (alternative,) = (path for name, path in cores.items() if name != core)
-        evaluate(root / seed / core, design.methods, cores[core], alternative, originals[core])
+        evaluate(root / seed / core, design, cores[core], alternative, originals[core])

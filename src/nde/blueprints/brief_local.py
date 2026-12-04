@@ -19,11 +19,27 @@ def save(path: Path, data: object) -> None:
     write_text_lf(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
+def _ending_case(raw: str, log: dict[str, object]) -> str:
+    """Normalise only the generated enum spelling. Keep the original answer in the log."""
+    data = json.loads(raw)
+    try:
+        ending = data.get("final", data)["brief"]["ending_constraint"]
+        kind = ending["kind"]
+    except (AttributeError, KeyError, TypeError):
+        return raw
+    if isinstance(kind, str) and kind != kind.lower():
+        log["ending_case_from"] = kind
+        ending["kind"] = kind.lower()
+        return json.dumps(data)
+    return raw
+
+
 @dataclass(frozen=True)
 class Local:
     folder: Path
     seed: int
     judge: bool = False
+    normalize_ending: bool = False
 
     def ask[T: BaseModel](self, step: str, prompt: str, schema: type[T]) -> T:
         """One attempt per step. Keep invalid answers and never retry selectively."""
@@ -81,8 +97,9 @@ class Local:
                 raise ValueError("Missing or invalid KoboldCpp thinking response")
             if not data.get("usage"):
                 raise ValueError("Missing KoboldCpp token usage")
+            raw = answer.strip().removeprefix("```json").removesuffix("```").strip()
             result = schema.model_validate_json(
-                answer.strip().removeprefix("```json").removesuffix("```").strip()
+                _ending_case(raw, log) if self.normalize_ending else raw
             )
             log.update(status="valid")
             return result

@@ -21,12 +21,13 @@ def usage(root: Path) -> dict[str, object]:
     counts: Counter[str] = Counter()
     seconds = cost = 0.0
     failures: list[str] = []
-    requests = itertools.chain(root.rglob("generate.json"), root.rglob("*-v1.json"))
+    requests = itertools.chain(root.rglob("generate.json"), root.rglob("*-v[12].json"))
     for path in requests:
         record = read(path)
         if record.get("url") != URL or "request" not in record:
             continue
         counts["calls"] += 1
+        counts["ending_case_corrections"] += int("ending_case_from" in record)
         counts["retries"] += record["retries"]
         cost += record["cost_usd"]
         seconds += record.get("elapsed_s", 0)
@@ -135,12 +136,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--run", action="store_true", help="Run the local pilot before reporting")
+    parser.add_argument("--repeat", action="store_true", help="Use the revised second pilot design")
     parser.add_argument("--fetch-source", action="store_true", help="Fetch missing original texts")
     args = parser.parse_args()
     if args.fetch_source and not args.run:
         parser.error("--fetch-source requires --run")
     if args.run:
-        run(args.output, fetch=args.fetch_source)
+        run(args.output, fetch=args.fetch_source, repeat=args.repeat)
     if not report(args.output):
         raise SystemExit("Incomplete pilot. Inspect report.json and individual attempts.")
 

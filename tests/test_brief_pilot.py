@@ -69,7 +69,7 @@ def test_failed_attempts_count_once_and_are_never_replaced(
     assert report["proposals"]["method=seed"]["generation"] == {"failed": 4}
 
 
-def replies() -> dict[str, object]:
+def replies() -> dict[str, dict[str, Any]]:
     root = Path(__file__).resolve().parents[1]
     draft = json.loads((root / "examples/source-review/festival.json").read_bytes())
     mapping = {f"M{i}": {"event_number": 1, "detail": "private mapping"} for i in range(1, 16)}
@@ -145,8 +145,22 @@ def replies() -> dict[str, object]:
     }
 
 
-def test_complete_cross_and_blind_orders(output: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("version", [1, 2])
+def test_complete_cross_and_blind_orders(
+    output: Path, monkeypatch: pytest.MonkeyPatch, version: int
+) -> None:
     answers = replies()
+    if version == 2:
+        monkeypatch.setattr(sys, "argv", ["pilot", "out", "--run", "--repeat"])
+        answers["SimpleBackwards"] = {
+            "plan": {"ending": "return", "necessary_cause": "departure", "knowledge": "told"},
+            "final": answers["Mapped"],
+        }
+        answers["ReaderVote"] = {
+            **dict(answers["Vote"]),
+            "plausibility": "credible",
+            "unnecessary_complexity": "none",
+        }
     calls: list[str] = []
 
     def post(url: str, **options: Any) -> httpx.Response:
@@ -157,11 +171,14 @@ def test_complete_cross_and_blind_orders(output: Path, monkeypatch: pytest.Monke
         calls.append(name)
         if name == "Draft":
             assert "markers" not in prompt
-        if name not in {"Draft", "Mapped", "Backwards"}:
+        if name not in {"Draft", "Mapped", "Backwards", "SimpleBackwards"}:
             assert body["reasoning_effort"] == "xhigh"
             assert "private mapping" not in prompt
             assert "private plan" not in prompt
-        message = {"reasoning_content": "thinking", "content": json.dumps(answers[name])}
+        content = json.dumps(answers[name])
+        if version == 2:
+            content = content.replace('"happy"', '"Happy"')
+        message = {"reasoning_content": "thinking", "content": content}
         return httpx.Response(
             200,
             request=httpx.Request("POST", url),
@@ -184,3 +201,17 @@ def test_complete_cross_and_blind_orders(output: Path, monkeypatch: pytest.Monke
     assert report["pair_sides"]["method=seed"]["preference"] == {"tie": 8}
     assert report["usage"]["prompt_tokens"] == 216
     assert report["usage"]["cost_usd"] == 0
+    if version == 2:
+        assert calls.count("ReaderVote") == 24
+        assert calls.count("SimpleBackwards") == 4
+        assert report["usage"]["ending_case_corrections"] == 12
+        prompts = [
+            json.loads(path.read_bytes())["request"]["messages"][0]["content"]
+            for path in output.rglob("creative-*-v2.json")
+        ]
+        for packet in (output / "owner").glob("*.txt"):
+            assert any(packet.read_text(encoding="utf-8") in prompt for prompt in prompts)
+        for path in output.rglob("generate.json"):
+            record = json.loads(path.read_bytes())
+            assert '"Happy"' in record["answer"]
+            assert record["ending_case_from"] == "Happy"
