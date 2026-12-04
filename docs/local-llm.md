@@ -219,8 +219,8 @@ repairs. Transport timeouts (7,200 s) use the existing bounded retry policy.
 
 **Passed both thresholds** in the standard damage report for
 `20261203T134407Z-koboldcpp-xhigh-damage-f1670c`. Each threshold required
-63/69. Use xhigh for first-pass coherence screening when both orders and
-several minutes per pair are affordable. Check who could know what separately,
+63/69. Use xhigh in both orders for first-pass coherence screening.
+Check who could know what separately,
 even when the judge agrees with itself. Confirm consequential decisions
 independently. Keep thinking off for quick plumbing checks.
 
@@ -255,8 +255,9 @@ also won 1/7. Schema delivery changed alongside thinking in the full comparison.
 
 ### Stage 2 comparisons
 
-**Skip routine thesis judging with xhigh.** Nearly 13 hours bought mixed
-agreement gains over the roughly seven-minute baseline. This comparison
+**Use xhigh as an additional development judge.** Confirm consequential
+comparisons independently. Counting shared ties, agreement rose from 9/20
+to 11/20 with Claude and fell from 10/20 to 9/20 with OpenAI. This comparison
 reuses the same 20 saved story pairs and the latest saved verdict for each
 paid judge, pair and order. No stories were generated. Run
 `20261203T192818Z-koboldcpp-xhigh-stage2-46abe9` preferred continuity six
