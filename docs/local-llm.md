@@ -1,5 +1,9 @@
 # Local Qwen on KoboldCpp
 
+See the [xhigh follow-up](#xhigh-follow-up) for current recommendations.
+
+## Thinking-disabled baseline
+
 Calibration on 3 December 2026 for [issue 122](https://github.com/barnabyg/storyBuilder/issues/122).
 All story results are **judged by AI**. Agreement measures reproducibility across
 models. It cannot establish which reading a human would prefer.
@@ -10,8 +14,8 @@ models. It cannot establish which reading a human would prefer.
 | First-pass coherence judging | No | Reversing story order changed most decisions. |
 | Bulk blueprint encoding | No | Scene boundaries, roles and main turns diverged too often for structure matching. |
 
-The judging calibration failed, so the proposed general agent permission and
-brief-matching follow-up remain deferred. No paid calls were made.
+The original judging calibration failed, so #122 deferred general agent permission
+and brief matching. No paid calls were made.
 
 ## Run a smoke test
 
@@ -159,3 +163,174 @@ For the thesis comparison, use the latest batch records under the
 order-normalised preferences per judge, then count matching pair outcomes,
 opposite winners and cases where only one judge tied. Saved definitions are
 reused on rerun. Use a fresh output directory when changing the encoder.
+
+## Xhigh follow-up
+
+All results below are **judged by AI**.
+
+[Issue 125](https://github.com/barnabyg/storyBuilder/issues/125) uses the same
+model, corpus and prompts as the thinking-disabled baseline above. This is
+development calibration. The registered Stage 2 result stands.
+
+### Replay xhigh
+
+Use the prerequisites above and the same model, context and Jinja template.
+From the repository root, run each job once. Keep the endpoint spelling,
+config, model and cache fixed when resuming. Each completed reply is cached,
+including repair attempts. Repeat the interrupted command to reuse them.
+Draft definitions also persist per story. Use a fresh provider name and
+definition directory if changing the setup.
+
+```powershell
+$env:NDE_LOCAL_BASE_URL = 'http://127.0.0.1:5001/v1'
+uv run nde run configs/local/damage-xhigh.yaml
+uv run nde run configs/local/stage2-xhigh.yaml
+uv run nde blueprints draft-define configs/local/draft2-xhigh.yaml
+
+$judge = 'local-xhigh/koboldcpp/Qwen3.8-27B-Q4_K_M'
+$reports = New-Item -ItemType Directory -Path "runs/xhigh-$([guid]::NewGuid())"
+Copy-Item batches/review-damage-dev $reports.FullName -Recurse
+uv run nde review damage-report review-damage-dev --batches-dir $reports.FullName --judge $judge
+uv run nde blueprints agree --set Xhigh configs/local/draft2-xhigh.yaml --set Off configs/local/draft2.yaml --set Claude configs/blueprints/format/draft2-claude.yaml --set OpenAI configs/blueprints/format/draft2-openai.yaml --pair Claude OpenAI --pair Off Claude --pair Off OpenAI --pair Xhigh Claude --pair Xhigh OpenAI --out runs/xhigh-agreement.md
+```
+
+Only the local model runs. The comparison reads saved definitions, including
+the thinking-disabled ones. Both token prices are zero and unpriced models
+remain disabled. The distinct provider name separates verdicts and cache keys.
+Select judges explicitly when reading the batches.
+
+The opt-in provider API `kobold-thinking` uses chat completions and KoboldCpp's
+context and token-count endpoints. Native schema mode suppressed thinking in
+the pilot, so these configs put the schema in the prompt. They request
+`reasoning_effort: xhigh` both at top level and alongside
+`enable_thinking: true` in `chat_template_kwargs`. Temperature is zero.
+Seeds are 2400 for judging and 2600 for draft 2. Each attempt allows up to
+24,000 generated tokens including reasoning. The client recounts each message
+and reserves 32 extra tokens per message for this template, reducing the cap
+to fit. Check that allowance again if changing templates.
+
+A live probe returned nonempty `reasoning_content`. Every accepted reply must
+stop normally and contain nonempty separate reasoning or a complete leading
+`<think>` block. Only the final text enters validation and the cache. Missing
+thinking, unfinished replies and malformed answers can trigger up to two
+repairs. Transport timeouts (7,200 s) use the existing bounded retry policy.
+
+### Damage qualification
+
+**Passed both thresholds** in the standard damage report for
+`20261203T134407Z-koboldcpp-xhigh-damage-f1670c`. Each threshold required
+63/69. Use xhigh for first-pass coherence screening when both orders and
+several minutes per pair are affordable. Check who could know what separately,
+even when the judge agrees with itself. Confirm consequential decisions
+independently. Keep thinking off for quick plumbing checks.
+
+| Damage | Off intact / consistent (counts) | Xhigh intact / consistent (counts) | Pairs |
+| --- | ---: | ---: | ---: |
+| Contradiction | 1 / 5 | 10 / 10 | 10 |
+| Flowery prose | 9 / 9 | 9 / 9 | 9 |
+| Impossible timing | 2 / 2 | 10 / 10 | 10 |
+| Knowledge leak | 0 / 0 | 5 / 8 | 10 |
+| Scene order | 4 / 4 | 10 / 10 | 10 |
+| Unintroduced character | 4 / 4 | 10 / 10 | 10 |
+| Unmotivated turn | 6 / 6 | 10 / 10 | 10 |
+| **All** | **26 / 30** | **64 / 67** | **69** |
+
+Intact means the intact story won in both orders. Consistency also counts
+the same wrong winner twice. Xhigh flipped on pairs 10 and 19 and consistently
+preferred the leak on 41, 56 and 68. All 138 orders produced valid decisions.
+Pair 11 BA reached the output ceiling and succeeded on its one repair.
+
+| Sample | Intact both | Consistent | Correct orders | First position chosen |
+| --- | ---: | ---: | ---: | ---: |
+| Off, all | 26/69 | 30/69 | 91/138 | 108/138 |
+| Xhigh, all | 64/69 | 67/69 | 130/138 | 69/138 |
+| Off, outside pilot | 25/62 | 28/62 | 84/124 | 96/124 |
+| Xhigh, outside pilot | 58/62 | 61/62 | 117/124 | 63/124 |
+
+Exclude one-based pairs 1, 2, 4, 5, 7, 10 and 21 to reproduce the last two
+rows. They were the first example of each damage type. The full run repeated
+them and reproduced the pilot's 6/7 xhigh intact wins. Off here always means
+the native-schema #122 baseline. The exploratory prompt-schema off control
+also won 1/7. Schema delivery changed alongside thinking in the full comparison.
+
+### Stage 2 comparisons
+
+**Skip routine thesis judging with xhigh.** Nearly 13 hours bought mixed
+agreement gains over the roughly seven-minute baseline. This comparison
+reuses the same 20 saved story pairs and the latest saved verdict for each
+paid judge, pair and order. No stories were generated. Run
+`20261203T192818Z-koboldcpp-xhigh-stage2-46abe9` preferred continuity six
+times and layered six times. It chose the first position on 19/38 valid orders.
+
+| Local setting and saved reference | Same winner | Shared tie | Only local tied | Only reference tied | Opposite winners |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Off / OpenAI | 7 | 3 | 7 | 3 | 0 |
+| Xhigh / OpenAI | 7 | 2 | 6 | 4 | 1 |
+| Off / Claude | 6 | 3 | 7 | 4 | 0 |
+| Xhigh / Claude | 8 | 3 | 5 | 4 | 0 |
+
+Under the review rules a winner needs both orders. Six xhigh ties were
+reversals. Two more were failures (4 BA and 13 AB exhausted repairs).
+Both paid judges picked winners on those two pairs. To count failures
+separately, subtract two from each xhigh “only local tied” cell. Of 53
+attempts, 13 hit the length limit and two more stopped without an acceptable
+answer. Eleven orders needed repair, nine recovered. The registered comparison
+and its judges are unchanged.
+
+### Draft 2 with thinking
+
+**Use xhigh for provisional main turns and ending summaries. Avoid unattended
+bulk encoding for scene-level matching.** All 11 stories validated on the
+first attempt, without truncation. Main-turn position and kind now meet or
+exceed paid-to-paid agreement on this small sample. Scene breaks still trail
+by 16–18 percentage points. Roles improved more against Claude than OpenAI,
+and climax agreement fell against both. Check the selected structure before
+using it. [Issue 126](https://github.com/barnabyg/storyBuilder/issues/126)
+asks whether matching a core to a brief helps.
+
+The same tolerances and 11 stories apply to every column.
+
+| Field | Claude / OpenAI (11) | Off / Claude (11) | Off / OpenAI (11) | Xhigh / Claude (11) | Xhigh / OpenAI (11) |
+| --- | --- | --- | --- | --- | --- |
+| scene breaks | 86% | 65% | 61% | 68% | 70% |
+| scene roles (six) | 71% | 47% | 53% | 66% | 55% |
+| climax | 91% | 73% | 82% | 64% | 73% |
+| main turn | 73% | 45% | 55% | 73% | 82% |
+| ending code | 73% | 64% | 91% | 73% | 82% |
+| key reveals | 83% | 77% | 63% | 79% | 71% |
+| details | 57% | 47% | 31% | 57% | 50% |
+| viewpoint | 73% | 91% | 64% | 82% | 73% |
+| protagonist changes | 82% | 64% | 82% | 73% | 91% |
+| ending: answered | 100% | 100% | 100% | 100% | 100% |
+| ending: outcome | 100% | 100% | 100% | 100% | 100% |
+| ending: late_reveal | 91% | 82% | 91% | 82% | 91% |
+| ending: realisation | 73% | 82% | 91% | 91% | 82% |
+| ending: self_caused | 100% | 91% | 91% | 91% | 91% |
+| ending: defeats_intent | 100% | 91% | 91% | 82% | 82% |
+| question kind | 64% | 55% | 55% | 55% | 73% |
+| opposition | 82% | 55% | 64% | 73% | 64% |
+| question answered at | 82% | 91% | 91% | 73% | 64% |
+| main turn kind | 73% | 45% | 55% | 82% | 91% |
+| twist | 91% | 73% | 73% | 73% | 82% |
+| all turns | 89% | 83% | 85% | 83% | 92% |
+
+### Time cost
+
+Each unit is one presentation order or one story. Sum attempt latencies per
+unit in `calls.jsonl`, including repairs and failures, then take the mean and
+median. Rates divide units and reported completion tokens by total elapsed
+call time. Tokens include thinking. Truncations count cached responses with
+`finish_reason: length`. No transport retries were needed.
+
+| Job | Mean s | Median s | Units/h | Tokens/s | Attempts | Repairs | Truncations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Damage off | 9.2 | 9.3 | 391 | 7.3 | 138 | 0 | 0 |
+| Damage xhigh | 149.6 | 88.9 | 24.1 | 17.5 | 139 | 1 | 1 |
+| Stage 2 off | 9.9 | 9.9 | 363 | 7.5 | 40 | 0 | 0 |
+| Stage 2 xhigh | 1167.9 | 1044.7 | 3.1 | 18.2 | 53 | 13 | 13 |
+| Draft 2 off | 92.7 | 73.1 | 38.8 | 17.2 | 12 | 1 | 0 |
+| Draft 2 xhigh | 643.6 | 598.6 | 5.6 | 17.4 | 11 | 0 | 0 |
+
+On this machine the three xhigh jobs consumed 20.7 hours of local inference
+on 3–4 December 2026, with zero provider spend. Allow about five minutes for
+both orders of a damage pair on average, versus 39 minutes for a Stage 2 pair.
