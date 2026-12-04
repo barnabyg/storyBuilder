@@ -40,3 +40,19 @@ snapshot stays private. Check the private construction mapping against the
 numbered outline events (starting at 1). Validation checks marker coverage
 and event references. Whether the proposed events realise the structure
 requires judgement. An unusual structure may itself be recognisable.
+
+## Working backwards
+
+From the repository root run
+
+```powershell
+uv run python -m nde.blueprints.construct examples/creative-seed.json runs/brief-demo --core data/blueprints/core/cask-of-amontillado.sbf --backwards
+```
+
+Repeat with `tell-tale-heart.sbf`. No baseline or direct run is required.
+Inspect private/plan.json for ending obligations, prerequisites, forward
+causal and knowledge checks, and outstanding conflicts. These are the model's
+claims. The plan, mapping, brief and outline share the same single response
+allowance as the other methods. Extra notes consume some of that allowance.
+The requested field order encourages backward construction but cannot prove
+how the model arrived at the story.

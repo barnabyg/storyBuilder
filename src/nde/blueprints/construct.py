@@ -67,9 +67,41 @@ class Mapped(Draft):
             raise ValueError("Mapping refers to a missing outline event")
 
 
-def generate(root: Path, seed: Seed, draw: int, core_path: Path | None = None) -> Brief:
+BACKWARDS = """Work backwards before writing the brief. First fill the private plan in order.
+Derive the ending obligations, necessary climax, preceding reversal, motives and starting
+circumstances. Name concrete prerequisites. Then walk forwards, testing causes and when
+each actor could learn each needed fact. Fix gaps and list any unresolved conflicts
+(empty list if none). Only then finalise the brief and chronological outline.
+Respect viewpoint, protagonist change, timing and ending. Map every marker to an event.
+Several markers may share an event. Keep labels and notes out of the brief and outline."""
+
+
+class Plan(Strict):
+    ending_obligations: Text
+    required_climax: Text
+    reversal: Text
+    motivations: Text
+    initial_circumstances: Text
+    dependencies: list[Text] = Field(min_length=1)
+    forward_causal_check: Text
+    forward_knowledge_check: Text
+    unresolved_conflicts: list[Text]
+
+
+class Backwards(Strict):
+    plan: Plan
+    final: Mapped
+
+
+def generate(
+    root: Path, seed: Seed, draw: int, core_path: Path | None = None, *, backwards: bool = False
+) -> Brief:
+    if backwards and core_path is None:
+        raise ValueError("Backwards construction requires an assigned core")
     inputs = seed.model_dump()
     method = "seed" if core_path is None else "direct"
+    if backwards:
+        method = "backwards"
     identity: dict[str, object] = {"version": 1, "seed": inputs, "draw": draw, "method": method}
     core = load_core(core_path) if core_path else None
     if core is not None:
@@ -89,8 +121,14 @@ def generate(root: Path, seed: Seed, draw: int, core_path: Path | None = None) -
                 private / "source.json",
                 {"path": str(core_path), "sbf": core_path.read_text(encoding="utf-8")},
             )
-            prompt = "\n".join([COMMON, DIRECT, json.dumps(inputs), json.dumps(core)])
-            mapped = local.ask("generate", prompt, Mapped)
+            instruction = BACKWARDS if backwards else DIRECT
+            prompt = "\n".join([COMMON, instruction, json.dumps(inputs), json.dumps(core)])
+            if backwards:
+                result = local.ask("generate", prompt, Backwards)
+                save(private / "plan.json", result.plan.model_dump())
+                mapped = result.final
+            else:
+                mapped = local.ask("generate", prompt, Mapped)
             mapped.check_mapping(core)
             save(private / "construction.json", mapped.model_dump(exclude={"brief", "outline"}))
             draft = mapped
@@ -114,9 +152,14 @@ def main() -> None:
     parser.add_argument("output", type=Path)
     parser.add_argument("--draw", type=int, default=2400, action="store")
     parser.add_argument("--core", type=Path, help="Assigned SBF1 core for direct construction")
+    parser.add_argument(
+        "--backwards", action="store_true", help="Derive prerequisites from the core ending first"
+    )
     args = parser.parse_args()
+    if args.backwards and not args.core:
+        parser.error("--backwards requires --core")
     seed = Seed.model_validate_json(args.seed.read_bytes())
-    print(generate(args.output, seed, args.draw, args.core).id)
+    print(generate(args.output, seed, args.draw, args.core, backwards=args.backwards).id)
 
 
 if __name__ == "__main__":

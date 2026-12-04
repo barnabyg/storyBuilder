@@ -118,3 +118,37 @@ def test_invalid_mapping(
         generate(tmp_path, SEED, 1, CORE)
     assert list(tmp_path.glob("*/private/failure.json"))
     assert not list(tmp_path.glob("*/dev/*.yaml"))
+
+
+def test_backwards_private_plan_and_equal_allowances(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with pytest.raises(ValueError, match="assigned core"):
+        generate(tmp_path, SEED, 1, backwards=True)
+    plan = {
+        "ending_obligations": "return",
+        "required_climax": "choice",
+        "reversal": "delay",
+        "motivations": "duty",
+        "initial_circumstances": "tide",
+        "dependencies": ["needs ticket"],
+        "forward_causal_check": "ticket purchased",
+        "forward_knowledge_check": "saw timetable",
+        "unresolved_conflicts": ["private uncertainty"],
+    }
+    requests = respond(monkeypatch, {"plan": plan, "final": mapped()})
+    brief = generate(tmp_path, SEED, 1, CORE, backwards=True)
+    folder = tmp_path / brief.id
+    assert json.loads((folder / "private/plan.json").read_text()) == plan
+    assert json.loads(anonymous(folder)) == draft()
+    direct = respond(monkeypatch, mapped())
+    assert generate(tmp_path, SEED, 1, CORE).id != brief.id
+    baseline = respond(monkeypatch, draft())
+    generate(tmp_path, SEED, 1)
+    settings: list[dict[str, object]] = []
+    for (request,) in (requests, direct, baseline):
+        body = json.loads(request)
+        body.pop("messages")
+        settings.append(body)
+    assert settings[0] == settings[1] == settings[2]
+    assert CORE.stem not in requests[0]
