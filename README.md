@@ -79,6 +79,8 @@ story's structure, decoded into new stories, and a
 [study of the blueprint format](docs/blueprint-format.md).
 The [brief construction pilot](docs/brief-construction.md) starts with genre,
 theme and setting and optionally uses a saved structure to invent the brief.
+Three [brief evaluations](docs/brief-construction.md#evaluating-the-same-draws)
+separately test reader preference, structural fit and resemblance to the source.
 
 ## Verification
 

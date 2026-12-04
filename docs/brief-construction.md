@@ -57,6 +57,22 @@ allowance as the other methods. Extra notes consume some of that allowance.
 The requested field order encourages backward construction but cannot prove
 how the model arrived at the story.
 
+## Evaluating the same draws
+
+Keep the draw directories intact. Each evaluation reads a different selection
+of the saved material. Use a fresh output directory for each comparison.
+
+| Question | What the judge sees | What to inspect |
+| --- | --- | --- |
+| [Which story would you read?](creative-review.md) | The seed and two briefs | Preference in both orders and reasons for each choice |
+| [Do the events support the structure?](structure-review.md) | One brief and outline with two anonymous cores, then the story alone for the knowledge check | Fit in both orders, missing evidence and what each actor could know |
+| [Does this retell the source?](source-review.md) | The original and one proposal at a time, including a seed-only control | Specific parallels, differences and uncertain cases |
+
+For blind owner review, share only the creative comparison's `pair.txt`.
+Collect the reader's preference before showing the key, model results or
+pilot findings. Keep source material inside the resemblance evaluation.
+None of these judgements changes a draw. Report the three outcomes separately.
+
 ## Ferry pilot, 4 December 2026
 
 All five first attempts loaded as ordinary dev briefs. Each used the example
