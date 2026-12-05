@@ -14,6 +14,25 @@ class Decision(BaseModel):
     reason: str
 
 
+def test_resume_recovers_completed_response_before_rename(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sent = reply(
+        monkeypatch, [{"finish_reason": "stop", "message": {"content": '{"reason":"ok"}'}}]
+    )
+    local = Local(tmp_path, 73, resume=True)
+    first = local.ask("draw", "compare", Decision)
+    path = tmp_path / "draw.json"
+    completed = json.loads(path.read_bytes())
+    path.rename(path.with_suffix(".pending"))
+    path.write_text(
+        json.dumps({"status": "started", "url": completed["url"], "request": completed["request"]})
+    )
+    assert local.ask("draw", "compare", Decision) == first
+    assert json.loads(path.read_bytes()) == completed
+    assert len(sent) == 1
+
+
 def reply(monkeypatch: pytest.MonkeyPatch, choices: list[object]) -> list[object]:
     sent: list[object] = []
 

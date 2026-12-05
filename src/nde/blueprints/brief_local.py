@@ -4,6 +4,7 @@ import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 import httpx
@@ -25,6 +26,32 @@ def save(path: Path, data: object) -> None:
     pending = path.with_suffix(".pending")
     write_text_lf(pending, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     pending.replace(path)
+
+
+def _claim(path: Path, log: dict[str, object]) -> None:
+    """Publish a complete request exclusively before sending it."""
+    with NamedTemporaryFile(dir=path.parent, delete_on_close=False) as handle:
+        handle.write(json.dumps(log).encode())
+        handle.close()
+        path.hardlink_to(handle.name)
+
+
+def _recover(path: Path, body: dict[str, object]) -> dict[str, Any]:
+    saved = json.loads(path.read_bytes())
+    if saved["request"] != body or saved["url"] != URL:
+        raise StudyInterruptedError(f"Saved request differs at {path}")
+    pending = path.with_suffix(".pending")
+    if saved["status"] == "started" and pending.exists():
+        try:
+            completed = json.loads(pending.read_bytes())
+        except (UnicodeError, json.JSONDecodeError):
+            return saved
+        if completed.get("request") != body or completed.get("url") != URL:
+            raise StudyInterruptedError(f"Pending request differs at {pending}")
+        if completed.get("status") in ("valid", "failed"):
+            pending.replace(path)
+            return completed
+    return saved
 
 
 def _ending_case(raw: str, log: dict[str, object]) -> str:
@@ -94,14 +121,11 @@ class Local:
         if path.exists():
             if not self.resume:
                 raise FileExistsError(path)
-            saved = json.loads(path.read_bytes())
-            if saved["request"] != body or saved["url"] != URL:
-                raise StudyInterruptedError(f"Saved request differs at {path}")
+            saved = _recover(path, body)
             if saved["status"] != "valid":
                 raise ValueError(f"Retained {saved['status']} attempt at {path}")
             return self._parse(saved["answer"], schema, saved)
-        with path.open("x", encoding="utf-8") as handle:
-            json.dump(log, handle)
+        _claim(path, log)
         start = time.monotonic()
         try:
             response = httpx.post(
