@@ -67,6 +67,9 @@ unchanged throughout the pilot.
 
 ## Revised repeat
 
+The [repeat findings and expansion decision](brief-repeat-findings.md) reveal
+the blind comparisons.
+
 With the same prerequisites, run this from the repository root.
 
 ```powershell
