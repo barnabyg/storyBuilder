@@ -21,7 +21,7 @@ def usage(root: Path) -> dict[str, object]:
     counts: Counter[str] = Counter()
     seconds = cost = 0.0
     failures: list[str] = []
-    requests = itertools.chain(root.rglob("generate.json"), root.rglob("*-v[12].json"))
+    requests = itertools.chain(root.rglob("generate.json"), root.rglob("*-v[123].json"))
     for path in requests:
         record = read(path)
         if record.get("url") != URL or "request" not in record:

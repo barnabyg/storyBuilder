@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from nde.blueprints.brief_local import save
+from nde.blueprints.brief_local import DEVELOPMENT, save
 from nde.blueprints.brief_pilot import usable
 from nde.blueprints.creative_review import Candidate, packet, read_draw
 from nde.files import append_line, checksum_lf, write_text_lf
@@ -50,7 +50,10 @@ def prepare(root: Path) -> None:
     ]
     if not readable:
         raise ValueError("No readable pairs")
-    groups = itertools.combinations(readable, min(SAMPLE, len(readable)))
+    design = root / "design.json"
+    version = json.loads(design.read_bytes())["version"] if design.exists() else 1
+    size = len(readable) if version == DEVELOPMENT else min(SAMPLE, len(readable))
+    groups = itertools.combinations(readable, size)
     chosen = max(groups, key=_score)
     owner = root / "owner"
     owner.mkdir()
@@ -66,7 +69,7 @@ def prepare(root: Path) -> None:
         a, b = contrast[::-1] if swap[contrast] else contrast
         swap[contrast] = not swap[contrast]
         cell = root / row["seed"] / row["core"]
-        text = packet(candidates[cell / a], candidates[cell / b])
+        text = packet(candidates[cell / a], candidates[cell / b], version=version)
         write_text_lf(owner / f"{number}.txt", text)
         key.append({**row, "A": a, "B": b, "sha256": checksum_lf(text.encode())})
     save(owner / "private/key.json", key)
@@ -95,11 +98,23 @@ def _record(root: Path, **event: object) -> None:
     append_line(root / "owner/private/history.jsonl", json.dumps(record, ensure_ascii=False))
 
 
-def answer(root: Path, number: int, choice: str, words: str) -> None:
-    if not 1 <= number <= len(_key(root)) or choice not in CHOICES or not words.strip():
-        raise ValueError("Expected packet number, preference and owner's words")
+def answer(root: Path, number: int, choice: str, words: str, *, strength: str = "unknown") -> None:
+    if not 1 <= number <= len(_key(root)) or choice not in CHOICES:
+        raise ValueError("Expected packet number and preference")
+    if strength != "unknown" and (strength not in ("slight", "clear") or choice not in ("A", "B")):
+        raise ValueError("Only an explicit preference can have slight or clear strength")
+    if choice == "tie":
+        strength = "none"
     blind = not any(e["kind"] == "disclosure" for e in _history(root))
-    _record(root, kind="answer", number=number, choice=choice, words=words, blind=blind)
+    _record(
+        root,
+        kind="answer",
+        number=number,
+        choice=choice,
+        words=words,
+        blind=blind,
+        strength=strength,
+    )
 
 
 def compare(root: Path) -> list[Pair]:
@@ -109,7 +124,8 @@ def compare(root: Path) -> list[Pair]:
         votes = [e for e in history if e.get("number") == number]
         if not votes:
             raise ValueError(f"Owner preference pending for packet {number}")
-        blind = str([e for e in votes if e["blind"]][-1]["choice"])
+        blind_vote = [e for e in votes if e["blind"]][-1]
+        blind = str(blind_vote["choice"])
         original = row.get(blind, blind)
         latest = str(votes[-1]["choice"])
         ai = row["preference"]
@@ -122,6 +138,8 @@ def compare(root: Path) -> list[Pair]:
             {
                 **row,
                 "blind_owner": original,
+                "blind_strength": blind_vote.get("strength", "unknown"),
+                "owner_strength": votes[-1].get("strength", "unknown"),
                 "owner": row.get(latest, latest),
                 "agreement": agreement,
             }
@@ -149,7 +167,8 @@ def main() -> None:
     vote = commands.add_parser("answer")
     vote.add_argument("number", type=int)
     vote.add_argument("choice", choices=CHOICES)
-    vote.add_argument("words")
+    vote.add_argument("words", nargs="?", default="")
+    vote.add_argument("--strength", choices=("slight", "clear", "unknown"), default="unknown")
     commands.add_parser("compare")
     decision = commands.add_parser("decide")
     decision.add_argument("decision", choices=DECISIONS)
@@ -158,7 +177,7 @@ def main() -> None:
     if args.command == "prepare":
         prepare(args.root)
     elif args.command == "answer":
-        answer(args.root, args.number, args.choice, args.words)
+        answer(args.root, args.number, args.choice, args.words, strength=args.strength)
     elif args.command == "compare":
         compare(args.root)
     else:

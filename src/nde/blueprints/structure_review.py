@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import Field
 
 from nde.blueprints.brief_core import load_core
-from nde.blueprints.brief_local import Local, save
+from nde.blueprints.brief_local import DEVELOPMENT, Local, StudyInterruptedError, save
 from nde.blueprints.construct import REVISED, Draft, Text
 from nde.blueprints.screen_pair import anonymous
 from nde.llm.config import Strict
@@ -109,6 +109,8 @@ def _judge(
         payload = {"story": story, "A": cores[a], "B": cores[b]}
         try:
             result = local.ask(step, FIT + "\n" + json.dumps(payload), Comparison)
+        except StudyInterruptedError:
+            raise
         except Exception as error:
             failures[step] = str(error)
             continue
@@ -117,7 +119,7 @@ def _judge(
         orders[step] = {"labels": labels, "vote": vote, "assessment": result.model_dump()}
     knowledge = None
     instruction = KNOW
-    if version == REVISED:
+    if version >= REVISED:
         instruction += (
             " Return just the most consequential trace per acting character. "
             "Use event numbers and at most twelve words per evidence field. "
@@ -127,6 +129,8 @@ def _judge(
         knowledge = local.ask(
             f"knowledge-v{version}", instruction + "\n" + json.dumps(story), Knowledge
         ).model_dump()
+    except StudyInterruptedError:
+        raise
     except Exception as error:
         failures[f"knowledge-v{version}"] = str(error)
     return {
@@ -165,7 +169,7 @@ def review_pair(
         raise ValueError("Choose two distinct anonymous structures")
     assigned = _assignment(draw, cores)
     story = _story(draw, omit_event)
-    output.mkdir(parents=True)
+    output.mkdir(parents=True, exist_ok=version == DEVELOPMENT)
     save(
         output / "design.json",
         {
@@ -178,7 +182,13 @@ def review_pair(
             "story": story,
         },
     )
-    report = _judge(Local(output, 2400, judge=True), story, cores, assigned, version)
+    report = _judge(
+        Local(output, 2400, judge=True, resume=version == DEVELOPMENT),
+        story,
+        cores,
+        assigned,
+        version,
+    )
     save(output / "result.json", report)
     return report
 

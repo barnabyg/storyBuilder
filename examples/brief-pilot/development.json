@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "base": "ef53b91 plus development version 3. Garden, orbit, Cask and Tell-Tale appeared in both pilots. Four new prompts. All four cores are previously saved development material, including Open Window and Interlopers. No holdouts.",
+  "seeds": ["garden", "harbour", "market", "orbit", "hotel", "radio"],
+  "cores": ["cask-of-amontillado", "tell-tale-heart", "open-window", "interlopers"],
+  "methods": ["seed", "direct", "backwards"],
+  "first_draw": 13501,
+  "allocation": "Increment per attempt, method fastest. Fresh independent seed-only control per cell. All use one schema-constrained draw, 6000 output tokens, no retries or replacements. For zero-based seed i and core j, compare fit against core (j + 1 + i mod 3) mod 4. Each rival occurs twice per core. Audit knowledge separately and compare resemblance with the cell original.",
+  "analysis": "All three within-cell contrasts, both orders for preference and coherence. Count clear wins only with matching direction and clear strength twice. Divide the clear win difference by valid pairs within seed, then average available seeds equally. Report coverage, weaker preferences, disagreements, missing outcomes and sensitivity to dropping each core. No gate, presumed leader or population claim.",
+  "review": "No meaningful difference is valid. No reason required. Distinguish slight and clear preferences. Keep AI evidence separate from owner judgements."
+}

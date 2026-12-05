@@ -64,6 +64,26 @@ def test_balanced_sealed_packets(pilot: Path) -> None:
         prepare(pilot)
 
 
+def test_development_never_forces_a_choice_or_reason(pilot: Path) -> None:
+    save(pilot / "design.json", {"version": 3})
+    prepare(pilot)
+    assert "no meaningful difference" in (pilot / "owner/1.txt").read_text().lower()
+    answer(pilot, 1, "tie", "")
+    answer(pilot, 2, "A", "Only just", strength="slight")
+    answer(pilot, 3, "B", "", strength="clear")
+    for number in range(4, 13):
+        answer(pilot, number, "unknown", "")
+    rows = compare(pilot)
+    assert [row["blind_strength"] for row in rows[:6]] == [
+        "none",
+        "slight",
+        "clear",
+        "unknown",
+        "unknown",
+        "unknown",
+    ]
+
+
 def test_corrections_unknowns_and_decision(pilot: Path) -> None:
     prepare(pilot)
     answer(pilot, 1, "A", "I liked A.")

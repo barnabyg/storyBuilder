@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 import httpx
@@ -140,3 +141,41 @@ def test_export_two_baselines_without_judging(
         review.compare(left, left, tmp_path / "duplicate")
     with pytest.raises(ValueError, match="same creative seed"):
         review.compare(left, draw(tmp_path, 3, theme="love"), tmp_path / "mismatch")
+
+
+def test_development_allows_no_difference_and_resumes_one_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[str] = []
+
+    def post(url: str, **kwargs: object) -> httpx.Response:
+        calls.append(str(kwargs["json"]))
+        answer = {
+            **vote("tie").model_dump(),
+            "strength": "none",
+            "plausibility": "both",
+            "unnecessary_complexity": "neither",
+        }
+        message = {"reasoning_content": "checked", "content": json.dumps(answer)}
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={
+                "model": MODEL,
+                "usage": {"prompt_tokens": 1, "completion_tokens": 2},
+                "choices": [{"finish_reason": "stop", "message": message}],
+            },
+        )
+
+    monkeypatch.setattr(httpx, "post", post)
+    a, b = draw(tmp_path, 1), draw(tmp_path, 2)
+    full, partial = tmp_path / "full", tmp_path / "partial"
+    assert review.compare(a, b, full, version=3) == "tie"
+    assert "no meaningful difference" in (full / "pair.txt").read_text().lower()
+    (partial / "private").mkdir(parents=True)
+    for name in ("key.json", "creative-forward-v3.json"):
+        shutil.copyfile(full / "private" / name, partial / "private" / name)
+    assert review.compare(a, b, partial, version=3) == "tie"
+    assert calls == [calls[0], calls[1], calls[1]]
+    result = json.loads((partial / "private/result.json").read_bytes())
+    assert result["orders"]["forward"]["strength"] == "none"

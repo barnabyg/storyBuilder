@@ -1,5 +1,8 @@
 # Twelve planning briefs
 
+For the approved expansion to 72 briefs, see the
+[development comparison](development-analysis.md).
+
 This exploratory pilot is the owner checkpoint for #134. Keep its report
 private until the blind [owner review](pilot-owner.md) is recorded.
 

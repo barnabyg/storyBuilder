@@ -10,7 +10,7 @@ import httpx
 import pytest
 import yaml
 
-from nde.blueprints import pilot_owner, pilot_report
+from nde.blueprints import development_report, pilot_owner, pilot_report
 from nde.blueprints.brief_local import MODEL, URL
 from nde.patterns.sources import read_manifest
 
@@ -22,7 +22,7 @@ def output(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     raw.mkdir(parents=True)
     data = b"Heading\nOriginal passage.\nEnd.\n"
     stories: list[dict[str, object]] = []
-    for name in ("cask-of-amontillado", "tell-tale-heart"):
+    for name in ("cask-of-amontillado", "tell-tale-heart", "open-window", "interlopers"):
         source = next(
             s for s in read_manifest(root / "data/manifest.patterns.yaml").stories if s.id == name
         )
@@ -36,6 +36,8 @@ def output(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
             }
         )
         target = tmp_path / "data/blueprints/core" / f"{name}.sbf"
+        if name == "interlopers":
+            target = tmp_path / "data/blueprints/interlopers-core.sbf"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((root / target.relative_to(tmp_path)).read_bytes())
     (tmp_path / "data/manifest.patterns.yaml").write_text(yaml.safe_dump({"stories": stories}))
@@ -67,6 +69,56 @@ def test_failed_attempts_count_once_and_are_never_replaced(
     assert len(report["pairs"]) == 12
     assert report["usage"]["unknown_usage"] == 12
     assert report["proposals"]["method=seed"]["generation"] == {"failed": 4}
+
+
+def test_development_freezes_independent_draws(
+    output: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    requests: list[dict[str, Any]] = []
+
+    def post(url: str, **options: Any) -> httpx.Response:
+        assert url == URL
+        requests.append(options["json"])
+        return httpx.Response(400, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(sys, "argv", ["development", "out", "--run"])
+    for _ in range(2):
+        with pytest.raises(SystemExit, match="Incomplete"):
+            development_report.main()
+    assert [r["seed"] for r in requests] == list(range(13501, 13573))
+    for index, request in enumerate(requests):
+        assert request["max_tokens"] == 6000
+        schema = request["response_format"]["json_schema"]["schema"]
+        if index % 3 == 0:
+            assert "markers" not in request["messages"][0]["content"]
+            assert "mapping" not in json.dumps(schema)
+        else:
+            mapped = schema if index % 3 == 1 else schema["$defs"]["Mapped"]
+            required = mapped["properties"]["mapping"]["required"]
+            assert len(required) == (15, 15, 17, 13)[index // 3 % 4]
+    assert len(json.loads((output / "report.json").read_bytes())["draws"]) == 72
+
+
+def test_development_stops_on_outage_then_preserves_failed_call(
+    output: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[int] = []
+
+    def post(url: str, **options: Any) -> httpx.Response:
+        calls.append(options["json"]["seed"])
+        if len(calls) == 1:
+            raise httpx.ConnectError("offline")
+        return httpx.Response(400, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(sys, "argv", ["development", str(output), "--run"])
+    with pytest.raises(RuntimeError, match="offline"):
+        development_report.main()
+    assert calls == [13501]
+    with pytest.raises(SystemExit, match="Incomplete"):
+        development_report.main()
+    assert calls == list(range(13501, 13573))
 
 
 def replies() -> dict[str, dict[str, Any]]:
@@ -145,13 +197,9 @@ def replies() -> dict[str, dict[str, Any]]:
     }
 
 
-@pytest.mark.parametrize("version", [1, 2])
-def test_complete_cross_and_blind_orders(
-    output: Path, monkeypatch: pytest.MonkeyPatch, version: int
-) -> None:
+def simulate_server(monkeypatch: pytest.MonkeyPatch, version: int) -> list[str]:
     answers = replies()
-    if version == 2:
-        monkeypatch.setattr(sys, "argv", ["pilot", "out", "--run", "--repeat"])
+    if version >= 2:
         answers["SimpleBackwards"] = {
             "plan": {"ending": "return", "necessary_cause": "departure", "knowledge": "told"},
             "final": answers["Mapped"],
@@ -161,6 +209,8 @@ def test_complete_cross_and_blind_orders(
             "plausibility": "credible",
             "unnecessary_complexity": "none",
         }
+    if version == 3:
+        answers["GradedVote"] = {**answers["ReaderVote"], "strength": "none"}
     calls: list[str] = []
 
     def post(url: str, **options: Any) -> httpx.Response:
@@ -175,8 +225,16 @@ def test_complete_cross_and_blind_orders(
             assert body["reasoning_effort"] == "xhigh"
             assert "private mapping" not in prompt
             assert "private plan" not in prompt
-        content = json.dumps(answers[name])
-        if version == 2:
+        answer = answers[name]
+        if version == 3 and name in {"Mapped", "SimpleBackwards"}:
+            shape = json.loads(schema)
+            mapped = shape if name == "Mapped" else shape["$defs"]["Mapped"]
+            keys = mapped["properties"]["mapping"]["required"]
+            answer.get("final", answer)["mapping"] = {
+                key: {"event_number": 1, "detail": "private mapping"} for key in keys
+            }
+        content = json.dumps(answer)
+        if version >= 2:
             content = content.replace('"happy"', '"Happy"')
         message = {"reasoning_content": "thinking", "content": content}
         return httpx.Response(
@@ -190,11 +248,29 @@ def test_complete_cross_and_blind_orders(
         )
 
     monkeypatch.setattr(httpx, "post", post)
-    pilot_report.main()
+    return calls
+
+
+@pytest.mark.parametrize("version", [1, 2, 3])
+def test_complete_cross_and_blind_orders(
+    output: Path, monkeypatch: pytest.MonkeyPatch, version: int
+) -> None:
+    calls = simulate_server(monkeypatch, version)
+    command = development_report.main if version == 3 else pilot_report.main
+    if version == 2:
+        monkeypatch.setattr(sys, "argv", ["pilot", "out", "--run", "--repeat"])
+    command()
     pilot_owner.prepare(output)
-    pilot_report.main()
+    command()
     report = json.loads((output / "report.json").read_bytes())
     assert report["complete"]
+    if version == 3:
+        assert len(calls) == report["usage"]["calls"] == 648
+        assert calls.count("Knowledge") == 72
+        development = json.loads((output / "development.json").read_bytes())
+        assert development["contrasts"]["seed-direct"]["all"]["preference"] == {"tie": 24}
+        assert len(list((output / "owner").glob("*.txt"))) == 72
+        return
     assert len(calls) == report["usage"]["calls"] == 108
     assert calls.count("Knowledge") == 12
     assert report["pair_sides"]["method=direct"]["coherence"] == {"disagreement": 8}

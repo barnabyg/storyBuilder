@@ -5,13 +5,13 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import yaml
 from pydantic import Field
 
 from nde.blueprints.brief_core import DIRECT, load_core, marker_ids
-from nde.blueprints.brief_local import Local, save
+from nde.blueprints.brief_local import DEVELOPMENT, Local, StudyInterruptedError, save
 from nde.briefs import load_briefs
 from nde.files import write_text_lf
 from nde.llm.config import Strict
@@ -120,6 +120,21 @@ class Construction:
     version: int
 
 
+def generation_schema(core: dict[str, object] | None, *, backwards: bool) -> dict[str, Any]:
+    if core is None:
+        return Draft.model_json_schema()
+    schema = (SimpleBackwards if backwards else Mapped).model_json_schema()
+    mapped = schema["$defs"]["Mapped"] if backwards else schema
+    keys = marker_ids(core)
+    mapped["properties"]["mapping"] = {
+        "type": "object",
+        "properties": {key: {"$ref": "#/$defs/Correspondence"} for key in keys},
+        "required": keys,
+        "additionalProperties": False,
+    }
+    return schema
+
+
 def generate(
     root: Path,
     seed: Seed,
@@ -152,10 +167,17 @@ def construct(root: Path, seed: Seed, draw: int, design: Construction) -> Brief:
     brief_id = f"brief-{int(hashlib.sha256(key).hexdigest()[:16], 16):02d}"
     folder = root / brief_id
     private = folder / "private"
-    private.mkdir(parents=True)
+    development = version == DEVELOPMENT
+    private.mkdir(parents=True, exist_ok=development)
     save(private / "input.json", identity)
     try:
-        local = Local(private, draw, normalize_ending=version == REVISED)
+        local = Local(
+            private,
+            draw,
+            normalize_ending=version >= REVISED,
+            resume=development,
+            generation_schema=generation_schema(core, backwards=backwards) if development else None,
+        )
         if core is None or core_path is None:
             draft = local.ask("generate", COMMON + "\n" + json.dumps(inputs), Draft)
         else:
@@ -163,12 +185,12 @@ def construct(root: Path, seed: Seed, draw: int, design: Construction) -> Brief:
                 private / "source.json",
                 {"path": str(core_path), "sbf": core_path.read_text(encoding="utf-8")},
             )
-            planning = SIMPLE if version == REVISED else BACKWARDS
+            planning = SIMPLE if version >= REVISED else BACKWARDS
             instruction = planning if backwards else DIRECT
             prompt = "\n".join([COMMON, instruction, json.dumps(inputs), json.dumps(core)])
             if backwards:
                 result = local.ask(
-                    "generate", prompt, SimpleBackwards if version == REVISED else Backwards
+                    "generate", prompt, SimpleBackwards if version >= REVISED else Backwards
                 )
                 save(private / "plan.json", result.plan.model_dump())
                 mapped = result.final
@@ -180,12 +202,14 @@ def construct(root: Path, seed: Seed, draw: int, design: Construction) -> Brief:
         brief = Brief(id=brief_id, split="dev", **draft.brief.model_dump())
         save(private / "outline.json", draft.outline.model_dump())
         dev = folder / "dev"
-        dev.mkdir()
+        dev.mkdir(exist_ok=development)
         write_text_lf(
             dev / f"{brief_id}.yaml",
             yaml.safe_dump(brief.model_dump(mode="json"), allow_unicode=True, sort_keys=False),
         )
         return load_briefs(folder)[brief_id]
+    except StudyInterruptedError:
+        raise
     except Exception as error:
         save(private / "failure.json", {"error": str(error)})
         raise

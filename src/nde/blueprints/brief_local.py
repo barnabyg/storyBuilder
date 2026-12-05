@@ -4,6 +4,7 @@ import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import httpx
 from pydantic import BaseModel
@@ -13,10 +14,17 @@ from nde.llm.kobold import final_answer
 
 MODEL = "koboldcpp/Qwen3.8-27B-Q4_K_M"
 URL = "http://127.0.0.1:5001/v1/chat/completions"
+DEVELOPMENT = 3
+
+
+class StudyInterruptedError(RuntimeError):
+    """Leave unattempted work available after a service or replay problem."""
 
 
 def save(path: Path, data: object) -> None:
-    write_text_lf(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    pending = path.with_suffix(".pending")
+    write_text_lf(pending, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    pending.replace(path)
 
 
 def _ending_case(raw: str, log: dict[str, object]) -> str:
@@ -40,17 +48,15 @@ class Local:
     seed: int
     judge: bool = False
     normalize_ending: bool = False
+    resume: bool = False
+    generation_schema: dict[str, Any] | None = None
 
-    def ask[T: BaseModel](self, step: str, prompt: str, schema: type[T]) -> T:
-        """One attempt per step. Keep invalid answers and never retry selectively."""
+    def _request(self, prompt: str, schema: type[BaseModel]) -> dict[str, object]:
         seed, judge = self.seed, self.judge
-        path = self.folder / f"{step}.json"
-        if path.exists():
-            raise FileExistsError(path)
         instruction = (
             prompt
             + "\nReturn only JSON matching this schema:\n"
-            + json.dumps(schema.model_json_schema())
+            + json.dumps(self.generation_schema or schema.model_json_schema())
         )
         body: dict[str, object] = {
             "model": MODEL,
@@ -60,11 +66,22 @@ class Local:
             "messages": [{"role": "user", "content": instruction}],
             "chat_template_kwargs": {"enable_thinking": False},
         }
+        if self.generation_schema is not None:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": schema.__name__, "schema": self.generation_schema},
+            }
         if judge:
             body.update(
                 reasoning_effort="xhigh",
                 chat_template_kwargs={"enable_thinking": True, "reasoning_effort": "xhigh"},
             )
+        return body
+
+    def ask[T: BaseModel](self, step: str, prompt: str, schema: type[T]) -> T:
+        """One attempt per step. Keep invalid answers and never retry selectively."""
+        path = self.folder / f"{step}.json"
+        body = self._request(prompt, schema)
         log: dict[str, object] = {
             "version": 1,
             "url": URL,
@@ -74,7 +91,17 @@ class Local:
             "status": "started",
             "usage": None,
         }
-        save(path, log)
+        if path.exists():
+            if not self.resume:
+                raise FileExistsError(path)
+            saved = json.loads(path.read_bytes())
+            if saved["request"] != body or saved["url"] != URL:
+                raise StudyInterruptedError(f"Saved request differs at {path}")
+            if saved["status"] != "valid":
+                raise ValueError(f"Retained {saved['status']} attempt at {path}")
+            return self._parse(saved["answer"], schema, saved)
+        with path.open("x", encoding="utf-8") as handle:
+            json.dump(log, handle)
         start = time.monotonic()
         try:
             response = httpx.post(
@@ -89,23 +116,31 @@ class Local:
             finish = choice["finish_reason"]
             log["finish"] = finish
             message = choice["message"]
-            answer = final_answer(message, finish) if judge else message["content"]
+            answer = final_answer(message, finish) if self.judge else message["content"]
             log["answer"] = answer
+            if self.resume and data["model"] != MODEL:
+                raise StudyInterruptedError(f"Unexpected local model at {path}")
             if data["model"] != MODEL or finish != "stop":
                 raise ValueError("Unexpected local model or incomplete answer")
-            if judge and not answer:
+            if self.judge and not answer:
                 raise ValueError("Missing or invalid KoboldCpp thinking response")
             if not data.get("usage"):
                 raise ValueError("Missing KoboldCpp token usage")
-            raw = answer.strip().removeprefix("```json").removesuffix("```").strip()
-            result = schema.model_validate_json(
-                _ending_case(raw, log) if self.normalize_ending else raw
-            )
+            result = self._parse(answer, schema, log)
             log.update(status="valid")
             return result
         except Exception as error:
             log.update(status="failed", error=str(error))
+            if self.resume and (
+                isinstance(error, httpx.TransportError)
+                or (isinstance(error, httpx.HTTPStatusError) and error.response.is_server_error)
+            ):
+                raise StudyInterruptedError(str(error)) from error
             raise
         finally:
             log.update(elapsed_s=time.monotonic() - start)
             save(path, log)
+
+    def _parse[T: BaseModel](self, answer: str, schema: type[T], log: dict[str, object]) -> T:
+        raw = answer.strip().removeprefix("```json").removesuffix("```").strip()
+        return schema.model_validate_json(_ending_case(raw, log) if self.normalize_ending else raw)
