@@ -146,6 +146,22 @@ def generate(
     return construct(root, seed, draw, Construction(core_path, backwards, 1))
 
 
+def _publish(folder: Path, brief: Brief, *, resume: bool) -> None:
+    dev = folder / "dev"
+    dev.mkdir(exist_ok=resume)
+    target = dev / f"{brief.id}.yaml"
+    pending = target.with_suffix(".pending")
+    write_text_lf(
+        pending,
+        yaml.safe_dump(brief.model_dump(mode="json"), allow_unicode=True, sort_keys=False),
+    )
+    if target.exists():
+        backup = target.with_suffix(".interrupted")
+        with backup.open("xb") as handle:
+            handle.write(target.read_bytes())
+    pending.replace(target)
+
+
 def construct(root: Path, seed: Seed, draw: int, design: Construction) -> Brief:
     core_path, backwards, version = design.core, design.backwards, design.version
     if backwards and core_path is None:
@@ -201,12 +217,7 @@ def construct(root: Path, seed: Seed, draw: int, design: Construction) -> Brief:
             draft = mapped
         brief = Brief(id=brief_id, split="dev", **draft.brief.model_dump())
         save(private / "outline.json", draft.outline.model_dump())
-        dev = folder / "dev"
-        dev.mkdir(exist_ok=development)
-        write_text_lf(
-            dev / f"{brief_id}.yaml",
-            yaml.safe_dump(brief.model_dump(mode="json"), allow_unicode=True, sort_keys=False),
-        )
+        _publish(folder, brief, resume=development)
         return load_briefs(folder)[brief_id]
     except StudyInterruptedError:
         raise

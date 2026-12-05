@@ -10,7 +10,7 @@ import httpx
 import pytest
 import yaml
 
-from nde.blueprints import development_report, pilot_owner, pilot_report
+from nde.blueprints import brief_pilot, development_report, pilot_owner, pilot_report
 from nde.blueprints.brief_local import MODEL, URL
 from nde.patterns.sources import read_manifest
 
@@ -249,6 +249,24 @@ def simulate_server(monkeypatch: pytest.MonkeyPatch, version: int) -> list[str]:
 
     monkeypatch.setattr(httpx, "post", post)
     return calls
+
+
+def test_resume_rebuilds_truncated_brief_from_saved_answer(
+    output: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = simulate_server(monkeypatch, 3)
+    design = brief_pilot.Design.model_validate_json(
+        (brief_pilot.DESIGN / "development.json").read_bytes()
+    )
+    seed = brief_pilot.Seed.model_validate_json((brief_pilot.DESIGN / "garden.json").read_bytes())
+    core = brief_pilot.CORES / "cask-of-amontillado.sbf"
+    brief_pilot.construct_cell(output, seed, core, design, 13501)
+    path = next(output.glob("seed/brief-*/dev/*.yaml"))
+    original = path.read_bytes()
+    path.write_bytes(original[:20])
+    brief_pilot.construct_cell(output, seed, core, design, 13501)
+    assert path.read_bytes() == original
+    assert len(calls) == 3
 
 
 @pytest.mark.parametrize("version", [1, 2, 3])

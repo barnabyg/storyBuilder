@@ -12,6 +12,7 @@ from nde.blueprints.brief_local import DEVELOPMENT, Local, StudyInterruptedError
 from nde.blueprints.brief_screen import compare_order
 from nde.blueprints.construct import Construction, Draft, Seed, construct
 from nde.blueprints.screen_pair import anonymous
+from nde.briefs import BriefError, load_briefs
 from nde.files import checksum_lf
 from nde.llm.config import Strict
 from nde.patterns.sources import (
@@ -74,6 +75,10 @@ def usable(folder: Path) -> Path | None:
     if (draw / "private/failure.json").exists() or not (
         draw / "dev" / f"{draw.name}.yaml"
     ).exists():
+        return None
+    try:
+        load_briefs(draw, ("dev",))
+    except BriefError:
         return None
     return draw
 
