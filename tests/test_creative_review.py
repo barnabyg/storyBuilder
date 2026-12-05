@@ -131,6 +131,12 @@ def test_export_two_baselines_without_judging(
 
     monkeypatch.setattr(httpx, "post", unexpected)
     left, right = draw(tmp_path, 1), draw(tmp_path, 2)
+    existing = tmp_path / "existing"
+    existing.mkdir()
+    (existing / "pair.txt").write_text("original packet")
+    with pytest.raises(FileExistsError):
+        review.compare(left, right, existing, export_only=True)
+    assert (existing / "pair.txt").read_text() == "original packet"
     output = tmp_path / "owner"
     assert review.compare(left, right, output, export_only=True) == "exported"
     assert (output / "pair.txt").is_file()

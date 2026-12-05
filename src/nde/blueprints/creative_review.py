@@ -93,8 +93,9 @@ def _candidates(left: Path, right: Path, output: Path, version: int) -> tuple[Ca
     if a.identity["id"] == b.identity["id"]:
         raise ValueError("Choose two distinct draws")
     resume = version == DEVELOPMENT
+    output.mkdir(parents=True, exist_ok=resume)
     private = output / "private"
-    private.mkdir(parents=True, exist_ok=resume)
+    private.mkdir(exist_ok=resume)
     path = private / "key.json"
     if path.exists():
         saved = json.loads(path.read_bytes())
