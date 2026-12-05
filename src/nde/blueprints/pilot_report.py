@@ -95,11 +95,28 @@ def margins(rows: list[dict[str, str]], fields: tuple[str, ...]) -> dict[str, ob
     return groups
 
 
+def sides(pairs: list[dict[str, str]]) -> list[dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for pair in pairs:
+        for method, other in itertools.permutations((pair["left"], pair["right"])):
+            relative = {method: "win", other: "loss"}
+            strength, separator, winner = pair["preference"].rpartition(":")
+            coherence = pair["coherence"]
+            rows.append(
+                {
+                    **pair,
+                    "method": method,
+                    "preference": strength + separator + relative.get(winner, winner),
+                    "coherence": relative.get(coherence, coherence),
+                }
+            )
+    return rows
+
+
 def report(root: Path) -> bool:
     design = Design.model_validate_json((root / "design.json").read_bytes())
     draws: list[dict[str, str]] = []
     pairs: list[dict[str, str]] = []
-    sides: list[dict[str, str]] = []
     for seed, core in design.cells():
         cell = root / seed / core
         labels = {"seed": seed, "core": core}
@@ -107,12 +124,6 @@ def report(root: Path) -> bool:
         for a, b in itertools.combinations(design.methods, 2):
             row = {**labels, **comparison(cell, a, b)}
             pairs.append(row)
-            for method, other in ((a, b), (b, a)):
-                outcomes = {
-                    f: {method: "win", other: "loss"}.get(row[f], row[f])
-                    for f in ("preference", "coherence")
-                }
-                sides.append({**labels, "method": method, **outcomes})
     complete = all(not {"missing", "failed"}.intersection(r.values()) for r in draws + pairs)
     save(
         root / "report.json",
@@ -122,7 +133,7 @@ def report(root: Path) -> bool:
             "draws": draws,
             "pairs": pairs,
             "proposals": margins(draws, ("generation", "fit", "knowledge", "source")),
-            "pair_sides": margins(sides, ("preference", "coherence")),
+            "pair_sides": margins(sides(pairs), ("preference", "coherence")),
             "limitations": (
                 "Each pair contributes two sides. Repeated seeds, cores and proposals are "
                 "dependent. Same-model screens cannot establish human preference or generalisation."

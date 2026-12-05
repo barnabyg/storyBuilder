@@ -130,24 +130,6 @@ def _draw(root: Path, row: Row) -> Row:
     }
 
 
-def _sides(pairs: list[Row]) -> list[Row]:
-    sides: list[Row] = []
-    for pair in pairs:
-        for method, other in itertools.permutations((pair["left"], pair["right"])):
-            relative = {method: "win", other: "loss"}
-            strength, separator, winner = pair["preference"].rpartition(":")
-            coherence = pair["coherence"]
-            sides.append(
-                {
-                    **pair,
-                    "method": method,
-                    "preference": strength + separator + relative.get(winner, winner),
-                    "coherence": relative.get(coherence, coherence),
-                }
-            )
-    return sides
-
-
 def report(root: Path) -> bool:
     """Rebuild both the ordinary pilot summary and the strength-aware development report."""
     complete = pilot_report.report(root)
@@ -161,7 +143,9 @@ def report(root: Path) -> bool:
         {
             "draws": draws,
             "proposals": pilot_report.margins(draws, fields),
-            "pair_sides": pilot_report.margins(_sides(pairs), ("preference", "coherence")),
+            "pair_sides": pilot_report.margins(
+                pilot_report.sides(pairs), ("preference", "coherence")
+            ),
             "complete": complete,
             "usage": _usage(root, design),
             "pairs": pairs,
