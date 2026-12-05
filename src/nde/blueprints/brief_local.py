@@ -1,10 +1,11 @@
 """Loopback-only, replayable calls for brief construction and evaluation."""
 
 import json
+import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import TemporaryDirectory
 from typing import Any
 
 import httpx
@@ -30,10 +31,13 @@ def save(path: Path, data: object) -> None:
 
 def _claim(path: Path, log: dict[str, object]) -> None:
     """Publish a complete request exclusively before sending it."""
-    with NamedTemporaryFile(dir=path.parent, delete_on_close=False) as handle:
-        handle.write(json.dumps(log).encode())
-        handle.close()
-        path.hardlink_to(handle.name)
+    with TemporaryDirectory(dir=path.parent) as directory:
+        staged = Path(directory) / path.name
+        write_text_lf(staged, json.dumps(log))
+        if os.name == "nt":
+            staged.rename(path)  # Windows rename refuses to replace an existing destination.
+        else:
+            path.hardlink_to(staged)
 
 
 def _recover(path: Path, body: dict[str, object]) -> dict[str, Any]:
