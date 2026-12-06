@@ -1,5 +1,8 @@
 # Reading the development comparison
 
+See the [completed development findings](brief-development-findings.md)
+for coverage, failures and the replication decision.
+
 ## Run or resume from the repository root
 
 Use the pinned uv and [local KoboldCpp setup](local-llm.md) with the

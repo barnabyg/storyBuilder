@@ -1,0 +1,4638 @@
+{
+  "draws": [
+    {
+      "seed": "garden",
+      "core": "cask-of-amontillado",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "cask-of-amontillado",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "cask-of-amontillado",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "uncertain",
+      "source": "relationships",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "possible"
+    },
+    {
+      "seed": "garden",
+      "core": "tell-tale-heart",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "tell-tale-heart",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "supported,uncertain",
+      "source": "devices",
+      "alternative": "open-window",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none, uncertain"
+    },
+    {
+      "seed": "garden",
+      "core": "tell-tale-heart",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "supported",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "open-window",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "open-window",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "characters,revelations",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "possible"
+    },
+    {
+      "seed": "garden",
+      "core": "open-window",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "characters,relationships,revelations",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "garden",
+      "core": "interlopers",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "tie",
+      "knowledge": "supported",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "interlopers",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported,uncertain",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "garden",
+      "core": "interlopers",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "missing",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "missing"
+    },
+    {
+      "seed": "harbour",
+      "core": "cask-of-amontillado",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "leak,supported,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "partial/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "harbour",
+      "core": "cask-of-amontillado",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "harbour",
+      "core": "cask-of-amontillado",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "uncertain",
+      "source": "characters,relationships",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none, uncertain"
+    },
+    {
+      "seed": "harbour",
+      "core": "tell-tale-heart",
+      "method": "seed",
+      "generation": "failed",
+      "fit": "missing",
+      "knowledge": "missing",
+      "source": "missing",
+      "alternative": "missing",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "missing"
+    },
+    {
+      "seed": "harbour",
+      "core": "tell-tale-heart",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "leak,supported",
+      "source": "devices,event_sequence",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "harbour",
+      "core": "tell-tale-heart",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "harbour",
+      "core": "open-window",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "supported,uncertain",
+      "source": "characters,relationships,revelations",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none, uncertain"
+    },
+    {
+      "seed": "harbour",
+      "core": "open-window",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "failed",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "none"
+    },
+    {
+      "seed": "harbour",
+      "core": "open-window",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "harbour",
+      "core": "interlopers",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "supported,uncertain",
+      "source": "missing",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "missing"
+    },
+    {
+      "seed": "harbour",
+      "core": "interlopers",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "missing",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "missing"
+    },
+    {
+      "seed": "harbour",
+      "core": "interlopers",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "missing",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "cask-of-amontillado",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/poor",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "market",
+      "core": "cask-of-amontillado",
+      "method": "direct",
+      "generation": "failed",
+      "fit": "missing",
+      "knowledge": "missing",
+      "source": "missing",
+      "alternative": "missing",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "cask-of-amontillado",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "market",
+      "core": "tell-tale-heart",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "uncertain",
+      "source": "devices,event_sequence",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/poor",
+      "alternative_fit": "poor/partial",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "market",
+      "core": "tell-tale-heart",
+      "method": "direct",
+      "generation": "failed",
+      "fit": "missing",
+      "knowledge": "missing",
+      "source": "missing",
+      "alternative": "missing",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "tell-tale-heart",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "devices,revelations",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "market",
+      "core": "open-window",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "leak",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "market",
+      "core": "open-window",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "market",
+      "core": "open-window",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "failed",
+      "knowledge": "leak,supported,uncertain",
+      "source": "characters,relationships,devices,revelations,event_sequence",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/missing",
+      "alternative_fit": "poor/missing",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "market",
+      "core": "interlopers",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "tie",
+      "knowledge": "leak,uncertain",
+      "source": "missing",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "partial/partial",
+      "copying": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "interlopers",
+      "method": "direct",
+      "generation": "failed",
+      "fit": "missing",
+      "knowledge": "missing",
+      "source": "missing",
+      "alternative": "missing",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "interlopers",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "partial/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "cask-of-amontillado",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "cask-of-amontillado",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "cask-of-amontillado",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "tell-tale-heart",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "leak,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "tell-tale-heart",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "event_sequence",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "partial/poor",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "orbit",
+      "core": "tell-tale-heart",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "leak,supported",
+      "source": "characters,relationships,devices,revelations,event_sequence",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "orbit",
+      "core": "open-window",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "uncertain",
+      "source": "devices,revelations,event_sequence",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none, uncertain"
+    },
+    {
+      "seed": "orbit",
+      "core": "open-window",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "open-window",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/strong",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "interlopers",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "leak,uncertain",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "interlopers",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported,uncertain",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "orbit",
+      "core": "interlopers",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,uncertain",
+      "source": "missing",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "missing"
+    },
+    {
+      "seed": "hotel",
+      "core": "cask-of-amontillado",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "cask-of-amontillado",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "leak,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "cask-of-amontillado",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "tell-tale-heart",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "leak",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "tell-tale-heart",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "tell-tale-heart",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "open-window",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "leak,uncertain",
+      "source": "characters,relationships,devices,revelations,event_sequence",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "poor/partial",
+      "copying": "none, uncertain"
+    },
+    {
+      "seed": "hotel",
+      "core": "open-window",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "characters,devices,event_sequence",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "hotel",
+      "core": "open-window",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "devices",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "hotel",
+      "core": "interlopers",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "leak,supported",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "interlopers",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "hotel",
+      "core": "interlopers",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "cask-of-amontillado",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "leak,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/poor",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "cask-of-amontillado",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "cask-of-amontillado",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "interlopers",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "tell-tale-heart",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "supported",
+      "source": "none flagged",
+      "alternative": "cask-of-amontillado",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "tell-tale-heart",
+      "method": "direct",
+      "generation": "failed",
+      "fit": "missing",
+      "knowledge": "missing",
+      "source": "missing",
+      "alternative": "missing",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "missing"
+    },
+    {
+      "seed": "radio",
+      "core": "tell-tale-heart",
+      "method": "backwards",
+      "generation": "failed",
+      "fit": "missing",
+      "knowledge": "missing",
+      "source": "missing",
+      "alternative": "missing",
+      "cell_fit": "missing/missing",
+      "alternative_fit": "missing/missing",
+      "copying": "missing"
+    },
+    {
+      "seed": "radio",
+      "core": "open-window",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "cell core",
+      "knowledge": "supported,uncertain",
+      "source": "devices,revelations,event_sequence",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none, uncertain"
+    },
+    {
+      "seed": "radio",
+      "core": "open-window",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "supported,uncertain",
+      "source": "characters,relationships,devices,revelations,event_sequence",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/poor",
+      "copying": "possible, uncertain"
+    },
+    {
+      "seed": "radio",
+      "core": "open-window",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "assigned",
+      "knowledge": "leak,supported,uncertain",
+      "source": "none flagged",
+      "alternative": "tell-tale-heart",
+      "cell_fit": "partial/partial",
+      "alternative_fit": "poor/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "interlopers",
+      "method": "seed",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "supported,uncertain",
+      "source": "none flagged",
+      "alternative": "open-window",
+      "cell_fit": "poor/partial",
+      "alternative_fit": "partial/partial",
+      "copying": "none"
+    },
+    {
+      "seed": "radio",
+      "core": "interlopers",
+      "method": "direct",
+      "generation": "usable",
+      "fit": "alternative",
+      "knowledge": "leak,uncertain",
+      "source": "missing",
+      "alternative": "open-window",
+      "cell_fit": "poor/poor",
+      "alternative_fit": "partial/partial",
+      "copying": "missing"
+    },
+    {
+      "seed": "radio",
+      "core": "interlopers",
+      "method": "backwards",
+      "generation": "usable",
+      "fit": "disagreement",
+      "knowledge": "uncertain",
+      "source": "missing",
+      "alternative": "open-window",
+      "cell_fit": "partial/poor",
+      "alternative_fit": "poor/partial",
+      "copying": "missing"
+    }
+  ],
+  "proposals": {
+    "seed=garden": {
+      "generation": {
+        "usable": 12
+      },
+      "fit": {
+        "cell core": 2,
+        "assigned": 6,
+        "alternative": 3,
+        "tie": 1
+      },
+      "cell_fit": {
+        "partial/partial": 8,
+        "poor/poor": 4
+      },
+      "alternative_fit": {
+        "poor/partial": 3,
+        "poor/poor": 6,
+        "partial/poor": 1,
+        "partial/partial": 2
+      },
+      "knowledge": {
+        "supported,uncertain": 7,
+        "uncertain": 2,
+        "supported": 2,
+        "leak,supported,uncertain": 1
+      },
+      "source": {
+        "none flagged": 7,
+        "relationships": 1,
+        "devices": 1,
+        "characters,revelations": 1,
+        "characters,relationships,revelations": 1,
+        "missing": 1
+      },
+      "copying": {
+        "none": 7,
+        "possible": 2,
+        "none, uncertain": 1,
+        "possible, uncertain": 1,
+        "missing": 1
+      }
+    },
+    "seed=harbour": {
+      "generation": {
+        "usable": 11,
+        "failed": 1
+      },
+      "fit": {
+        "alternative": 2,
+        "disagreement": 3,
+        "missing": 1,
+        "assigned": 4,
+        "cell core": 1,
+        "failed": 1
+      },
+      "cell_fit": {
+        "partial/poor": 1,
+        "partial/partial": 8,
+        "missing/missing": 2,
+        "poor/poor": 1
+      },
+      "alternative_fit": {
+        "partial/partial": 2,
+        "poor/partial": 4,
+        "missing/missing": 2,
+        "poor/poor": 4
+      },
+      "knowledge": {
+        "leak,supported,uncertain": 1,
+        "supported,uncertain": 7,
+        "uncertain": 1,
+        "missing": 1,
+        "leak,supported": 2
+      },
+      "source": {
+        "none flagged": 5,
+        "characters,relationships": 1,
+        "missing": 4,
+        "devices,event_sequence": 1,
+        "characters,relationships,revelations": 1
+      },
+      "copying": {
+        "none": 5,
+        "none, uncertain": 2,
+        "missing": 4,
+        "possible, uncertain": 1
+      }
+    },
+    "seed=hotel": {
+      "generation": {
+        "usable": 12
+      },
+      "fit": {
+        "alternative": 2,
+        "disagreement": 2,
+        "assigned": 7,
+        "cell core": 1
+      },
+      "cell_fit": {
+        "poor/poor": 3,
+        "partial/partial": 9
+      },
+      "alternative_fit": {
+        "partial/partial": 2,
+        "poor/partial": 4,
+        "poor/poor": 6
+      },
+      "knowledge": {
+        "uncertain": 2,
+        "leak,uncertain": 2,
+        "leak,supported": 4,
+        "leak": 1,
+        "supported,uncertain": 3
+      },
+      "source": {
+        "none flagged": 9,
+        "characters,relationships,devices,revelations,event_sequence": 1,
+        "characters,devices,event_sequence": 1,
+        "devices": 1
+      },
+      "copying": {
+        "none": 9,
+        "none, uncertain": 1,
+        "possible, uncertain": 2
+      }
+    },
+    "seed=market": {
+      "generation": {
+        "usable": 9,
+        "failed": 3
+      },
+      "fit": {
+        "disagreement": 3,
+        "missing": 3,
+        "assigned": 3,
+        "cell core": 1,
+        "failed": 1,
+        "tie": 1
+      },
+      "cell_fit": {
+        "partial/poor": 3,
+        "missing/missing": 3,
+        "partial/partial": 5,
+        "partial/missing": 1
+      },
+      "alternative_fit": {
+        "poor/poor": 4,
+        "missing/missing": 3,
+        "poor/partial": 2,
+        "poor/missing": 1,
+        "partial/partial": 2
+      },
+      "knowledge": {
+        "supported,uncertain": 4,
+        "missing": 3,
+        "uncertain": 1,
+        "leak,supported": 1,
+        "leak": 1,
+        "leak,supported,uncertain": 1,
+        "leak,uncertain": 1
+      },
+      "source": {
+        "none flagged": 5,
+        "missing": 4,
+        "devices,event_sequence": 1,
+        "devices,revelations": 1,
+        "characters,relationships,devices,revelations,event_sequence": 1
+      },
+      "copying": {
+        "none": 5,
+        "missing": 4,
+        "possible, uncertain": 3
+      }
+    },
+    "seed=orbit": {
+      "generation": {
+        "usable": 12
+      },
+      "fit": {
+        "cell core": 2,
+        "assigned": 7,
+        "alternative": 2,
+        "disagreement": 1
+      },
+      "cell_fit": {
+        "partial/partial": 9,
+        "poor/poor": 2,
+        "partial/strong": 1
+      },
+      "alternative_fit": {
+        "poor/poor": 7,
+        "partial/partial": 2,
+        "partial/poor": 1,
+        "poor/partial": 2
+      },
+      "knowledge": {
+        "supported,uncertain": 2,
+        "leak,supported": 3,
+        "uncertain": 2,
+        "leak,uncertain": 3,
+        "leak,supported,uncertain": 2
+      },
+      "source": {
+        "none flagged": 8,
+        "event_sequence": 1,
+        "characters,relationships,devices,revelations,event_sequence": 1,
+        "devices,revelations,event_sequence": 1,
+        "missing": 1
+      },
+      "copying": {
+        "none": 8,
+        "possible, uncertain": 2,
+        "none, uncertain": 1,
+        "missing": 1
+      }
+    },
+    "seed=radio": {
+      "generation": {
+        "usable": 10,
+        "failed": 2
+      },
+      "fit": {
+        "disagreement": 3,
+        "assigned": 4,
+        "alternative": 2,
+        "missing": 2,
+        "cell core": 1
+      },
+      "cell_fit": {
+        "partial/poor": 2,
+        "partial/partial": 5,
+        "poor/poor": 2,
+        "missing/missing": 2,
+        "poor/partial": 1
+      },
+      "alternative_fit": {
+        "poor/poor": 4,
+        "partial/partial": 3,
+        "missing/missing": 2,
+        "poor/partial": 3
+      },
+      "knowledge": {
+        "leak,uncertain": 2,
+        "supported,uncertain": 5,
+        "supported": 1,
+        "missing": 2,
+        "leak,supported,uncertain": 1,
+        "uncertain": 1
+      },
+      "source": {
+        "none flagged": 6,
+        "missing": 4,
+        "devices,revelations,event_sequence": 1,
+        "characters,relationships,devices,revelations,event_sequence": 1
+      },
+      "copying": {
+        "none": 6,
+        "missing": 4,
+        "none, uncertain": 1,
+        "possible, uncertain": 1
+      }
+    },
+    "core=cask-of-amontillado": {
+      "generation": {
+        "usable": 17,
+        "failed": 1
+      },
+      "fit": {
+        "cell core": 2,
+        "assigned": 8,
+        "alternative": 2,
+        "disagreement": 5,
+        "missing": 1
+      },
+      "cell_fit": {
+        "partial/partial": 13,
+        "partial/poor": 3,
+        "missing/missing": 1,
+        "poor/poor": 1
+      },
+      "alternative_fit": {
+        "poor/partial": 5,
+        "poor/poor": 10,
+        "partial/partial": 2,
+        "missing/missing": 1
+      },
+      "knowledge": {
+        "supported,uncertain": 8,
+        "uncertain": 4,
+        "leak,supported,uncertain": 1,
+        "missing": 1,
+        "leak,supported": 2,
+        "leak,uncertain": 2
+      },
+      "source": {
+        "none flagged": 15,
+        "relationships": 1,
+        "characters,relationships": 1,
+        "missing": 1
+      },
+      "copying": {
+        "none": 15,
+        "possible": 1,
+        "none, uncertain": 1,
+        "missing": 1
+      }
+    },
+    "core=interlopers": {
+      "generation": {
+        "usable": 17,
+        "failed": 1
+      },
+      "fit": {
+        "tie": 2,
+        "assigned": 8,
+        "alternative": 3,
+        "missing": 1,
+        "disagreement": 3,
+        "cell core": 1
+      },
+      "cell_fit": {
+        "poor/poor": 4,
+        "partial/partial": 10,
+        "missing/missing": 1,
+        "partial/poor": 2,
+        "poor/partial": 1
+      },
+      "alternative_fit": {
+        "poor/poor": 9,
+        "partial/partial": 6,
+        "missing/missing": 1,
+        "poor/partial": 2
+      },
+      "knowledge": {
+        "supported": 1,
+        "leak,supported,uncertain": 2,
+        "supported,uncertain": 6,
+        "leak,supported": 3,
+        "leak,uncertain": 4,
+        "missing": 1,
+        "uncertain": 1
+      },
+      "source": {
+        "none flagged": 9,
+        "missing": 9
+      },
+      "copying": {
+        "none": 9,
+        "missing": 9
+      }
+    },
+    "core=open-window": {
+      "generation": {
+        "usable": 18
+      },
+      "fit": {
+        "cell core": 5,
+        "assigned": 10,
+        "failed": 2,
+        "disagreement": 1
+      },
+      "cell_fit": {
+        "partial/partial": 14,
+        "missing/missing": 1,
+        "partial/missing": 1,
+        "partial/strong": 1,
+        "poor/poor": 1
+      },
+      "alternative_fit": {
+        "poor/poor": 9,
+        "poor/partial": 7,
+        "missing/missing": 1,
+        "poor/missing": 1
+      },
+      "knowledge": {
+        "uncertain": 2,
+        "supported,uncertain": 10,
+        "leak": 1,
+        "leak,supported,uncertain": 3,
+        "leak,uncertain": 1,
+        "leak,supported": 1
+      },
+      "source": {
+        "none flagged": 8,
+        "characters,revelations": 1,
+        "characters,relationships,revelations": 2,
+        "characters,relationships,devices,revelations,event_sequence": 3,
+        "devices,revelations,event_sequence": 2,
+        "characters,devices,event_sequence": 1,
+        "devices": 1
+      },
+      "copying": {
+        "none": 8,
+        "possible": 1,
+        "possible, uncertain": 5,
+        "none, uncertain": 4
+      }
+    },
+    "core=tell-tale-heart": {
+      "generation": {
+        "usable": 14,
+        "failed": 4
+      },
+      "fit": {
+        "alternative": 6,
+        "missing": 4,
+        "disagreement": 3,
+        "assigned": 5
+      },
+      "cell_fit": {
+        "poor/poor": 6,
+        "missing/missing": 4,
+        "partial/partial": 7,
+        "partial/poor": 1
+      },
+      "alternative_fit": {
+        "partial/poor": 2,
+        "partial/partial": 5,
+        "missing/missing": 4,
+        "poor/partial": 4,
+        "poor/poor": 3
+      },
+      "knowledge": {
+        "supported,uncertain": 4,
+        "supported": 2,
+        "missing": 4,
+        "leak,supported": 4,
+        "uncertain": 2,
+        "leak,uncertain": 1,
+        "leak": 1
+      },
+      "source": {
+        "none flagged": 8,
+        "devices": 1,
+        "missing": 4,
+        "devices,event_sequence": 2,
+        "devices,revelations": 1,
+        "event_sequence": 1,
+        "characters,relationships,devices,revelations,event_sequence": 1
+      },
+      "copying": {
+        "none": 8,
+        "none, uncertain": 1,
+        "missing": 4,
+        "possible, uncertain": 5
+      }
+    },
+    "method=backwards": {
+      "generation": {
+        "usable": 23,
+        "failed": 1
+      },
+      "fit": {
+        "assigned": 17,
+        "alternative": 1,
+        "disagreement": 4,
+        "failed": 1,
+        "missing": 1
+      },
+      "cell_fit": {
+        "partial/partial": 18,
+        "poor/poor": 1,
+        "partial/missing": 1,
+        "partial/poor": 2,
+        "partial/strong": 1,
+        "missing/missing": 1
+      },
+      "alternative_fit": {
+        "poor/poor": 13,
+        "partial/partial": 2,
+        "poor/partial": 7,
+        "poor/missing": 1,
+        "missing/missing": 1
+      },
+      "knowledge": {
+        "uncertain": 5,
+        "supported": 1,
+        "supported,uncertain": 8,
+        "leak,supported": 6,
+        "leak,supported,uncertain": 2,
+        "leak,uncertain": 1,
+        "missing": 1
+      },
+      "source": {
+        "relationships": 1,
+        "none flagged": 12,
+        "characters,relationships,revelations": 1,
+        "missing": 5,
+        "characters,relationships": 1,
+        "devices,revelations": 1,
+        "characters,relationships,devices,revelations,event_sequence": 2,
+        "devices": 1
+      },
+      "copying": {
+        "possible": 1,
+        "none": 12,
+        "possible, uncertain": 5,
+        "missing": 5,
+        "none, uncertain": 1
+      }
+    },
+    "method=direct": {
+      "generation": {
+        "usable": 20,
+        "failed": 4
+      },
+      "fit": {
+        "assigned": 14,
+        "alternative": 2,
+        "disagreement": 3,
+        "failed": 1,
+        "missing": 4
+      },
+      "cell_fit": {
+        "partial/partial": 17,
+        "poor/poor": 2,
+        "missing/missing": 5
+      },
+      "alternative_fit": {
+        "poor/partial": 6,
+        "partial/partial": 2,
+        "poor/poor": 10,
+        "missing/missing": 5,
+        "partial/poor": 1
+      },
+      "knowledge": {
+        "supported,uncertain": 12,
+        "leak,supported,uncertain": 3,
+        "leak,supported": 3,
+        "missing": 4,
+        "leak,uncertain": 2
+      },
+      "source": {
+        "none flagged": 12,
+        "devices": 1,
+        "characters,revelations": 1,
+        "devices,event_sequence": 1,
+        "missing": 6,
+        "event_sequence": 1,
+        "characters,devices,event_sequence": 1,
+        "characters,relationships,devices,revelations,event_sequence": 1
+      },
+      "copying": {
+        "none": 12,
+        "none, uncertain": 1,
+        "possible": 1,
+        "possible, uncertain": 4,
+        "missing": 6
+      }
+    },
+    "method=seed": {
+      "generation": {
+        "usable": 23,
+        "failed": 1
+      },
+      "fit": {
+        "cell core": 8,
+        "alternative": 8,
+        "tie": 2,
+        "missing": 1,
+        "disagreement": 5
+      },
+      "cell_fit": {
+        "partial/partial": 9,
+        "poor/poor": 9,
+        "partial/poor": 4,
+        "missing/missing": 1,
+        "poor/partial": 1
+      },
+      "alternative_fit": {
+        "poor/partial": 5,
+        "partial/poor": 1,
+        "poor/poor": 8,
+        "partial/partial": 9,
+        "missing/missing": 1
+      },
+      "knowledge": {
+        "supported,uncertain": 8,
+        "uncertain": 4,
+        "supported": 2,
+        "leak,supported,uncertain": 1,
+        "missing": 1,
+        "leak": 2,
+        "leak,uncertain": 5,
+        "leak,supported": 1
+      },
+      "source": {
+        "none flagged": 16,
+        "missing": 3,
+        "characters,relationships,revelations": 1,
+        "devices,event_sequence": 1,
+        "devices,revelations,event_sequence": 2,
+        "characters,relationships,devices,revelations,event_sequence": 1
+      },
+      "copying": {
+        "none": 16,
+        "missing": 3,
+        "none, uncertain": 4,
+        "possible, uncertain": 1
+      }
+    }
+  },
+  "pair_sides": {
+    "seed=garden": {
+      "preference": {
+        "disagreement": 4,
+        "slight:win": 9,
+        "slight:loss": 9,
+        "mixed:win": 1,
+        "mixed:loss": 1
+      },
+      "coherence": {
+        "win": 9,
+        "loss": 9,
+        "disagreement": 6
+      }
+    },
+    "seed=harbour": {
+      "preference": {
+        "disagreement": 6,
+        "slight:win": 6,
+        "slight:loss": 6,
+        "missing": 6
+      },
+      "coherence": {
+        "loss": 8,
+        "win": 8,
+        "missing": 4,
+        "disagreement": 4
+      }
+    },
+    "seed=hotel": {
+      "preference": {
+        "slight:win": 10,
+        "slight:loss": 10,
+        "disagreement": 2,
+        "tie": 2
+      },
+      "coherence": {
+        "loss": 9,
+        "win": 9,
+        "disagreement": 6
+      }
+    },
+    "seed=market": {
+      "preference": {
+        "missing": 12,
+        "slight:win": 5,
+        "slight:loss": 5,
+        "disagreement": 2
+      },
+      "coherence": {
+        "missing": 12,
+        "win": 4,
+        "loss": 4,
+        "disagreement": 4
+      }
+    },
+    "seed=orbit": {
+      "preference": {
+        "disagreement": 10,
+        "slight:win": 7,
+        "slight:loss": 7
+      },
+      "coherence": {
+        "loss": 11,
+        "win": 11,
+        "disagreement": 2
+      }
+    },
+    "seed=radio": {
+      "preference": {
+        "disagreement": 8,
+        "slight:win": 5,
+        "slight:loss": 5,
+        "missing": 6
+      },
+      "coherence": {
+        "win": 9,
+        "loss": 9,
+        "missing": 6
+      }
+    },
+    "core=cask-of-amontillado": {
+      "preference": {
+        "disagreement": 10,
+        "slight:win": 11,
+        "slight:loss": 11,
+        "missing": 4
+      },
+      "coherence": {
+        "win": 15,
+        "loss": 15,
+        "disagreement": 2,
+        "missing": 4
+      }
+    },
+    "core=interlopers": {
+      "preference": {
+        "slight:win": 12,
+        "slight:loss": 12,
+        "missing": 4,
+        "disagreement": 6,
+        "tie": 2
+      },
+      "coherence": {
+        "win": 12,
+        "loss": 12,
+        "disagreement": 8,
+        "missing": 4
+      }
+    },
+    "core=open-window": {
+      "preference": {
+        "disagreement": 8,
+        "slight:loss": 13,
+        "slight:win": 13,
+        "missing": 2
+      },
+      "coherence": {
+        "disagreement": 2,
+        "loss": 17,
+        "win": 17
+      }
+    },
+    "core=tell-tale-heart": {
+      "preference": {
+        "slight:loss": 6,
+        "slight:win": 6,
+        "mixed:win": 1,
+        "mixed:loss": 1,
+        "missing": 14,
+        "disagreement": 8
+      },
+      "coherence": {
+        "disagreement": 10,
+        "win": 6,
+        "loss": 6,
+        "missing": 14
+      }
+    },
+    "method=backwards": {
+      "preference": {
+        "slight:loss": 22,
+        "mixed:loss": 1,
+        "slight:win": 6,
+        "missing": 7,
+        "disagreement": 11,
+        "tie": 1
+      },
+      "coherence": {
+        "disagreement": 7,
+        "loss": 21,
+        "win": 14,
+        "missing": 6
+      }
+    },
+    "method=direct": {
+      "preference": {
+        "disagreement": 12,
+        "slight:win": 10,
+        "mixed:win": 1,
+        "slight:loss": 15,
+        "missing": 9,
+        "tie": 1
+      },
+      "coherence": {
+        "loss": 17,
+        "win": 15,
+        "disagreement": 7,
+        "missing": 9
+      }
+    },
+    "method=seed": {
+      "preference": {
+        "disagreement": 9,
+        "slight:win": 26,
+        "slight:loss": 5,
+        "missing": 8
+      },
+      "coherence": {
+        "win": 21,
+        "disagreement": 8,
+        "loss": 12,
+        "missing": 7
+      }
+    }
+  },
+  "complete": false,
+  "usage": {
+    "seed=garden": {
+      "calls": 108.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 212526.0,
+      "completion_tokens": 437475.0,
+      "elapsed_call_seconds": 23509.35187859999,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 1.0
+    },
+    "core=cask-of-amontillado": {
+      "calls": 150.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 317537.0,
+      "completion_tokens": 562501.0,
+      "elapsed_call_seconds": 30627.577987599798,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 1.0
+    },
+    "method=seed": {
+      "calls": 198.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 361007.0,
+      "completion_tokens": 752908.5,
+      "elapsed_call_seconds": 40869.267527699994,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 3.5
+    },
+    "method=direct": {
+      "calls": 182.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 371878.0,
+      "completion_tokens": 801815.0,
+      "elapsed_call_seconds": 43982.51848474993,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 8.0
+    },
+    "method=backwards": {
+      "calls": 200.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 402345.0,
+      "completion_tokens": 896414.5,
+      "elapsed_call_seconds": 49186.32072695035,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 6.5
+    },
+    "core=tell-tale-heart": {
+      "calls": 118.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 232980.0,
+      "completion_tokens": 470113.0,
+      "elapsed_call_seconds": 25498.819856900198,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 4.0
+    },
+    "core=open-window": {
+      "calls": 162.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 287975.0,
+      "completion_tokens": 659500.0,
+      "elapsed_call_seconds": 36053.52754709995,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 4.0
+    },
+    "core=interlopers": {
+      "calls": 150.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 296738.0,
+      "completion_tokens": 759024.0,
+      "elapsed_call_seconds": 41858.18134780033,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 9.0
+    },
+    "seed=harbour": {
+      "calls": 96.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 200834.0,
+      "completion_tokens": 479987.0,
+      "elapsed_call_seconds": 26817.447581899964,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 7.0
+    },
+    "seed=market": {
+      "calls": 72.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 138150.0,
+      "completion_tokens": 319677.0,
+      "elapsed_call_seconds": 17113.648831200117,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 5.0
+    },
+    "seed=orbit": {
+      "calls": 108.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 207564.0,
+      "completion_tokens": 413545.0,
+      "elapsed_call_seconds": 22341.304940500268,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 1.0
+    },
+    "seed=hotel": {
+      "calls": 108.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 201788.0,
+      "completion_tokens": 428333.0,
+      "elapsed_call_seconds": 23665.385390700045,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 0.0
+    },
+    "seed=radio": {
+      "calls": 88.0,
+      "unknown_usage": 0.0,
+      "ending_case_corrections": 0.0,
+      "retries": 0.0,
+      "prompt_tokens": 174368.0,
+      "completion_tokens": 372121.0,
+      "elapsed_call_seconds": 20590.96811649989,
+      "cost_usd": 0.0,
+      "invalid_or_pending": 4.0
+    }
+  },
+  "pairs": [
+    {
+      "seed": "garden",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "direct",
+      "preference": "disagreement",
+      "coherence": "seed"
+    },
+    {
+      "seed": "garden",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "garden",
+      "core": "cask-of-amontillado",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "direct"
+    },
+    {
+      "seed": "garden",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:direct",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "garden",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "garden",
+      "core": "tell-tale-heart",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "mixed:direct",
+      "coherence": "direct"
+    },
+    {
+      "seed": "garden",
+      "core": "open-window",
+      "left": "seed",
+      "right": "direct",
+      "preference": "disagreement",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "garden",
+      "core": "open-window",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:backwards",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "garden",
+      "core": "open-window",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:backwards",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "garden",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "garden",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "garden",
+      "core": "interlopers",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:backwards",
+      "coherence": "direct"
+    },
+    {
+      "seed": "harbour",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "direct",
+      "preference": "disagreement",
+      "coherence": "direct"
+    },
+    {
+      "seed": "harbour",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "harbour",
+      "core": "cask-of-amontillado",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "harbour",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "direct",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "harbour",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "harbour",
+      "core": "tell-tale-heart",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "harbour",
+      "core": "open-window",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "harbour",
+      "core": "open-window",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "seed"
+    },
+    {
+      "seed": "harbour",
+      "core": "open-window",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "harbour",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "harbour",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "harbour",
+      "core": "interlopers",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "market",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "direct",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "market",
+      "core": "cask-of-amontillado",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "direct",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "market",
+      "core": "tell-tale-heart",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "open-window",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "direct"
+    },
+    {
+      "seed": "market",
+      "core": "open-window",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "market",
+      "core": "open-window",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "direct"
+    },
+    {
+      "seed": "market",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "direct",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "market",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "market",
+      "core": "interlopers",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "orbit",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "direct",
+      "preference": "disagreement",
+      "coherence": "direct"
+    },
+    {
+      "seed": "orbit",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "orbit",
+      "core": "cask-of-amontillado",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "direct"
+    },
+    {
+      "seed": "orbit",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "orbit",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "orbit",
+      "core": "tell-tale-heart",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "orbit",
+      "core": "open-window",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "orbit",
+      "core": "open-window",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "orbit",
+      "core": "open-window",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:backwards",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "orbit",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:direct",
+      "coherence": "seed"
+    },
+    {
+      "seed": "orbit",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "seed"
+    },
+    {
+      "seed": "orbit",
+      "core": "interlopers",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "hotel",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "direct"
+    },
+    {
+      "seed": "hotel",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "hotel",
+      "core": "cask-of-amontillado",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "direct"
+    },
+    {
+      "seed": "hotel",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "hotel",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "hotel",
+      "core": "tell-tale-heart",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "hotel",
+      "core": "open-window",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:direct",
+      "coherence": "direct"
+    },
+    {
+      "seed": "hotel",
+      "core": "open-window",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:backwards",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "hotel",
+      "core": "open-window",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:backwards",
+      "coherence": "backwards"
+    },
+    {
+      "seed": "hotel",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "disagreement"
+    },
+    {
+      "seed": "hotel",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "hotel",
+      "core": "interlopers",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "tie",
+      "coherence": "direct"
+    },
+    {
+      "seed": "radio",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "direct",
+      "preference": "disagreement",
+      "coherence": "seed"
+    },
+    {
+      "seed": "radio",
+      "core": "cask-of-amontillado",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "radio",
+      "core": "cask-of-amontillado",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "direct"
+    },
+    {
+      "seed": "radio",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "direct",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "radio",
+      "core": "tell-tale-heart",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "radio",
+      "core": "tell-tale-heart",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "missing",
+      "coherence": "missing"
+    },
+    {
+      "seed": "radio",
+      "core": "open-window",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "radio",
+      "core": "open-window",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "seed"
+    },
+    {
+      "seed": "radio",
+      "core": "open-window",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "slight:direct",
+      "coherence": "direct"
+    },
+    {
+      "seed": "radio",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "direct",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "radio",
+      "core": "interlopers",
+      "left": "seed",
+      "right": "backwards",
+      "preference": "slight:seed",
+      "coherence": "seed"
+    },
+    {
+      "seed": "radio",
+      "core": "interlopers",
+      "left": "direct",
+      "right": "backwards",
+      "preference": "disagreement",
+      "coherence": "direct"
+    }
+  ],
+  "contrasts": {
+    "seed-direct": {
+      "all": {
+        "planned": 24,
+        "by_seed": {
+          "garden": {
+            "preference": {
+              "disagreement": 2,
+              "slight:direct": 1,
+              "slight:seed": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "seed": 2,
+              "disagreement": 2
+            }
+          },
+          "harbour": {
+            "preference": {
+              "disagreement": 1,
+              "missing": 1,
+              "slight:seed": 2
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 1,
+              "missing": 1,
+              "seed": 2
+            }
+          },
+          "hotel": {
+            "preference": {
+              "slight:seed": 3,
+              "slight:direct": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 2,
+              "disagreement": 2
+            }
+          },
+          "market": {
+            "preference": {
+              "missing": 3,
+              "slight:seed": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "missing": 3,
+              "direct": 1
+            }
+          },
+          "orbit": {
+            "preference": {
+              "disagreement": 1,
+              "slight:seed": 2,
+              "slight:direct": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 1,
+              "seed": 3
+            }
+          },
+          "radio": {
+            "preference": {
+              "disagreement": 1,
+              "missing": 1,
+              "slight:seed": 2
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "seed": 3,
+              "missing": 1
+            }
+          }
+        },
+        "seeds_with_votes": 6,
+        "equal_seed_net_clear": 0.0,
+        "preference": {
+          "disagreement": 5,
+          "slight:direct": 3,
+          "slight:seed": 11,
+          "missing": 5
+        },
+        "coherence": {
+          "seed": 10,
+          "disagreement": 4,
+          "direct": 5,
+          "missing": 5
+        }
+      },
+      "by_core": {
+        "cask-of-amontillado": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "disagreement": 4,
+            "missing": 1,
+            "slight:seed": 1
+          },
+          "coherence": {
+            "seed": 2,
+            "direct": 3,
+            "missing": 1
+          }
+        },
+        "tell-tale-heart": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 3,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:direct": 1,
+            "missing": 3,
+            "slight:seed": 2
+          },
+          "coherence": {
+            "disagreement": 2,
+            "missing": 3,
+            "seed": 1
+          }
+        },
+        "open-window": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "disagreement": 1,
+            "slight:seed": 4,
+            "slight:direct": 1
+          },
+          "coherence": {
+            "disagreement": 1,
+            "seed": 3,
+            "direct": 2
+          }
+        },
+        "interlopers": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 4,
+            "missing": 1,
+            "slight:direct": 1
+          },
+          "coherence": {
+            "seed": 4,
+            "missing": 1,
+            "disagreement": 1
+          }
+        }
+      },
+      "without_core": {
+        "cask-of-amontillado": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:direct": 1,
+                "disagreement": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 2,
+                "seed": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "missing": 1,
+                "slight:seed": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 1,
+                "seed": 2
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 2,
+                "direct": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 2,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 2,
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 3
+              }
+            },
+            "radio": {
+              "preference": {
+                "missing": 1,
+                "slight:seed": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 1,
+                "seed": 2
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:direct": 3,
+            "disagreement": 1,
+            "slight:seed": 10,
+            "missing": 4
+          },
+          "coherence": {
+            "disagreement": 4,
+            "seed": 8,
+            "missing": 4,
+            "direct": 2
+          }
+        },
+        "tell-tale-heart": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "disagreement": 2,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "disagreement": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 1,
+                "slight:seed": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "seed": 2
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "disagreement": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 2,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 2,
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1,
+                "slight:seed": 1,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "seed": 2
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1,
+                "slight:seed": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 3
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "disagreement": 5,
+            "slight:seed": 9,
+            "missing": 2,
+            "slight:direct": 2
+          },
+          "coherence": {
+            "seed": 9,
+            "disagreement": 2,
+            "direct": 5,
+            "missing": 2
+          }
+        },
+        "open-window": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "disagreement": 1,
+                "slight:direct": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "disagreement": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 1,
+                "missing": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "missing": 1,
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 3
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "disagreement": 2
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 3
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 3
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1,
+                "slight:seed": 1,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "seed": 2
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1,
+                "missing": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "disagreement": 4,
+            "slight:direct": 2,
+            "slight:seed": 7,
+            "missing": 5
+          },
+          "coherence": {
+            "seed": 7,
+            "disagreement": 3,
+            "direct": 3,
+            "missing": 5
+          }
+        },
+        "interlopers": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "disagreement": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1,
+                "disagreement": 2
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 1,
+                "missing": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "missing": 1,
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "disagreement": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 2,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 2,
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1,
+                "slight:seed": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "seed": 2
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1,
+                "missing": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "disagreement": 5,
+            "slight:direct": 2,
+            "missing": 4,
+            "slight:seed": 7
+          },
+          "coherence": {
+            "seed": 6,
+            "disagreement": 3,
+            "direct": 5,
+            "missing": 4
+          }
+        }
+      }
+    },
+    "seed-backwards": {
+      "all": {
+        "planned": 24,
+        "by_seed": {
+          "garden": {
+            "preference": {
+              "slight:seed": 3,
+              "slight:backwards": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "disagreement": 1,
+              "seed": 2,
+              "backwards": 1
+            }
+          },
+          "harbour": {
+            "preference": {
+              "slight:seed": 2,
+              "missing": 2
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "backwards": 1,
+              "missing": 1,
+              "seed": 2
+            }
+          },
+          "hotel": {
+            "preference": {
+              "slight:seed": 2,
+              "disagreement": 1,
+              "slight:backwards": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "backwards": 2,
+              "disagreement": 1,
+              "seed": 1
+            }
+          },
+          "market": {
+            "preference": {
+              "slight:seed": 4
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "seed": 1,
+              "disagreement": 2,
+              "backwards": 1
+            }
+          },
+          "orbit": {
+            "preference": {
+              "slight:seed": 2,
+              "disagreement": 2
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "seed": 2,
+              "backwards": 2
+            }
+          },
+          "radio": {
+            "preference": {
+              "slight:seed": 2,
+              "missing": 1,
+              "disagreement": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "seed": 3,
+              "missing": 1
+            }
+          }
+        },
+        "seeds_with_votes": 6,
+        "equal_seed_net_clear": 0.0,
+        "preference": {
+          "slight:seed": 15,
+          "slight:backwards": 2,
+          "missing": 3,
+          "disagreement": 4
+        },
+        "coherence": {
+          "disagreement": 4,
+          "seed": 11,
+          "backwards": 7,
+          "missing": 2
+        }
+      },
+      "by_core": {
+        "cask-of-amontillado": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 6
+          },
+          "coherence": {
+            "disagreement": 1,
+            "backwards": 2,
+            "seed": 3
+          }
+        },
+        "tell-tale-heart": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 4,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 2,
+            "missing": 2,
+            "disagreement": 2
+          },
+          "coherence": {
+            "seed": 1,
+            "missing": 2,
+            "disagreement": 2,
+            "backwards": 1
+          }
+        },
+        "open-window": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:backwards": 2,
+            "missing": 1,
+            "slight:seed": 2,
+            "disagreement": 1
+          },
+          "coherence": {
+            "backwards": 4,
+            "seed": 2
+          }
+        },
+        "interlopers": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 5,
+            "disagreement": 1
+          },
+          "coherence": {
+            "seed": 5,
+            "disagreement": 1
+          }
+        }
+      },
+      "without_core": {
+        "cask-of-amontillado": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "missing": 2,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 1,
+                "seed": 2
+              }
+            },
+            "hotel": {
+              "preference": {
+                "disagreement": 1,
+                "slight:backwards": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1,
+                "backwards": 1,
+                "seed": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 3
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 2,
+                "backwards": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 2,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "seed": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "missing": 1,
+                "disagreement": 1,
+                "slight:seed": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 1,
+                "seed": 2
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 9,
+            "slight:backwards": 2,
+            "missing": 3,
+            "disagreement": 4
+          },
+          "coherence": {
+            "seed": 8,
+            "backwards": 5,
+            "missing": 2,
+            "disagreement": 3
+          }
+        },
+        "tell-tale-heart": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1,
+                "backwards": 1,
+                "seed": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 2,
+                "missing": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1,
+                "seed": 2
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "seed": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 3
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1,
+                "backwards": 1,
+                "disagreement": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "backwards": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 3
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 13,
+            "slight:backwards": 2,
+            "missing": 1,
+            "disagreement": 2
+          },
+          "coherence": {
+            "disagreement": 2,
+            "backwards": 6,
+            "seed": 10
+          }
+        },
+        "open-window": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 3
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1,
+                "seed": 2
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 2,
+                "missing": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1,
+                "missing": 1,
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1,
+                "disagreement": 1,
+                "seed": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 3
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1,
+                "disagreement": 2
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 1,
+                "disagreement": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "backwards": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 2,
+                "missing": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 13,
+            "missing": 2,
+            "disagreement": 3
+          },
+          "coherence": {
+            "disagreement": 4,
+            "seed": 9,
+            "backwards": 3,
+            "missing": 2
+          }
+        },
+        "interlopers": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:seed": 2,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1,
+                "seed": 1,
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:seed": 1,
+                "missing": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1,
+                "missing": 1,
+                "seed": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:seed": 1,
+                "disagreement": 1,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "disagreement": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "slight:seed": 3
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1,
+                "disagreement": 1,
+                "backwards": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:seed": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 1,
+                "backwards": 2
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:seed": 1,
+                "missing": 1,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "seed": 2,
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:seed": 10,
+            "slight:backwards": 2,
+            "missing": 3,
+            "disagreement": 3
+          },
+          "coherence": {
+            "disagreement": 3,
+            "seed": 6,
+            "backwards": 7,
+            "missing": 2
+          }
+        }
+      }
+    },
+    "direct-backwards": {
+      "all": {
+        "planned": 24,
+        "by_seed": {
+          "garden": {
+            "preference": {
+              "slight:direct": 1,
+              "mixed:direct": 1,
+              "slight:backwards": 2
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 3,
+              "backwards": 1
+            }
+          },
+          "harbour": {
+            "preference": {
+              "slight:direct": 2,
+              "disagreement": 2
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "backwards": 2,
+              "disagreement": 2
+            }
+          },
+          "hotel": {
+            "preference": {
+              "slight:direct": 2,
+              "slight:backwards": 1,
+              "tie": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 2,
+              "backwards": 2
+            }
+          },
+          "market": {
+            "preference": {
+              "missing": 3,
+              "disagreement": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "missing": 3,
+              "direct": 1
+            }
+          },
+          "orbit": {
+            "preference": {
+              "slight:direct": 1,
+              "disagreement": 2,
+              "slight:backwards": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 1,
+              "backwards": 2,
+              "disagreement": 1
+            }
+          },
+          "radio": {
+            "preference": {
+              "disagreement": 2,
+              "missing": 1,
+              "slight:direct": 1
+            },
+            "net_clear": 0.0,
+            "coherence": {
+              "direct": 3,
+              "missing": 1
+            }
+          }
+        },
+        "seeds_with_votes": 6,
+        "equal_seed_net_clear": 0.0,
+        "preference": {
+          "slight:direct": 7,
+          "mixed:direct": 1,
+          "slight:backwards": 4,
+          "disagreement": 7,
+          "missing": 4,
+          "tie": 1
+        },
+        "coherence": {
+          "direct": 10,
+          "backwards": 7,
+          "disagreement": 3,
+          "missing": 4
+        }
+      },
+      "by_core": {
+        "cask-of-amontillado": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:direct": 4,
+            "missing": 1,
+            "disagreement": 1
+          },
+          "coherence": {
+            "direct": 4,
+            "backwards": 1,
+            "missing": 1
+          }
+        },
+        "tell-tale-heart": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "mixed:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 4,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "mixed:direct": 1,
+            "disagreement": 2,
+            "missing": 2,
+            "slight:direct": 1
+          },
+          "coherence": {
+            "direct": 1,
+            "disagreement": 1,
+            "missing": 2,
+            "backwards": 2
+          }
+        },
+        "open-window": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:backwards": 3,
+            "disagreement": 2,
+            "slight:direct": 1
+          },
+          "coherence": {
+            "backwards": 4,
+            "direct": 2
+          }
+        },
+        "interlopers": {
+          "planned": 6,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "tie": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 1
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:backwards": 1,
+            "slight:direct": 1,
+            "missing": 1,
+            "disagreement": 2,
+            "tie": 1
+          },
+          "coherence": {
+            "direct": 3,
+            "disagreement": 2,
+            "missing": 1
+          }
+        }
+      },
+      "without_core": {
+        "cask-of-amontillado": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "mixed:direct": 1,
+                "slight:backwards": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "disagreement": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "disagreement": 2,
+                "backwards": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 1,
+                "slight:backwards": 1,
+                "tie": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "direct": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 2,
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "disagreement": 2,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "disagreement": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "missing": 1,
+                "slight:direct": 1,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 1,
+                "direct": 2
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "mixed:direct": 1,
+            "slight:backwards": 4,
+            "disagreement": 6,
+            "slight:direct": 3,
+            "missing": 3,
+            "tie": 1
+          },
+          "coherence": {
+            "direct": 6,
+            "backwards": 6,
+            "disagreement": 3,
+            "missing": 3
+          }
+        },
+        "tell-tale-heart": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:direct": 1,
+                "slight:backwards": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:direct": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "disagreement": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 1,
+                "slight:backwards": 1,
+                "tie": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "backwards": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 2,
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:direct": 1,
+                "slight:backwards": 1,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "backwards": 1,
+                "disagreement": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 2,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 3
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:direct": 6,
+            "slight:backwards": 4,
+            "disagreement": 5,
+            "missing": 2,
+            "tie": 1
+          },
+          "coherence": {
+            "direct": 9,
+            "backwards": 5,
+            "disagreement": 2,
+            "missing": 2
+          }
+        },
+        "open-window": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:direct": 1,
+                "mixed:direct": 1,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 3
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:direct": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 1,
+                "disagreement": 2
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 2,
+                "tie": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "backwards": 1
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 3
+              },
+              "net_clear": null,
+              "coherence": {
+                "missing": 3
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:direct": 1,
+                "disagreement": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "backwards": 1,
+                "disagreement": 1
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 2,
+                "missing": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 5,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:direct": 6,
+            "mixed:direct": 1,
+            "slight:backwards": 1,
+            "disagreement": 5,
+            "missing": 4,
+            "tie": 1
+          },
+          "coherence": {
+            "direct": 8,
+            "backwards": 3,
+            "disagreement": 3,
+            "missing": 4
+          }
+        },
+        "interlopers": {
+          "planned": 18,
+          "by_seed": {
+            "garden": {
+              "preference": {
+                "slight:direct": 1,
+                "mixed:direct": 1,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "backwards": 1
+              }
+            },
+            "harbour": {
+              "preference": {
+                "slight:direct": 1,
+                "disagreement": 2
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "backwards": 2,
+                "disagreement": 1
+              }
+            },
+            "hotel": {
+              "preference": {
+                "slight:direct": 2,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "backwards": 2
+              }
+            },
+            "market": {
+              "preference": {
+                "missing": 2,
+                "disagreement": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "missing": 2,
+                "direct": 1
+              }
+            },
+            "orbit": {
+              "preference": {
+                "slight:direct": 1,
+                "disagreement": 1,
+                "slight:backwards": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 1,
+                "backwards": 2
+              }
+            },
+            "radio": {
+              "preference": {
+                "disagreement": 1,
+                "missing": 1,
+                "slight:direct": 1
+              },
+              "net_clear": 0.0,
+              "coherence": {
+                "direct": 2,
+                "missing": 1
+              }
+            }
+          },
+          "seeds_with_votes": 6,
+          "equal_seed_net_clear": 0.0,
+          "preference": {
+            "slight:direct": 6,
+            "mixed:direct": 1,
+            "slight:backwards": 3,
+            "disagreement": 5,
+            "missing": 3
+          },
+          "coherence": {
+            "direct": 7,
+            "backwards": 7,
+            "disagreement": 1,
+            "missing": 3
+          }
+        }
+      }
+    }
+  }
+}
