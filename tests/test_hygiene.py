@@ -305,9 +305,10 @@ def test_read_only_status_and_hook_guard_from_a_subdirectory(
 
 def test_exact_hook_bootstrap_resolves_git_root_from_docs() -> None:
     definition = hygiene.hook_definition()
-    windows_command = definition["hooks"][0]["commandWindows"]
-    args = shlex.split(windows_command)
-    assert args[:2] == ["python", "-c"]
+    assert hygiene.read_json(REPO / ".codex/hooks.json")["hooks"]["SessionStart"] == [definition]
+    handler = definition["hooks"][0]
+    args = shlex.split(handler["commandWindows" if os.name == "nt" else "command"])
+    assert args[:2] == ["pythonw" if os.name == "nt" else "python3", "-c"]
     completed = subprocess.run(  # noqa: S603 - reviewed hook bootstrap, recursion guard prevents work.
         [sys.executable, *args[1:]],
         cwd=REPO / "docs",
@@ -318,6 +319,37 @@ def test_exact_hook_bootstrap_resolves_git_root_from_docs() -> None:
     assert completed.returncode == 0
     assert completed.stdout == b""
     assert completed.stderr == b""
+
+
+def test_skill_discovery_keeps_each_installation_together(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "home", staticmethod(lambda: tmp_path))
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path / "custom"))
+    legacy, shared = (tmp_path / base / "skills/project-hygiene" for base in ("custom", ".agents"))
+    for folder in (legacy, shared):
+        (folder / "references").mkdir(parents=True)
+    (legacy / "SKILL.md").touch()
+    (shared / "references/cycle-contract.md").touch()
+    with pytest.raises(FileNotFoundError, match="cycle-contract"):
+        hygiene.skill_files()
+    (shared / "SKILL.md").touch()
+    assert hygiene.skill_files()["SKILL.md"] == shared / "SKILL.md"
+    (legacy / "references/cycle-contract.md").touch()
+    assert hygiene.skill_files()["SKILL.md"] == legacy / "SKILL.md"
+
+
+def test_windows_child_has_no_visible_console(tmp_path: Path) -> None:
+    if os.name != "nt":
+        pytest.skip("Windows console visibility")
+    probe = (
+        "import ctypes; w=ctypes.windll; "
+        "w.kernel32.GetConsoleWindow.restype=ctypes.c_void_p; "
+        "print(w.user32.IsWindowVisible(ctypes.c_void_p(w.kernel32.GetConsoleWindow())))"
+    )
+    assert hygiene.command([sys.executable, "-c", probe], tmp_path) == "0"
+    assert hygiene.NO_WINDOW & subprocess.CREATE_NO_WINDOW
+    assert hygiene.BACKGROUND & subprocess.CREATE_NO_WINDOW
 
 
 def test_github_listing_paginates_and_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -352,7 +384,10 @@ def test_disabled_dispatch_and_configuration_schema(cycle: hygiene.Cycle) -> Non
 def test_setup_hook_rerun_preserves_unrelated_hooks_and_state(cycle: hygiene.Cycle) -> None:
     path = cycle.root / ".codex" / "hooks.json"
     unrelated = {"matcher": "compact", "hooks": [{"type": "command", "command": "existing"}]}
-    initial = {"description": "Keep this", "hooks": {"SessionStart": [unrelated], "Stop": []}}
+    old = hygiene.hook_definition()
+    handler = old["hooks"][0]
+    handler["commandWindows"] = handler["command"].replace("python3 ", "python ", 1)
+    initial = {"description": "Keep this", "hooks": {"SessionStart": [unrelated, old], "Stop": []}}
     hygiene.write_json(path, initial)
     baseline = cycle.path.read_bytes()
     hygiene.install_hook(cycle.root)
