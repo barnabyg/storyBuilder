@@ -105,6 +105,11 @@ def test_order_conflict_and_shared_costs_survive_offline_rebuild(study: Path) ->
     }
     save(shared, call)
     save(generation, {**call, "usage": None, "status": "failed"})
+    # A hard stop can strand either a partial or complete unpublished request.
+    staged = generation.parent / "tmp12345678"
+    staged.mkdir()
+    save(staged / generation.name, call)
+    (staged / shared.name).write_text("{")
     for _ in range(2):
         assert not development_report.report(study)
     data = json.loads((study / "development.json").read_bytes())

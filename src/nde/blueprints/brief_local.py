@@ -32,7 +32,7 @@ def save(path: Path, data: object) -> None:
 def _claim(path: Path, log: dict[str, object]) -> None:
     """Publish a complete request exclusively before sending it."""
     with TemporaryDirectory(dir=path.parent) as directory:
-        staged = Path(directory) / path.name
+        staged = Path(directory) / "request.staging"
         write_text_lf(staged, json.dumps(log))
         if os.name == "nt":
             staged.rename(path)  # Windows rename refuses to replace an existing destination.

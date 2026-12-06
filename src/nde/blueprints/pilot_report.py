@@ -23,6 +23,9 @@ def usage(root: Path) -> dict[str, object]:
     failures: list[str] = []
     requests = itertools.chain(root.rglob("generate.json"), root.rglob("*-v[123].json"))
     for path in requests:
+        # Older writers staged unpublished JSON inside a TemporaryDirectory.
+        if path.parent.name.startswith("tmp"):
+            continue
         record = read(path)
         if record.get("url") != URL or "request" not in record:
             continue
