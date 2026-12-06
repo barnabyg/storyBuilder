@@ -28,6 +28,8 @@ WORKER_ENV = "STORYBUILDER_HYGIENE_WORKER"
 MAX_REPORT_BYTES = 128_000
 PAGE_SIZE = 100
 THRESHOLD = 5
+NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+BACKGROUND = NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
 
 
 def now() -> str:
@@ -70,7 +72,14 @@ def executable(name: str) -> str:
 def command(args: Sequence[str], cwd: Path, *, timeout: int = 30) -> str:
     # S603: argument arrays only; callers constrain executables and repository paths.
     result = subprocess.run(  # noqa: S603
-        args, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout, check=True
+        args,
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=timeout,
+        check=True,
+        creationflags=NO_WINDOW,
     )
     return result.stdout.strip()
 
@@ -126,6 +135,7 @@ class GitHub:
             args,
             cwd=self.root,
             input=json.dumps(payload),
+            creationflags=NO_WINDOW,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -388,11 +398,19 @@ def context(root: Path) -> Cycle:
 
 def skill_files() -> dict[str, Path]:
     home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
-    skill = home / "skills" / "project-hygiene"
-    return {
-        "SKILL.md": skill / "SKILL.md",
-        "cycle-contract.md": skill / "references/cycle-contract.md",
-    }
+    roots = (home, Path.home() / ".agents")
+    for root in roots:
+        skill = root / "skills" / "project-hygiene"
+        files = {
+            "SKILL.md": skill / "SKILL.md",
+            "cycle-contract.md": skill / "references/cycle-contract.md",
+        }
+        if all(path.is_file() for path in files.values()):
+            return files
+    searched = ", ".join(str(root / "skills" / "project-hygiene") for root in roots)
+    raise FileNotFoundError(
+        f"Need SKILL.md and references/cycle-contract.md together in {searched}"
+    )
 
 
 def stop_process(process: subprocess.Popen[str], root: Path) -> None:
@@ -435,7 +453,7 @@ def agent(root: Path, bundle: Path, prompt: str, *, seconds: int, sandbox: str) 
             text=True,
             encoding="utf-8",
             start_new_session=os.name != "nt",
-            creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
+            creationflags=BACKGROUND,
         )
         try:
             process.communicate(prompt, timeout=seconds)
@@ -454,7 +472,8 @@ def prepare_bundle(
     python: Path | None = None,
     uv: Path | None = None,
 ) -> None:
-    for name, source in skill_files().items():
+    sources = skill_files()
+    for name, source in sources.items():
         shutil.copyfile(source, directory / name)
     for name in ("prompt.md", "schema.json"):
         shutil.copyfile(cycle.root / "tools" / "hygiene" / name, directory / name)
@@ -475,10 +494,7 @@ def prepare_bundle(
     write_json(directory / "tools.json", tools)
     write_json(
         directory / "skill-version.json",
-        {
-            name: hashlib.sha256((directory / name).read_bytes()).hexdigest()
-            for name in skill_files()
-        },
+        {name: hashlib.sha256((directory / name).read_bytes()).hexdigest() for name in sources},
     )
 
 
@@ -660,27 +676,29 @@ def spawn_check(cycle: Cycle) -> None:
             stdout=log,
             stderr=log,
             start_new_session=os.name != "nt",
-            creationflags=(subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
-            if os.name == "nt"
-            else 0,
+            creationflags=BACKGROUND,
         )
 
 
 def hook_definition() -> Json:
     # Root resolution works when Codex starts in a repository subdirectory.
-    bootstrap = (
-        "import pathlib,runpy,subprocess,sys; "
-        "p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],"
-        "text=True).strip())/'tools'/'hygiene.py'; "
-        "sys.argv=[str(p),'hook']; runpy.run_path(str(p),run_name='__main__')"
-    )
+    def bootstrap(flags: str = "") -> str:
+        return (
+            "import pathlib,runpy,subprocess,sys; "
+            "p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],"
+            f"{flags}text=True).strip())/'tools'/'hygiene.py'; "
+            "sys.argv=[str(p),'hook']; runpy.run_path(str(p),run_name='__main__')"
+        )
+
     return {
         "matcher": "^(startup|resume)$",
         "hooks": [
             {
                 "type": "command",
-                "command": f'python3 -c "{bootstrap}"',
-                "commandWindows": f'python -c "{bootstrap}"',
+                "command": f'python3 -c "{bootstrap()}"',
+                "commandWindows": 'pythonw -c "'
+                + bootstrap("creationflags=subprocess.CREATE_NO_WINDOW,")
+                + '"',
                 "timeout": 10,
                 "statusMessage": "Checking project hygiene cycle",
             }
@@ -694,10 +712,18 @@ def install_hook(root: Path) -> None:
     toml_path = root / ".codex" / "config.toml"
     inline = tomllib.loads(toml_path.read_text(encoding="utf-8")) if toml_path.exists() else {}
     definition = hook_definition()
+    handler = definition["hooks"][0]
+    previous = {**handler, "commandWindows": handler["command"].replace("python3 ", "python ", 1)}
+    legacy = {**definition, "hooks": [previous]}
     if "hooks" in inline:
         if path.exists():
             raise ValueError("project has two hook representations; reconcile before enabling")
         groups: list[Json] = inline["hooks"].get("SessionStart", [])
+        if legacy in groups:
+            raise ValueError(
+                f"Replace the old hygiene commandWindows in {toml_path} "
+                f"with {handler['commandWindows']}"
+            )
         if any(group == definition for group in groups):
             return
         # Append a table only when the existing representation is an array of tables.
@@ -707,7 +733,6 @@ def install_hook(root: Path) -> None:
             raise ValueError(
                 "inline hook array needs manual merge; automatic dispatch remains disabled"
             )
-        handler = definition["hooks"][0]
         addition = '\n[[hooks.SessionStart]]\nmatcher = "^(startup|resume)$"\n'
         addition += "\n[[hooks.SessionStart.hooks]]\n"
         addition += (
@@ -718,6 +743,7 @@ def install_hook(root: Path) -> None:
     else:
         hooks: Json = read_json(path) if path.exists() else {"hooks": {}}
         groups = hooks.setdefault("hooks", {}).setdefault("SessionStart", [])
+        groups[:] = [group for group in groups if group != legacy]
         if definition not in groups:
             groups.append(definition)
         write_json(path, hooks)

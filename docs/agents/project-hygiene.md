@@ -47,6 +47,12 @@ python tools/hygiene.py enable
 ```
 
 Review and trust the exact project SessionStart definition in Codex `/hooks`.
+On Windows, review it again after upgrading to the windowless `pythonw` launcher.
+Ensure `pythonw.exe` is on PATH alongside Python. The helper suppresses console
+windows for child commands and records background output in `dispatch.log`.
+To check startup, note the log's last line and modification time, then submit
+the first prompt in a fresh local chat. No terminal should appear. The log
+should update when the check finishes. A due audit can take up to 20 minutes.
 Codex skips untrusted or changed hooks; see the [official hook documentation](https://learn.chatgpt.com/docs/hooks).
 The project trigger matches only `startup` and `resume`, runs a fast launcher,
 and suppresses itself in audit workers. Project hooks require a trusted project
@@ -93,6 +99,10 @@ repository, after checking existing open and closed issues. Markers are stable
 across runs and commits. Manual equivalents are reused and dismissed findings
 remain suppressed. New recurrence evidence for a resolved finding is retained
 in the report for owner triage rather than automatically opening another issue.
+
+The helper looks for `project-hygiene` under `$CODEX_HOME/skills` (default
+`~/.codex/skills`), then `~/.agents/skills`. It uses the first installation
+containing both `SKILL.md` and `references/cycle-contract.md`.
 
 The agent has a 20-minute budget. A timeout terminates its process tree. Clean
 worktrees are removed; changed, untracked or ignored diagnostic outputs are

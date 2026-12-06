@@ -41,7 +41,7 @@
     "kind": "local-codex-cli",
     "recursion_guard": "STORYBUILDER_HYGIENE_WORKER",
     "skill": "project-hygiene",
-    "skill_discovery": "CODEX_HOME/skills; defaults to ~/.codex/skills"
+    "skill_discovery": "First complete installation in CODEX_HOME/skills (default ~/.codex/skills), then ~/.agents/skills"
   },
   "state_backend": "Git common directory, atomic JSON, kernel lock held throughout each run",
   "state_directory": "project-hygiene",
