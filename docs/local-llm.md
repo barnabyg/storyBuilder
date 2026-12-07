@@ -1,5 +1,7 @@
 # Local Qwen on KoboldCpp
 
+For unattended encoding, see [resumable blueprint batches](blueprint-batches.md).
+
 Use **Qwen 4 35B-A3B UD-IQ4_XS** for new local development. Enable Jinja,
 leave global thinking at default and use 65,536 tokens. Run the
 [smoke test](#run-a-smoke-test) first. For coherence use the xhigh configs
