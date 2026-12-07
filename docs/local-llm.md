@@ -1,6 +1,25 @@
 # Local Qwen on KoboldCpp
 
-See the [xhigh follow-up](#xhigh-follow-up) for current recommendations.
+Use **Qwen 4 35B-A3B UD-IQ4_XS** for new local development. Enable Jinja,
+leave global thinking at default and use 65,536 tokens. Run the
+[smoke test](#run-a-smoke-test) first. For coherence use the xhigh configs
+in `configs/local`, compare both orders and abstain on reversals. Check
+knowledge separately. Reserve thinking off for plumbing. Review turns and
+endings independently. See the [replacement evaluation](qwen4-local.md).
+Owner prose review was waived. Registered runs retain their original models.
+
+For historical Qwen 3.8 replay load the dense Q4_K_M profile with Jinja and
+32,768 tokens. Use `configs/local-dense` for the December 3 comparisons below.
+For brief construction and review, set the following in a separate PowerShell
+session before resuming dense work. Close that session when finished.
+
+```powershell
+$env:NDE_BRIEF_MODEL = 'koboldcpp/Qwen3.8-27B-Q4_K_M'
+```
+
+Keep existing study directories with their original model. Choose fresh
+output directories for new studies. Qwen 4 blueprint configs already use
+separate directories. The override applies only to the brief client.
 
 ## Thinking-disabled baseline
 
@@ -19,10 +38,9 @@ and brief matching. No paid calls were made.
 
 ## Run a smoke test
 
-Start KoboldCpp with Qwen3.8-27B Q4_K_M, a 32,768-token context and the
-OpenAI-compatible endpoint on port 5001. This run used KoboldCpp 1.122 with
-Jinja enabled. Check `http://localhost:5001/v1/models` for the loaded ID
-`koboldcpp/Qwen3.8-27B-Q4_K_M`. If it changes, update both the model and
+Start KoboldCpp with Qwen 4 35B-A3B UD-IQ4_XS, Jinja enabled, a 65,536-token context and the
+OpenAI-compatible endpoint on port 5001. The Qwen 4 evaluation used KoboldCpp 1.126.1. Check `http://localhost:5001/v1/models` for the loaded ID
+`koboldcpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002`. If it changes, update both the model and
 its price key in the relevant [local config](../configs/local/).
 
 From the repository root, with the project's pinned uv on PATH, run
@@ -148,14 +166,14 @@ records to the batches, so select judges explicitly for later reports. Use a
 copy for the damage report to preserve any earlier report.
 
 ```powershell
-uv run nde run configs/local/damage.yaml
-uv run nde run configs/local/stage2.yaml
+uv run nde run configs/local-dense/damage.yaml
+uv run nde run configs/local-dense/stage2.yaml
 $judge = 'local/koboldcpp/Qwen3.8-27B-Q4_K_M'
 $reports = New-Item -ItemType Directory -Path "runs/local-$([guid]::NewGuid())"
 Copy-Item batches/review-damage-dev $reports.FullName -Recurse
 uv run nde review damage-report review-damage-dev --batches-dir $reports.FullName --judge $judge
-uv run nde blueprints draft-define configs/local/draft2.yaml
-uv run nde blueprints agree --set Qwen configs/local/draft2.yaml --set Claude configs/blueprints/format/draft2-claude.yaml --set OpenAI configs/blueprints/format/draft2-openai.yaml --pair Claude OpenAI --pair Qwen Claude --pair Qwen OpenAI --out runs/local-agreement.md
+uv run nde blueprints draft-define configs/local-dense/draft2.yaml
+uv run nde blueprints agree --set Qwen configs/local-dense/draft2.yaml --set Claude configs/blueprints/format/draft2-claude.yaml --set OpenAI configs/blueprints/format/draft2-openai.yaml --pair Claude OpenAI --pair Qwen Claude --pair Qwen OpenAI --out runs/local-agreement.md
 ```
 
 For the thesis comparison, use the latest batch records under the
@@ -174,7 +192,7 @@ development calibration. The registered Stage 2 result stands.
 
 ### Replay xhigh
 
-Use the prerequisites above and the same model, context and Jinja template.
+Use the historical dense setup above for this replay.
 From the repository root, run each job once. Keep the endpoint spelling,
 config, model and cache fixed when resuming. Each completed reply is cached,
 including repair attempts. Repeat the interrupted command to reuse them.
@@ -183,15 +201,15 @@ definition directory if changing the setup.
 
 ```powershell
 $env:NDE_LOCAL_BASE_URL = 'http://127.0.0.1:5001/v1'
-uv run nde run configs/local/damage-xhigh.yaml
-uv run nde run configs/local/stage2-xhigh.yaml
-uv run nde blueprints draft-define configs/local/draft2-xhigh.yaml
+uv run nde run configs/local-dense/damage-xhigh.yaml
+uv run nde run configs/local-dense/stage2-xhigh.yaml
+uv run nde blueprints draft-define configs/local-dense/draft2-xhigh.yaml
 
 $judge = 'local-xhigh/koboldcpp/Qwen3.8-27B-Q4_K_M'
 $reports = New-Item -ItemType Directory -Path "runs/xhigh-$([guid]::NewGuid())"
 Copy-Item batches/review-damage-dev $reports.FullName -Recurse
 uv run nde review damage-report review-damage-dev --batches-dir $reports.FullName --judge $judge
-uv run nde blueprints agree --set Xhigh configs/local/draft2-xhigh.yaml --set Off configs/local/draft2.yaml --set Claude configs/blueprints/format/draft2-claude.yaml --set OpenAI configs/blueprints/format/draft2-openai.yaml --pair Claude OpenAI --pair Off Claude --pair Off OpenAI --pair Xhigh Claude --pair Xhigh OpenAI --out runs/xhigh-agreement.md
+uv run nde blueprints agree --set Xhigh configs/local-dense/draft2-xhigh.yaml --set Off configs/local-dense/draft2.yaml --set Claude configs/blueprints/format/draft2-claude.yaml --set OpenAI configs/blueprints/format/draft2-openai.yaml --pair Claude OpenAI --pair Off Claude --pair Off OpenAI --pair Xhigh Claude --pair Xhigh OpenAI --out runs/xhigh-agreement.md
 ```
 
 Only the local model runs. The comparison reads saved definitions, including

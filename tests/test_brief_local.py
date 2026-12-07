@@ -7,7 +7,7 @@ import httpx
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from nde.blueprints.brief_local import MODEL, Local
+from nde.blueprints.brief_local import DENSE_MODEL, MODEL, Local, StudyInterruptedError
 
 
 class Decision(BaseModel):
@@ -33,7 +33,9 @@ def test_resume_recovers_completed_response_before_rename(
     assert len(sent) == 1
 
 
-def reply(monkeypatch: pytest.MonkeyPatch, choices: list[object]) -> list[object]:
+def reply(
+    monkeypatch: pytest.MonkeyPatch, choices: list[object], model: str = MODEL
+) -> list[object]:
     sent: list[object] = []
 
     def post(url: str, **kwargs: object) -> httpx.Response:
@@ -45,7 +47,7 @@ def reply(monkeypatch: pytest.MonkeyPatch, choices: list[object]) -> list[object
             200,
             request=httpx.Request("POST", url),
             json={
-                "model": MODEL,
+                "model": model,
                 "usage": {"prompt_tokens": 10, "completion_tokens": 20},
                 "choices": choices,
             },
@@ -104,3 +106,26 @@ def test_failed_judgements_retain_usage(
     assert log["error"]
     assert log["usage"] == {"prompt_tokens": 10, "completion_tokens": 20}
     assert log["http_status"] == 200
+
+
+def test_dense_replay_requires_explicit_selection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+
+    local = Local(tmp_path, 73, resume=True)
+    monkeypatch.setenv("NDE_BRIEF_MODEL", DENSE_MODEL)
+    choices: list[object] = [
+        {"finish_reason": "stop", "message": {"content": '{"reason":"saved"}'}}
+    ]
+    reply(monkeypatch, choices, DENSE_MODEL)
+    assert local.ask("draw", "compare", Decision).reason == "saved"
+    saved = json.loads((tmp_path / "draw.json").read_bytes())
+    assert saved["request"]["model"] == "koboldcpp/Qwen3.8-27B-Q4_K_M"
+    assert local.ask("draw", "compare", Decision).reason == "saved"
+    monkeypatch.delenv("NDE_BRIEF_MODEL")
+    with pytest.raises(StudyInterruptedError, match="Saved request differs"):
+        local.ask("draw", "compare", Decision)
+    reply(monkeypatch, choices)
+    local.ask("fresh", "compare", Decision)
+    fresh = json.loads((tmp_path / "fresh.json").read_bytes())
+    assert fresh["request"]["model"] == "koboldcpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002"

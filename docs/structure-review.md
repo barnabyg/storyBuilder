@@ -1,5 +1,7 @@
 # Does the outline earn the proposed structure?
 
+For existing dense runs follow the [historical replay instructions](local-llm.md) before resuming. Use fresh output paths for Qwen 4.
+
 Choose two distinct saved cores before reading judge results. For a guided
 draw, include its assigned core and a plausible alternative. For a seed-only
 draw, use the same two candidates as a control. Keep candidate selection
@@ -9,7 +11,7 @@ support. It cannot tell you which story a reader would choose.
 ## Try it
 
 Start [local KoboldCpp with Qwen](local-llm.md) on IPv4 loopback port 5001
-with a 32,768-token context. Use the project's pinned uv. From the repository
+with a 65,536-token context. Use the project's pinned uv. From the repository
 root run this PowerShell command. It generates fresh examples and screens
 the guided draw, a damaged copy and a seed-only control. Allow time for nine
 xhigh calls in addition to generation.

@@ -162,7 +162,7 @@ nde eval batch matching-dev-126 --seed 2402 --from runs/20261202T172943Z-bluepri
 With that batch present, the launch command is
 
 ```powershell
-nde run configs/local/matching-dev.yaml
+nde run configs/local-dense/matching-dev.yaml
 ```
 
 Expect three anonymous pairs presented twice each. Inspect

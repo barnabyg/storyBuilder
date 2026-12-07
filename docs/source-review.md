@@ -1,5 +1,7 @@
 # Does a proposal retell the source?
 
+For existing dense runs follow the [historical replay instructions](local-llm.md) before resuming. Use fresh output paths for Qwen 4.
+
 Run this private check after generation. Compare each finished brief and
 outline separately with the same original, including the seed-only control.
 A late reversal or a hoped-for ending is weak evidence. A grievance, a
@@ -9,7 +11,7 @@ and a distant confession in the same order deserve a closer reading.
 ## Reproduce the Cask example
 
 From the repository root, use the pinned uv and start [local Qwen](local-llm.md)
-on IPv4 loopback port 5001 with 32,768 tokens of context. This command reuses
+on IPv4 loopback port 5001 with 65,536 tokens of context. This command reuses
 or prepares the two [ferry draws](brief-construction.md) and writes a fresh
 report. If missing, it downloads just the required Project Gutenberg volume
 and checks it against the [pattern manifest](../data/manifest.patterns.yaml).
