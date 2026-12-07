@@ -81,6 +81,9 @@ The [brief construction pilot](docs/brief-construction.md) starts with genre,
 theme and setting and optionally uses a saved structure to invent the brief.
 Three [brief evaluations](docs/brief-construction.md#evaluating-the-same-draws)
 separately test reader preference, structural fit and resemblance to the source.
+The [72-brief comparison](docs/brief-development-findings.md) found that
+blueprints influenced endings but showed no clear gain in appeal. The owner
+ended this experiment on 7 December 2026. Story Builder's defaults are unchanged.
 
 ## Verification
 

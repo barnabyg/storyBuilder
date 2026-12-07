@@ -2,16 +2,13 @@
 
 Development comparison #135, 5–6 December 2026
 
-**Stop here for the goal of improving appeal.** Neither guided method merits
-replication as a better source of reading ideas. Keep defaults unchanged.
-There is no promising appeal method to freeze for #136 and no validation
-support for writing the three story arms in #137. This does not establish
-equivalence or say whether finished prose would benefit.
-
-If deliberate structural control becomes the goal, test that separately.
-Both methods moved endings predictably. A useful next comparison would
-give the control the same ending obligation and test whether the blueprint
-adds anything beyond it. Leave the codebook alone pending that evidence.
+**Decision, 7 December 2026.** The owner ended this line of experimentation
+because the observed benefit was too small to justify further work. Both
+guided methods influenced endings, but neither showed a clear gain in appeal.
+The pilots (#134) and development comparison (#135) are complete. We did
+not run the generalisation study (#136) or the finished-story comparison
+(#137). The effect on finished prose remains unknown. Story Builder's
+defaults and the codebook are unchanged.
 
 See the [frozen allocation](../examples/brief-pilot/development.json),
 [launch and analysis instructions](development-analysis.md) and
