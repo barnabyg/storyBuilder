@@ -1,0 +1,49 @@
+# Original miniature and one hand annotation for the measurement example.
+# Only the mapping under definition is the model response.
+paragraphs:
+  - At dawn Nell slipped a hairpin into her coat.
+  - By noon the river had trapped her inside the locked mill.
+  - At dusk, neck-deep, she picked the lock with the hairpin.
+  - That night Nell slept safely on the dry far bank.
+definition:
+  central_question:
+    question: Will Nell escape the flood?
+    holder: Nell
+    kind: danger
+    opposition: nature
+    raised_paragraph: 2
+    answered_paragraph: 4
+  ending:
+    answered: true
+    outcome: wanted
+    late_reveal: false
+    realisation: false
+    self_caused: true
+    defeats_intent: false
+  turns:
+    - paragraph: 2
+      kind: fortune
+      better: false
+      size: 2
+      main: false
+      summary: Nell is trapped.
+    - paragraph: 3
+      kind: fortune
+      better: true
+      size: 3
+      main: true
+      summary: Nell opens her escape route.
+  twist_paragraph: null
+  climax_paragraph: 3
+  scenes:
+    - {first_paragraph: 1, function: setup, tension_start: 0, tension_end: 0}
+    - {first_paragraph: 2, function: inciting, tension_start: 2, tension_end: 3}
+    - {first_paragraph: 3, function: climax, tension_start: 4, tension_end: 2}
+    - {first_paragraph: 4, function: resolution, tension_start: 0, tension_end: 0}
+  characters:
+    - {name: Nell, role: protagonist, first_paragraph: 1}
+  key_reveals: []
+  payoffs:
+    - {detail: hairpin, planted_paragraph: 1, payoff_paragraph: 3}
+  viewpoint: distant_third
+  protagonist_changes: false
