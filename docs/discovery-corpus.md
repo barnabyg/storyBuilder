@@ -26,6 +26,20 @@ all 16 books matched their pinned hashes after reacquisition. Both runs
 accepted all 50 and produced identical reports. Lengths ranged from 1,208 to
 9,805 words and initial prompts from 5,367 to 17,385 tokens.
 
+## Try one discovery blueprint
+
+With the same prerequisites, run this from the repository root in PowerShell 7.
+It checks the corpus first and keeps trial results outside the pilot.
+
+```powershell
+uv run nde patterns prepare-discovery && uv run nde blueprints draft-define configs/local/discovery.yaml --batch-seconds 7200 --max-new 1 --out runs/blueprints/discovery-smoke
+```
+
+Expect one saved definition on a fresh run. Repeating verifies it and attempts
+the next story. See the [study specification](blueprint-study-v1.md) and
+[batch recovery instructions](blueprint-batches.md). A changed manifest needs
+a separate batch directory.
+
 ## What the sample represents
 
 These 15 authors belong to discovery. Keep them out of future author validation.

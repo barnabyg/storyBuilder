@@ -9,10 +9,20 @@ from pydantic import ValidationError
 from nde.blueprints import draft
 from nde.blueprints.blueprint import parse, render
 from nde.patterns import define
+from nde.patterns.sources import read_manifest
 from nde.patterns.structure import render_numbered
 from nde.runs.prompts import load_template
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_discovery_changes_only_sample_and_output() -> None:
+    reference = define.load(ROOT / "configs/local/draft2-xhigh.yaml")
+    pilot = define.load(ROOT / "configs/local/discovery.yaml")
+    paths = {"manifest", "out_dir"}
+    assert pilot.config.model_dump(exclude=paths) == reference.config.model_dump(exclude=paths)
+    assert pilot.resolve(pilot.config.out_dir) != reference.resolve(reference.config.out_dir)
+    assert len(read_manifest(pilot.resolve(pilot.config.manifest)).stories) == 50
 
 
 def test_study_v1_profile_and_measurement_example() -> None:
@@ -22,6 +32,8 @@ def test_study_v1_profile_and_measurement_example() -> None:
     prompt = load_template(
         loaded.resolve(config.prompts_dir), config.prompt.template, config.prompt.version
     )
+    # Public template digest. Recheck the exception when the study prompt changes.
+    # pragma: allowlist nextline secret
     assert prompt.sha256 == "03947eba960e3905c9b7a39d202e7cc8f6c37728fb239e8b6487ffd82938b457"
     assert config.analyst.model == "koboldcpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002"
     assert config.providers[config.analyst.provider].api == "kobold-thinking"

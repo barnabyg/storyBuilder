@@ -26,10 +26,10 @@ The reproducible baseline is revision
   at most 24,000 generated tokens per call (subject to remaining context),
   at most two repairs and a zero-dollar budget. Record actual server build,
   model identity, configuration, prompt checksum and source revision with runs.
-- The profile names the historical 11-story benchmark. For the pilot, copy
-  it and set the discovery manifest, source directory and a fresh output
-  directory. Resolve paths relative to that copy. Run `nde blueprints draft-define`
-  with the copied config. Keep deliberate repeat runs identifiable and avoid
+- For the pilot use the [discovery profile](../configs/local/discovery.yaml).
+  It keeps the same inference settings and separates the pilot sources and
+  outputs from the historical 11-story benchmark configuration.
+  Keep deliberate repeat runs identifiable and avoid
   reusing cached answers when measuring repeatability.
 - Preserve original source checksums, paragraph boundaries, definitions and
   call records. Keep the validation authors separate until the analysis
