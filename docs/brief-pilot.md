@@ -1,5 +1,7 @@
 # Twelve planning briefs
 
+For existing dense runs follow the [historical replay instructions](local-llm.md) before resuming. Use fresh output paths for Qwen 4.
+
 For the approved expansion to 72 briefs, see the
 [development comparison](development-analysis.md).
 
@@ -9,7 +11,7 @@ private until the blind [owner review](pilot-owner.md) is recorded.
 ## Run from the repository root
 
 Use the pinned uv and [local Qwen server](local-llm.md) on 127.0.0.1 port
-5001 with 32,768 tokens of context. Allow several hours. The optional
+5001 with 65,536 tokens of context. Allow several hours. The optional
 source fetch downloads missing public-domain volumes and checks their
 manifest hashes. Omit it if both originals are already cached.
 

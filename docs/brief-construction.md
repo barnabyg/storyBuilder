@@ -1,7 +1,9 @@
 # Constructing a planning brief
 
+For existing dense runs follow the [historical replay instructions](local-llm.md) before resuming. Use fresh output paths for Qwen 4.
+
 Start the [local Qwen server](local-llm.md) on IPv4 loopback port 5001 with
-32,768 tokens of context. Use the project's pinned uv from the repository root.
+65,536 tokens of context. Use the project's pinned uv from the repository root.
 
 ```powershell
 uv run python -m nde.blueprints.construct examples/creative-seed.json runs/brief-demo --draw 2400

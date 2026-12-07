@@ -2,7 +2,7 @@ seed: 2600
 prompts_dir: ../../prompts
 manifest: ../../data/manifest.format-study.yaml
 raw_dir: ../../.nde/pattern-sources/raw
-out_dir: ../../runs/blueprints/format/draft2-qwen
+out_dir: ../../runs/blueprints/format/draft2-qwen4
 providers:
   local:
     base_url: http://localhost:5001/v1
@@ -10,11 +10,11 @@ providers:
     timeout_s: 900
     json_schema: true
 prices:
-  local/koboldcpp/Qwen3.8-27B-Q4_K_M: {input_per_mtok: 0, output_per_mtok: 0}
+  local/koboldcpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002: {input_per_mtok: 0, output_per_mtok: 0}
 prompt: {template: blueprint_draft, version: 2}
 analyst:
   provider: local
-  model: koboldcpp/Qwen3.8-27B-Q4_K_M
+  model: koboldcpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002
   family: qwen
   params:
     temperature: 0

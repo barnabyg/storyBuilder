@@ -1,12 +1,14 @@
 # Reading the development comparison
 
+For existing dense runs follow the [historical replay instructions](local-llm.md) before resuming. Use fresh output paths for Qwen 4.
+
 See the [completed development findings](brief-development-findings.md)
 for coverage, failures and the replication decision.
 
 ## Run or resume from the repository root
 
 Use the pinned uv and [local KoboldCpp setup](local-llm.md) with the
-specified Qwen model on IPv4 loopback port 5001 and 32,768 tokens of
+specified Qwen model on IPv4 loopback port 5001 and 65,536 tokens of
 context. Allow several days on a single server. The optional fetch flag
 retrieves missing public-domain originals and verifies their manifest
 hashes. Omit it when the four volumes are cached. All inference stays

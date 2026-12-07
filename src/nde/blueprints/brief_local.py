@@ -14,7 +14,8 @@ from pydantic import BaseModel
 from nde.files import write_text_lf
 from nde.llm.kobold import final_answer
 
-MODEL = "koboldcpp/Qwen3.8-27B-Q4_K_M"
+MODEL = "koboldcpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002"
+DENSE_MODEL = "koboldcpp/Qwen3.8-27B-Q4_K_M"
 URL = "http://127.0.0.1:5001/v1/chat/completions"
 DEVELOPMENT = 3
 
@@ -89,8 +90,11 @@ class Local:
             + "\nReturn only JSON matching this schema:\n"
             + json.dumps(self.generation_schema or schema.model_json_schema())
         )
+        model = os.environ.get("NDE_BRIEF_MODEL", MODEL)
+        if model not in (MODEL, DENSE_MODEL):
+            raise ValueError("Unsupported NDE_BRIEF_MODEL")
         body: dict[str, object] = {
-            "model": MODEL,
+            "model": model,
             "seed": seed,
             "temperature": 0 if judge else 0.8,
             "max_tokens": 24000 if judge else 6000,
@@ -146,9 +150,9 @@ class Local:
             message = choice["message"]
             answer = final_answer(message, finish) if self.judge else message["content"]
             log["answer"] = answer
-            if self.resume and data["model"] != MODEL:
+            if self.resume and data["model"] != body["model"]:
                 raise StudyInterruptedError(f"Unexpected local model at {path}")
-            if data["model"] != MODEL or finish != "stop":
+            if data["model"] != body["model"] or finish != "stop":
                 raise ValueError("Unexpected local model or incomplete answer")
             if self.judge and not answer:
                 raise ValueError("Missing or invalid KoboldCpp thinking response")
