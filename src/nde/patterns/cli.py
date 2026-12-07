@@ -11,7 +11,7 @@ from nde.llm.cache import DEFAULT_CACHE_PATH
 from nde.llm.gateway import Gateway, Prompt
 from nde.llm.ledger import DEFAULT_LEDGER_PATH, BudgetExceededError
 from nde.llm.structured import StructuredOutputError
-from nde.patterns import answer_key, define, rules
+from nde.patterns import answer_key, define, discovery, rules
 from nde.patterns.sources import (
     DEFAULT_MANIFEST,
     DEFAULT_RAW_DIR,
@@ -36,6 +36,11 @@ def _call_options(parser: argparse.ArgumentParser) -> None:
 
 def configure(parser: argparse.ArgumentParser) -> None:
     sub = parser.add_subparsers(dest="patterns_command", required=True)
+    prepare = sub.add_parser("prepare-discovery", help="fetch and screen reviewed Draft 2 sources")
+    prepare.add_argument("--manifest", type=Path, default=discovery.MANIFEST)
+    prepare.add_argument("--review", type=Path, default=discovery.REVIEW)
+    prepare.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    prepare.add_argument("--report", type=Path, default=discovery.REPORT)
     get = sub.add_parser("fetch", help="download and check the manifest's source files")
     get.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     get.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
@@ -156,15 +161,15 @@ def _analyse(args: argparse.Namespace) -> int:
 
 def run(args: argparse.Namespace) -> int:
     try:
+        if args.patterns_command == "prepare-discovery":
+            return discovery.prepare(args.manifest, args.review, args.raw_dir, args.report)
         if args.patterns_command == "fetch":
             fetched = fetch(read_manifest(args.manifest), args.raw_dir)
             print(f"fetched {len(fetched)} files; every source matches its checksum")
             return 0
         if args.patterns_command == "define":
             return _define(args)
-        if args.patterns_command == "analyse":
-            return _analyse(args)
-        return _answer_key(args)
+        return _analyse(args) if args.patterns_command == "analyse" else _answer_key(args)
     except (ConfigError, SourceError, OSError) as error:
         print(f"nde patterns: {error}", file=sys.stderr)
         return 2

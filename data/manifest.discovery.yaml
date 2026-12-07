@@ -1,0 +1,553 @@
+# Discovery only. See docs/discovery-corpus.md and manifest.discovery-review.yaml.
+# Exclusive 1-based boundaries. Published may be the collection year.
+stories:
+- id: tell-tale-heart
+  title: The Tell-Tale Heart
+  author: Edgar Allan Poe
+  published: 1843
+  kind: horror
+  ebook: 2148
+  source: https://www.gutenberg.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1843
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 9279
+  end_line: 9488
+- id: cask-of-amontillado
+  title: The Cask of Amontillado
+  author: Edgar Allan Poe
+  published: 1846
+  kind: revenge
+  ebook: 2148
+  source: https://www.gutenberg.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1846
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 4888
+  end_line: 5228
+- id: desirees-baby
+  title: Désirée's Baby
+  author: Kate Chopin
+  published: 1893
+  kind: tragedy
+  ebook: 46650
+  source: https://www.gutenberg.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1893
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3301
+  end_line: 3548
+- id: beyond-the-bayou
+  title: Beyond the Bayou
+  author: Kate Chopin
+  published: 1893
+  kind: quiet literary
+  ebook: 46650
+  source: https://www.gutenberg.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1893
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2232
+  end_line: 2510
+- id: piece-of-string
+  title: The Piece of String
+  author: Guy de Maupassant
+  published: 1883
+  kind: social tragedy
+  ebook: 3090
+  source: https://www.gutenberg.org/cache/epub/3090/pg3090.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1883
+  sha256: 4749cdd03298a4b504efa904ee1842be16b55ba54c7cb263104357782d96cc53  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 40202
+  end_line: 40518
+- id: open-window
+  title: The Open Window
+  author: Saki
+  published: 1914
+  kind: comic twist
+  ebook: 269
+  source: https://www.gutenberg.org/cache/epub/269/pg269.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1256
+  end_line: 1400
+- id: interlopers
+  title: The Interlopers
+  author: Saki
+  published: 1919
+  kind: ironic tragedy
+  ebook: 1477
+  source: https://www.gutenberg.org/cache/epub/1477/pg1477.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1919
+  sha256: 06ffef218f648c669deffea8c9c1af037d5865ee64973070d178bb6fcf52103f  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2856
+  end_line: 3084
+- id: araby
+  title: Araby
+  author: James Joyce
+  published: 1914
+  kind: coming of age
+  ebook: 2814
+  source: https://www.gutenberg.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 725
+  end_line: 962
+- id: eveline
+  title: Eveline
+  author: James Joyce
+  published: 1914
+  kind: quiet literary
+  ebook: 2814
+  source: https://www.gutenberg.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1914
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 962
+  end_line: 1147
+- id: miss-brill
+  title: Miss Brill
+  author: Katherine Mansfield
+  published: 1920
+  kind: quiet literary
+  ebook: 1429
+  source: https://www.gutenberg.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1920
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 5108
+  end_line: 5296
+- id: hands
+  title: Hands
+  author: Sherwood Anderson
+  published: 1919
+  kind: character study
+  ebook: 416
+  source: https://www.gutenberg.org/cache/epub/416/pg416.txt
+  licence_basis: Project Gutenberg records public domain in the USA; published 1919
+  sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 514
+  end_line: 742
+- id: the-sisters
+  title: The Sisters
+  author: James Joyce
+  published: 1914
+  kind: literary
+  ebook: 2814
+  source: https://www.gutenberg.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 60
+  end_line: 414
+- id: the-boarding-house
+  title: The Boarding House
+  author: James Joyce
+  published: 1914
+  kind: social
+  ebook: 2814
+  source: https://www.gutenberg.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1817
+  end_line: 2090
+- id: a-painful-case
+  title: A Painful Case
+  author: James Joyce
+  published: 1914
+  kind: tragedy
+  ebook: 2814
+  source: https://www.gutenberg.org/cache/epub/2814/pg2814.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 6be7d8400ac2549459307d1c1a20a25c86a736984269d3e9d989c817814be60c  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3364
+  end_line: 3715
+- id: the-black-cat
+  title: The Black Cat
+  author: Edgar Allan Poe
+  published: 1843
+  kind: horror
+  ebook: 2148
+  source: https://www.gutenberg.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3343
+  end_line: 3734
+- id: the-masque-of-the-red-death
+  title: The Masque of the Red Death
+  author: Edgar Allan Poe
+  published: 1842
+  kind: allegory
+  ebook: 2148
+  source: https://www.gutenberg.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 4645
+  end_line: 4888
+- id: the-facts-in-the-case-of-m-valdemar
+  title: The Facts in the Case of M. Valdemar
+  author: Edgar Allan Poe
+  published: 1845
+  kind: horror
+  ebook: 2148
+  source: https://www.gutenberg.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2940
+  end_line: 3343
+- id: madame-celestins-divorce
+  title: Madame Célestin's Divorce
+  author: Kate Chopin
+  published: 1894
+  kind: social
+  ebook: 46650
+  source: https://www.gutenberg.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3644
+  end_line: 3797
+- id: at-the-cadian-ball
+  title: At the 'Cadian Ball
+  author: Kate Chopin
+  published: 1894
+  kind: romance
+  ebook: 46650
+  source: https://www.gutenberg.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 5802
+  end_line: 6237
+- id: la-belle-zoraide
+  title: La Belle Zoraïde
+  author: Kate Chopin
+  published: 1894
+  kind: tragedy
+  ebook: 46650
+  source: https://www.gutenberg.org/cache/epub/46650/pg46650.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 06038852725c672cb489efa13727cfaa98b42dd3c980dde67b57c6c465a957e1  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 6237
+  end_line: 6474
+- id: life-of-ma-parker
+  title: Life of Ma Parker
+  author: Katherine Mansfield
+  published: 1922
+  kind: literary
+  ebook: 1429
+  source: https://www.gutenberg.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3964
+  end_line: 4258
+- id: her-first-ball
+  title: Her First Ball
+  author: Katherine Mansfield
+  published: 1922
+  kind: literary
+  ebook: 1429
+  source: https://www.gutenberg.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 5296
+  end_line: 5578
+- id: the-singing-lesson
+  title: The Singing Lesson
+  author: Katherine Mansfield
+  published: 1922
+  kind: literary
+  ebook: 1429
+  source: https://www.gutenberg.org/cache/epub/1429/pg1429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: ca75eaf21b4448f4e59b0703eaf433e6726db4aca083ea49accf40dd024b9d79  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 5578
+  end_line: 5820
+- id: the-well
+  title: The Well
+  author: W. W. Jacobs
+  published: 1902
+  kind: suspense
+  ebook: 12133
+  source: https://www.gutenberg.org/cache/epub/12133/pg12133.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 165535a7cf5c4b5e80f04ea5f9e503ca15ca229081925b698e488c02545bf022  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1663
+  end_line: 2256
+- id: the-white-seal
+  title: The White Seal
+  author: Rudyard Kipling
+  published: 1894
+  kind: adventure
+  ebook: 236
+  source: https://www.gutenberg.org/cache/epub/236/pg236.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 571353c4c69d127020fb16cd6a566f1d80101bc0fc3cf2b0c2ea5678bf4c769f  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2565
+  end_line: 3252
+- id: toomai-of-the-elephants
+  title: Toomai of the Elephants
+  author: Rudyard Kipling
+  published: 1894
+  kind: adventure
+  ebook: 236
+  source: https://www.gutenberg.org/cache/epub/236/pg236.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 571353c4c69d127020fb16cd6a566f1d80101bc0fc3cf2b0c2ea5678bf4c769f  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3956
+  end_line: 4632
+- id: lost-face
+  title: Lost Face
+  author: Jack London
+  published: 1910
+  kind: survival
+  ebook: 2429
+  source: https://www.gutenberg.org/cache/epub/2429/pg2429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 1ffdf4b6e733fca15f7c4c57c409a6db4eb33129e8ff9a8f3dcc2867836b8c7d  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 82
+  end_line: 593
+- id: trust
+  title: Trust
+  author: Jack London
+  published: 1910
+  kind: adventure
+  ebook: 2429
+  source: https://www.gutenberg.org/cache/epub/2429/pg2429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 1ffdf4b6e733fca15f7c4c57c409a6db4eb33129e8ff9a8f3dcc2867836b8c7d  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 593
+  end_line: 1086
+- id: that-spot
+  title: That Spot
+  author: Jack London
+  published: 1910
+  kind: comedy
+  ebook: 2429
+  source: https://www.gutenberg.org/cache/epub/2429/pg2429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 1ffdf4b6e733fca15f7c4c57c409a6db4eb33129e8ff9a8f3dcc2867836b8c7d  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1681
+  end_line: 2017
+- id: flush-of-gold
+  title: Flush of Gold
+  author: Jack London
+  published: 1910
+  kind: tragedy
+  ebook: 2429
+  source: https://www.gutenberg.org/cache/epub/2429/pg2429.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 1ffdf4b6e733fca15f7c4c57c409a6db4eb33129e8ff9a8f3dcc2867836b8c7d  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2017
+  end_line: 2598
+- id: the-story-teller
+  title: The Story-Teller
+  author: Saki
+  published: 1914
+  kind: satire
+  ebook: 269
+  source: https://www.gutenberg.org/cache/epub/269/pg269.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 5342
+  end_line: 5589
+- id: the-schartz-metterklume-method
+  title: The Schartz-Metterklume Method
+  author: Saki
+  published: 1914
+  kind: satire
+  ebook: 269
+  source: https://www.gutenberg.org/cache/epub/269/pg269.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2301
+  end_line: 2518
+- id: laura
+  title: Laura
+  author: Saki
+  published: 1914
+  kind: comedy
+  ebook: 269
+  source: https://www.gutenberg.org/cache/epub/269/pg269.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 356
+  end_line: 585
+- id: paper-pills
+  title: Paper Pills
+  author: Sherwood Anderson
+  published: 1919
+  kind: literary
+  ebook: 416
+  source: https://www.gutenberg.org/cache/epub/416/pg416.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 742
+  end_line: 864
+- id: mother
+  title: Mother
+  author: Sherwood Anderson
+  published: 1919
+  kind: literary
+  ebook: 416
+  source: https://www.gutenberg.org/cache/epub/416/pg416.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 864
+  end_line: 1152
+- id: adventure
+  title: Adventure
+  author: Sherwood Anderson
+  published: 1919
+  kind: literary
+  ebook: 416
+  source: https://www.gutenberg.org/cache/epub/416/pg416.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2957
+  end_line: 3218
+- id: the-birthmark
+  title: The Birthmark
+  author: Nathaniel Hawthorne
+  published: 1843
+  kind: allegory
+  ebook: 512
+  source: https://www.gutenberg.org/cache/epub/512/pg512.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: d9a0cc1df0c41f87ffe61076e23383a4223369105223318542dca83914b156d4  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1037
+  end_line: 1715
+- id: mrs-bullfrog
+  title: Mrs. Bullfrog
+  author: Nathaniel Hawthorne
+  published: 1837
+  kind: satire
+  ebook: 512
+  source: https://www.gutenberg.org/cache/epub/512/pg512.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: d9a0cc1df0c41f87ffe61076e23383a4223369105223318542dca83914b156d4  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3935
+  end_line: 4215
+- id: roger-malvins-burial
+  title: Roger Malvin's Burial
+  author: Nathaniel Hawthorne
+  published: 1832
+  kind: tragedy
+  ebook: 512
+  source: https://www.gutenberg.org/cache/epub/512/pg512.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: d9a0cc1df0c41f87ffe61076e23383a4223369105223318542dca83914b156d4  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 10467
+  end_line: 11219
+- id: the-happy-prince
+  title: The Happy Prince
+  author: Oscar Wilde
+  published: 1888
+  kind: fable
+  ebook: 902
+  source: https://www.gutenberg.org/cache/epub/902/pg902.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 94
+  end_line: 479
+- id: the-nightingale-and-the-rose
+  title: The Nightingale and the Rose
+  author: Oscar Wilde
+  published: 1888
+  kind: fable
+  ebook: 902
+  source: https://www.gutenberg.org/cache/epub/902/pg902.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 77ae1b3c7be77aea82b1f935e531e53f4df43db572cbc14af39d6cd0d5ba50da  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 487
+  end_line: 749
+- id: a-scandal-in-bohemia
+  title: A Scandal in Bohemia
+  author: Arthur Conan Doyle
+  published: 1891
+  kind: mystery
+  ebook: 1661
+  source: https://www.gutenberg.org/cache/epub/1661/pg1661.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 55
+  end_line: 1135
+- id: the-red-headed-league
+  title: The Red-Headed League
+  author: Arthur Conan Doyle
+  published: 1891
+  kind: mystery
+  ebook: 1661
+  source: https://www.gutenberg.org/cache/epub/1661/pg1661.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1135
+  end_line: 2171
+- id: a-case-of-identity
+  title: A Case of Identity
+  author: Arthur Conan Doyle
+  published: 1891
+  kind: mystery
+  ebook: 1661
+  source: https://www.gutenberg.org/cache/epub/1661/pg1661.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 2171
+  end_line: 2922
+- id: the-adventure-of-the-speckled-band
+  title: The Adventure of the Speckled Band
+  author: Arthur Conan Doyle
+  published: 1892
+  kind: mystery
+  ebook: 1661
+  source: https://www.gutenberg.org/cache/epub/1661/pg1661.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 6783
+  end_line: 7922
+- id: the-open-boat
+  title: The Open Boat
+  author: Stephen Crane
+  published: 1897
+  kind: survival
+  ebook: 45524
+  source: https://www.gutenberg.org/cache/epub/45524/pg45524.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 0ebacd153c0ed8e37227d5a41e01da7cee5723ed50b29a15da9e824161793840  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 161
+  end_line: 1264
+- id: a-man-and-some-others
+  title: A Man and Some Others
+  author: Stephen Crane
+  published: 1898
+  kind: western
+  ebook: 45524
+  source: https://www.gutenberg.org/cache/epub/45524/pg45524.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 0ebacd153c0ed8e37227d5a41e01da7cee5723ed50b29a15da9e824161793840  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1264
+  end_line: 1903
+- id: a-doctors-visit
+  title: A Doctor's Visit
+  author: Anton Chekhov
+  published: 1898
+  kind: literary
+  ebook: 13415
+  source: https://www.gutenberg.org/cache/epub/13415/pg13415.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 79eb6eeed77023b08bea36499bd1ac60ec6d84852b59714bb0b88cee21992a27  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 782
+  end_line: 1279
+- id: an-upheaval
+  title: An Upheaval
+  author: Anton Chekhov
+  published: 1886
+  kind: social
+  ebook: 13415
+  source: https://www.gutenberg.org/cache/epub/13415/pg13415.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 79eb6eeed77023b08bea36499bd1ac60ec6d84852b59714bb0b88cee21992a27  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1279
+  end_line: 1600
+- id: ionitch
+  title: Ionitch
+  author: Anton Chekhov
+  published: 1898
+  kind: literary
+  ebook: 13415
+  source: https://www.gutenberg.org/cache/epub/13415/pg13415.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 79eb6eeed77023b08bea36499bd1ac60ec6d84852b59714bb0b88cee21992a27  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1600
+  end_line: 2415

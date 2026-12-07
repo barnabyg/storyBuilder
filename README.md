@@ -77,6 +77,8 @@ current Story Builder, with no losses. A full test on held-out briefs waits for 
 owner's decision. [Blueprints](docs/blueprints.md) followed: a coded record of one
 story's structure, decoded into new stories, and a
 [study of the blueprint format](docs/blueprint-format.md).
+The [500-story study specification](docs/blueprint-study-v1.md) freezes Draft 2
+for the discovery pilot and includes a worked example.
 The [brief construction pilot](docs/brief-construction.md) starts with genre,
 theme and setting and optionally uses a saved structure to invent the brief.
 Three [brief evaluations](docs/brief-construction.md#evaluating-the-same-draws)

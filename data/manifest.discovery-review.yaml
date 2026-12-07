@@ -1,0 +1,251 @@
+tell-tale-heart:
+  edition: The Works of Edgar Allan Poe — Volume 2
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: b625dcfbbd97f6fb4e132bee6dc8b7b965a391256ebfa5a6d58a4829e9d12843  # pragma: allowlist secret (public text checksum, review on change)
+cask-of-amontillado:
+  edition: The Works of Edgar Allan Poe — Volume 2
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: 6c81ceb0fad71065e8554f9a9f0a234576203e0a8e73ed669ee9099d4cbade3a  # pragma: allowlist secret (public text checksum, review on change)
+desirees-baby:
+  edition: Bayou Folk
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: a4d1b406e325a2bb04796f5478402b199bdb1f036176aab6bd110c26aa420fcb  # pragma: allowlist secret (public text checksum, review on change)
+beyond-the-bayou:
+  edition: Bayou Folk
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: 008bf8be935b3d956084d72849d089eeb3e2d2c49179bd59bd0ab0a53359716d  # pragma: allowlist secret (public text checksum, review on change)
+piece-of-string:
+  edition: Complete Original Short Stories of Guy De Maupassant
+  translator: Collection credits A. E. Henderson, Albert Cohn McMaster and Louise Charlotte Garstin Quesada.
+    Individual attribution unknown.
+  selection: Existing 11-story format comparison
+  text_sha256: f21e40324caf9cd8727435c11890d6cd78a9a9cc56039c01a9ba855b7bb0ceb1  # pragma: allowlist secret (public text checksum, review on change)
+open-window:
+  edition: Beasts and Super-Beasts
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: 6e8e5ce28e26940d227b1b405ef55b67abf07ddd47a32014363b52e684ae81e5  # pragma: allowlist secret (public text checksum, review on change)
+interlopers:
+  edition: The Toys of Peace, and Other Papers
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: d6b26076fa58598910587d5f610cfc0106c85ce0e15f328225cd5ad29bed924d  # pragma: allowlist secret (public text checksum, review on change)
+araby:
+  edition: Dubliners
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: 834f1403e91e4d1361e4ce783a00ba51584c4e5373a5d06ebfd5d0ca5d26d4b4  # pragma: allowlist secret (public text checksum, review on change)
+eveline:
+  edition: Dubliners
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: d17e3b1e9b798c22d104aad3b9986a9b086ce655d292dce3de22110dc54f6576  # pragma: allowlist secret (public text checksum, review on change)
+miss-brill:
+  edition: The Garden Party, and Other Stories
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: 2dfdcde3e39eaefc0505aae80851601add84ee6658cfd4b55a628d07ff24affb  # pragma: allowlist secret (public text checksum, review on change)
+hands:
+  edition: 'Winesburg, Ohio: A Group of Tales of Ohio Small Town Life'
+  translator: English original
+  selection: Existing 11-story format comparison
+  text_sha256: d10a1ee2eddd09f1d6e326434d21fc0f148de454a90a006f1b3cfb011a0c201f  # pragma: allowlist secret (public text checksum, review on change)
+the-sisters:
+  edition: Dubliners
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: 47c461b259040c63b02364725c87ac0a27126877bee8471a5ea3487a6b7ee5ea  # pragma: allowlist secret (public text checksum, review on change)
+the-boarding-house:
+  edition: Dubliners
+  translator: English original
+  selection: Collection inclusion for social coverage
+  text_sha256: 924aaf4346edab61b03bc3de21f9b59d6c62adb280520cedaf0eb13a51591f45  # pragma: allowlist secret (public text checksum, review on change)
+a-painful-case:
+  edition: Dubliners
+  translator: English original
+  selection: Collection inclusion for tragedy coverage
+  text_sha256: 85d80f799eb0eb4d11add9f129504599ee5c02da14f00e7bccd85d7e381fb0e8  # pragma: allowlist secret (public text checksum, review on change)
+the-black-cat:
+  edition: The Works of Edgar Allan Poe — Volume 2
+  translator: English original
+  selection: Collection inclusion for horror coverage
+  text_sha256: f35868f3056b18c9e93c6ef10e935dfbfd68754729bac36501a7207db51d0a1f  # pragma: allowlist secret (public text checksum, review on change)
+the-masque-of-the-red-death:
+  edition: The Works of Edgar Allan Poe — Volume 2
+  translator: English original
+  selection: Collection inclusion for allegory coverage
+  text_sha256: e74c806794af7d4f30c3f35f52860d48a778eb553bc2a9b91721837fa6e952f3  # pragma: allowlist secret (public text checksum, review on change)
+the-facts-in-the-case-of-m-valdemar:
+  edition: The Works of Edgar Allan Poe — Volume 2
+  translator: English original
+  selection: Collection inclusion for horror coverage
+  text_sha256: 563384ff35b69ac200537e9c4916a85be07ce2e80b8ba29a87a212f4386e3a9b  # pragma: allowlist secret (public text checksum, review on change)
+madame-celestins-divorce:
+  edition: Bayou Folk
+  translator: English original
+  selection: Collection inclusion for social coverage
+  text_sha256: e4c9f592d00ede105835eec68e2d77907b3c4d2f11892fd775962d35d7b245b6  # pragma: allowlist secret (public text checksum, review on change)
+at-the-cadian-ball:
+  edition: Bayou Folk
+  translator: English original
+  selection: Collection inclusion for romance coverage
+  text_sha256: ba52d9164a7ee40b4129c3c38ee7fab5663414ba9a06fd57e0829a1257a550dd  # pragma: allowlist secret (public text checksum, review on change)
+la-belle-zoraide:
+  edition: Bayou Folk
+  translator: English original
+  selection: Collection inclusion for tragedy coverage
+  text_sha256: 107f750a8ebd4f23731d72106f9b634a003a4f15b284af586164e1635e74aa51  # pragma: allowlist secret (public text checksum, review on change)
+life-of-ma-parker:
+  edition: The Garden Party, and Other Stories
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: eb7e0420970128e4abc45ef46dc90a5b8467e39485680c10eaf12e55105de1d8  # pragma: allowlist secret (public text checksum, review on change)
+her-first-ball:
+  edition: The Garden Party, and Other Stories
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: 262ccfb898784c0788dd333cfcc9e4538148fa102a703cda1c081d6d88f77344  # pragma: allowlist secret (public text checksum, review on change)
+the-singing-lesson:
+  edition: The Garden Party, and Other Stories
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: 8a66d4d7d4ab03957b5b29fcb68b29929fabf743e2953f2fccb9101247cc62a3  # pragma: allowlist secret (public text checksum, review on change)
+the-well:
+  edition: The Lady of the Barge and Others, Entire Collection
+  translator: English original
+  selection: Collection inclusion for suspense coverage
+  text_sha256: 3c8033f15cc8b08b1239722e5aff704339f42a0363541bb9aac71898a132a67a  # pragma: allowlist secret (public text checksum, review on change)
+the-white-seal:
+  edition: The Jungle Book
+  translator: English original
+  selection: Collection inclusion for adventure coverage
+  text_sha256: 6aaf5f8e8027faf597ba8c28f483a7e24704b72ef5b182793d9f6009a89716f2  # pragma: allowlist secret (public text checksum, review on change)
+toomai-of-the-elephants:
+  edition: The Jungle Book
+  translator: English original
+  selection: Collection inclusion for adventure coverage
+  text_sha256: c9a4cdf088830852f56097693bdedaf6f426c0a53346c112c9a35587646634a9  # pragma: allowlist secret (public text checksum, review on change)
+lost-face:
+  edition: Lost Face
+  translator: English original
+  selection: Collection inclusion for survival coverage
+  text_sha256: 56a62f91eb42a85d1251fb0ee6ba35b6ebd6f81ab1dd9a27e0ffe75d0c0ebb18  # pragma: allowlist secret (public text checksum, review on change)
+trust:
+  edition: Lost Face
+  translator: English original
+  selection: Collection inclusion for adventure coverage
+  text_sha256: 2e824740745b088e9fe3c2425d4249075384ab8c5421109452bcdc43932cd3d8  # pragma: allowlist secret (public text checksum, review on change)
+that-spot:
+  edition: Lost Face
+  translator: English original
+  selection: Collection inclusion for comedy coverage
+  text_sha256: 8617b7c14afda9994a0ce7b6d0632633d01794ab48e5c94dd6e3ef049958925f  # pragma: allowlist secret (public text checksum, review on change)
+flush-of-gold:
+  edition: Lost Face
+  translator: English original
+  selection: Collection inclusion for tragedy coverage
+  text_sha256: a4e57f82666e7d1c88c3c40518b7a54c8e879f9180781b50874eed5cee61e06d  # pragma: allowlist secret (public text checksum, review on change)
+the-story-teller:
+  edition: Beasts and Super-Beasts
+  translator: English original
+  selection: Collection inclusion for satire coverage
+  text_sha256: 3158efb51431c82b8e78cf6b58c39c1565b4945785c7522b91fee7881b357a26  # pragma: allowlist secret (public text checksum, review on change)
+the-schartz-metterklume-method:
+  edition: Beasts and Super-Beasts
+  translator: English original
+  selection: Collection inclusion for satire coverage
+  text_sha256: 4be8a1eefeb87a251de470e7dcf32fcfe5f826c50740daefac78dfb11bdda703  # pragma: allowlist secret (public text checksum, review on change)
+laura:
+  edition: Beasts and Super-Beasts
+  translator: English original
+  selection: Collection inclusion for comedy coverage
+  text_sha256: 6db805891c73ed65fc799b9d50ad29120085b3d2734e54f3b59cbbd6e02687d8  # pragma: allowlist secret (public text checksum, review on change)
+paper-pills:
+  edition: 'Winesburg, Ohio: A Group of Tales of Ohio Small Town Life'
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: d0f27c43a98167d59472b934d2264ffff51584311274c5bd9c7ace19752bb2e4  # pragma: allowlist secret (public text checksum, review on change)
+mother:
+  edition: 'Winesburg, Ohio: A Group of Tales of Ohio Small Town Life'
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: 9f1a749af6c2e259ed8557aa228bddf21c6426a6478faeb2c3130d4676a5664c  # pragma: allowlist secret (public text checksum, review on change)
+adventure:
+  edition: 'Winesburg, Ohio: A Group of Tales of Ohio Small Town Life'
+  translator: English original
+  selection: Collection inclusion for literary coverage
+  text_sha256: 5e0d528a702774035fdb64c041d349ee3d7f95a43d5ddddf9cd7140b0e7b655c  # pragma: allowlist secret (public text checksum, review on change)
+the-birthmark:
+  edition: Mosses from an old manse
+  translator: English original
+  selection: Collection inclusion for allegory coverage
+  text_sha256: ba01d4e6ab000423b89dbb6b9b67d6c1c3fe207de3b15773e635327ea8b57fec  # pragma: allowlist secret (public text checksum, review on change)
+mrs-bullfrog:
+  edition: Mosses from an old manse
+  translator: English original
+  selection: Collection inclusion for satire coverage
+  text_sha256: b80712b42eb2ebfdd8f3f824df1940f0317583eb4c3e1b2cf27802282642919c  # pragma: allowlist secret (public text checksum, review on change)
+roger-malvins-burial:
+  edition: Mosses from an old manse
+  translator: English original
+  selection: Collection inclusion for tragedy coverage
+  text_sha256: c34275f9cd01c8fa32181570c878233cbca114f67eb6ad37a6a23cb47d366327  # pragma: allowlist secret (public text checksum, review on change)
+the-happy-prince:
+  edition: The Happy Prince, and Other Tales
+  translator: English original
+  selection: Collection inclusion for fable coverage
+  text_sha256: 2b96be61850c30cc7ea304368f1546c958264299167b3d9c50dc2d0818d7036d  # pragma: allowlist secret (public text checksum, review on change)
+the-nightingale-and-the-rose:
+  edition: The Happy Prince, and Other Tales
+  translator: English original
+  selection: Collection inclusion for fable coverage
+  text_sha256: 579c515b82a0de407ab98661a314e340753355c374dd9fd7eab84f690005a56b  # pragma: allowlist secret (public text checksum, review on change)
+a-scandal-in-bohemia:
+  edition: The Adventures of Sherlock Holmes
+  translator: English original
+  selection: Collection inclusion for mystery coverage
+  text_sha256: 1806ff52bfc2c6e9807b4bf0348e73283eb09b014f0f686437ee365769915d80  # pragma: allowlist secret (public text checksum, review on change)
+the-red-headed-league:
+  edition: The Adventures of Sherlock Holmes
+  translator: English original
+  selection: Collection inclusion for mystery coverage
+  text_sha256: 3482806ac3e391a6ee0619b26484b03f07b6872254bb41e38b780c4880fcf9d5  # pragma: allowlist secret (public text checksum, review on change)
+a-case-of-identity:
+  edition: The Adventures of Sherlock Holmes
+  translator: English original
+  selection: Collection inclusion for mystery coverage
+  text_sha256: 9f62d9dea0441a3e57a5896ceb976289eaa500acf95b43d15e8feb96f7e808d1  # pragma: allowlist secret (public text checksum, review on change)
+the-adventure-of-the-speckled-band:
+  edition: The Adventures of Sherlock Holmes
+  translator: English original
+  selection: Collection inclusion for mystery coverage
+  text_sha256: f10a48839d5bf22d7f2e2e31ba085cfddb0f5f130cf865e1640e662b1f9bbff3  # pragma: allowlist secret (public text checksum, review on change)
+the-open-boat:
+  edition: The Open Boat and Other Stories
+  translator: English original
+  selection: Collection inclusion for survival coverage
+  text_sha256: 60e39e7466dfd91becf3511055d57074ec32028c367ead8f550e16dce6598c92  # pragma: allowlist secret (public text checksum, review on change)
+a-man-and-some-others:
+  edition: The Open Boat and Other Stories
+  translator: English original
+  selection: Collection inclusion for western coverage
+  text_sha256: 7a6a886ba93ca1f9a1c1022e9e320eca3d895a02eec7c29dd2462e7f490c0b29  # pragma: allowlist secret (public text checksum, review on change)
+a-doctors-visit:
+  edition: The Lady with the Dog and Other Stories
+  translator: Constance Garnett
+  selection: Collection inclusion for literary coverage
+  text_sha256: 274c99c3d74eaa4dd1657d8500ad9a6696bbb2156ca6e49a2bbdaced61344021  # pragma: allowlist secret (public text checksum, review on change)
+an-upheaval:
+  edition: The Lady with the Dog and Other Stories
+  translator: Constance Garnett
+  selection: Collection inclusion for social coverage
+  text_sha256: 18148421f5eca728dfa1c4b88197629d08b0d17bd42772fb9bed0903d0a13e4f  # pragma: allowlist secret (public text checksum, review on change)
+ionitch:
+  edition: The Lady with the Dog and Other Stories
+  translator: Constance Garnett
+  selection: Collection inclusion for literary coverage
+  text_sha256: f5f6ffa84783aba95c11522ad30fcc4b1e9a77d383ded1d5a22683d3796b4455  # pragma: allowlist secret (public text checksum, review on change)

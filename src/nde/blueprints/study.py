@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from statistics import mean
 
-from nde.blueprints import draft
+from nde.blueprints import bulk, draft
 from nde.blueprints.blueprint import parse
 from nde.files import write_text_lf
 from nde.llm.cache import DEFAULT_CACHE_PATH
@@ -20,12 +20,18 @@ from nde.llm.ledger import DEFAULT_LEDGER_PATH
 from nde.patterns import define
 from nde.patterns.sources import read_manifest, story_paragraphs
 from nde.patterns.structure import StructuralDefinition
+from nde.runs.config import ConfigError
 
 DRAFT_TEMPLATE = "blueprint_draft"
 
 
 def configure_define(encode: argparse.ArgumentParser) -> None:
     encode.add_argument("config", type=Path, help="a definition config with the draft prompt")
+    encode.add_argument(
+        "--batch-seconds", type=int, help="enable resumable local batches with this hard wall limit"
+    )
+    encode.add_argument("--out", type=Path, help="override the batch output directory")
+    encode.add_argument("--max-new", type=int, help="attempt only this many pending stories")
     encode.add_argument("--cache", type=Path, default=Path(DEFAULT_CACHE_PATH))
     encode.add_argument("--ledger", type=Path, default=Path(DEFAULT_LEDGER_PATH))
 
@@ -56,6 +62,14 @@ def define_drafts(args: argparse.Namespace) -> int:
     loaded = define.load(args.config)
     options = define.DefineOptions(dict(os.environ), args.cache, args.ledger)
     version = loaded.config.prompt.version
+    if args.batch_seconds is not None:
+        with bulk.deadline(args.batch_seconds):
+            root = args.out or loaded.resolve(loaded.config.out_dir)
+            return bulk.run(loaded, options, root, args.max_new)
+    if args.out is not None or args.max_new is not None:
+        raise ConfigError("--out and --max-new require --batch-seconds")
+    if (loaded.resolve(loaded.config.out_dir) / "batch.json").exists():
+        raise ConfigError("resume this batch with --batch-seconds")
     result = define.run(loaded, options, lambda n: draft.bounded(n, version))
     print(f"written {len(result.written)}, already saved {len(result.skipped)}")
     for story, error in result.failed.items():
