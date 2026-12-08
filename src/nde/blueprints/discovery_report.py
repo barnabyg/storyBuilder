@@ -27,6 +27,7 @@ class Entry:
 def load(config: str, local: bool) -> tuple[dict[str, Entry], str]:
     profile = define.load(Path("configs") / config)
     cfg = profile.config
+    version = cfg.prompt.version
     root = profile.resolve(cfg.out_dir)
     digest = ""
     if local:
@@ -42,14 +43,17 @@ def load(config: str, local: bool) -> tuple[dict[str, Entry], str]:
         original = PatternSource.model_validate(raw.pop("source"))
         if original != source:
             raise ValueError(f"Source changed for {folder}")
-        entries[source.id] = Entry(source, text, draft.DraftDefinitionV2.model_validate(raw))
+        definition = draft.schema(version).model_validate(raw)
+        if not isinstance(definition, draft.DraftDefinitionV2):
+            raise ValueError("Discovery requires Draft 2 or later")
+        entries[source.id] = Entry(source, text, definition)
         if local:
-            bulk.verify_saved(folder, digest, text, 2)
+            bulk.verify_saved(folder, digest, text, version)
             calls = (folder / define.CALLS).read_text(encoding="utf-8").splitlines()
             if not calls or any(json.loads(line)["cached"] for line in calls):
                 raise ValueError(f"Missing or cached calls in {folder}")
         else:
-            draft.bounded(len(text), 2).model_validate(raw)
+            draft.bounded(len(text), version).model_validate(raw)
     if not local:
         return entries, ""
     attempts = [

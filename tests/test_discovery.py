@@ -45,8 +45,9 @@ def test_missing_review_is_rejected(tmp_path: Path) -> None:
         discovery.reviews(path, read_manifest(manifest_file(tmp_path)))
 
 
+@pytest.mark.parametrize("version", ["2", "3"])
 def test_prepare_cli_checks_numbered_text_and_schema_without_generation(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: str
 ) -> None:
     shutil.copytree(REPO / "prompts", tmp_path / "prompts")
     manifest = manifest_file(tmp_path)
@@ -72,6 +73,8 @@ def test_prepare_cli_checks_numbered_text_and_schema_without_generation(
             [
                 "patterns",
                 "prepare-discovery",
+                "--draft-version",
+                version,
                 "--manifest",
                 str(manifest),
                 "--review",
@@ -85,6 +88,7 @@ def test_prepare_cli_checks_numbered_text_and_schema_without_generation(
         == 0
     )
     assert "JSON Schema" in prompts[-1]
+    assert ("confirmation_paragraph" in prompts[-1]) == (version == "3")
     assert "First line of the first paragraph." in prompts[-1]
     [row] = json.loads(report.read_text(encoding="utf-8"))["stories"]
     assert row["prompt_tokens"] == len(prompts) * 132
@@ -132,7 +136,16 @@ def test_audit_reports_every_exclusion_and_keeps_valid_stories(tmp_path: Path) -
     with httpx.Client(
         base_url="http://localhost", transport=httpx.MockTransport(respond)
     ) as client:
-        assert discovery.audit(PatternManifest(stories=stories), reviews, raw, client, report) == 1
+        assert (
+            discovery.audit(
+                PatternManifest(stories=stories),
+                reviews,
+                raw,
+                client,
+                discovery.Screening(report, 2),
+            )
+            == 1
+        )
     ok, duplicate, broken, long = json.loads(report.read_text(encoding="utf-8"))["stories"]
     assert not ok["exclusions"]
     assert duplicate["exclusions"] == ["duplicate of tiny"]

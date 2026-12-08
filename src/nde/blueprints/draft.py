@@ -16,6 +16,10 @@ twist) and the protagonist's realisation (an epiphany), after the two families d
 on it in stories that end in an epiphany, and tightens the rules for scenes, payoffs and
 the question's kind.
 
+Draft 3 removes turn and payoff quotas, separates inference from confirmation,
+and allows a disclosure to coincide with the main turn. Its persisted
+confirmation_paragraph uses the inherited twist_paragraph attribute internally.
+
 It is a draft for measurement, not a codebook version. Code turns paragraph citations
 into thousandths, as for SBF1, and compares two encodings of the same text field by field.
 """
@@ -24,7 +28,7 @@ from collections.abc import Callable, Sequence
 from itertools import pairwise
 from typing import Any, Literal, Self, cast
 
-from pydantic import BaseModel, Field, create_model, model_validator
+from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 
 from nde.llm.config import Strict
 from nde.patterns.structure import MAX_TENSION, Positions, StructuralDefinition, Viewpoint
@@ -126,16 +130,19 @@ class _Draft(Strict):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
-        starts = [scene.first_paragraph for scene in self.scenes]
-        if starts[0] != 1:
-            raise ValueError("the first scene must start at paragraph 1")
-        if any(b <= a for a, b in pairwise(starts)):
-            raise ValueError("scenes must start at increasing paragraphs")
+        self.check_scenes()
         if sum(turn.main for turn in self.turns) != 1:
             raise ValueError("exactly one turn must be the main turn")
         if self.twist_paragraph is not None and self.twist_paragraph == self.main_turn().paragraph:
             raise ValueError("the twist is never also the main turn")
         return self
+
+    def check_scenes(self) -> None:
+        starts = [scene.first_paragraph for scene in self.scenes]
+        if starts[0] != 1:
+            raise ValueError("the first scene must start at paragraph 1")
+        if any(b <= a for a, b in pairwise(starts)):
+            raise ValueError("scenes must start at increasing paragraphs")
 
     def main_turn(self) -> Turn:
         return next(turn for turn in self.turns if turn.main)
@@ -161,8 +168,54 @@ class DraftDefinitionV2(_Draft):
     ending: EndingAnswersV2
 
 
+class DraftDefinitionV3(DraftDefinitionV2):
+    model_config = ConfigDict(serialize_by_alias=True)
+    turns: list[Turn]
+    inference_paragraph: int | None
+    inference_evidence: str | None
+    twist_paragraph: int | None = Field(alias="confirmation_paragraph")
+    confirmation_evidence: str | None
+
+    def cited(self) -> list[int]:
+        extra = [] if self.inference_paragraph is None else [self.inference_paragraph]
+        return super().cited() + extra
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        self.check_scenes()
+        if sum(t.main for t in self.turns) != int(bool(self.turns)):
+            raise ValueError("mark one main turn when turns exist")
+        for paragraph, evidence in (
+            (self.inference_paragraph, self.inference_evidence),
+            (self.twist_paragraph, self.confirmation_evidence),
+        ):
+            if (paragraph is None) != (evidence is None) or (
+                evidence is not None and not evidence.strip()
+            ):
+                raise ValueError("each twist citation needs evidence, or both must be null")
+        if self.twist_paragraph is not None and (
+            self.inference_paragraph is None or self.inference_paragraph > self.twist_paragraph
+        ):
+            raise ValueError("inference must occur by confirmation, possibly in the same paragraph")
+        if any(p.payoff_paragraph <= p.planted_paragraph for p in self.payoffs):
+            raise ValueError("cite a distinct later payoff paragraph")
+        if self.ending.answered and (
+            self.central_question.answered_paragraph < self.central_question.raised_paragraph
+        ):
+            raise ValueError("answer precedes question")
+        return self
+
+
 def schema(version: int) -> type[DraftDefinition | DraftDefinitionV2]:
-    return DraftDefinitionV2 if version >= 2 else DraftDefinition  # noqa: PLR2004
+    match version:
+        case 1:
+            return DraftDefinition
+        case 2:
+            return DraftDefinitionV2
+        case 3:
+            return DraftDefinitionV3
+        case _:
+            raise ValueError(f"unknown draft version {version}")
 
 
 def bounded(paragraphs: int, version: int = 1) -> type[DraftDefinition | DraftDefinitionV2]:
@@ -224,6 +277,8 @@ class Reading(BaseModel):
     answers: dict[str, str] | None = None
     main_kind: str | None = None
     twist: int | None = None
+    # Draft 3 only. A pair of nulls differs from a legacy unsplit reading.
+    disclosure: tuple[int | None, int | None] | None = None
     turns: list[int] | None = None
 
 
@@ -252,11 +307,18 @@ def read_draft(
     definition: DraftDefinition | DraftDefinitionV2, paragraphs: Sequence[str]
 ) -> Reading:
     at = _at(Positions(paragraphs))
-    question, ending, main = definition.central_question, definition.ending, definition.main_turn()
+    question, ending = definition.central_question, definition.ending
+    main = definition.main_turn() if definition.turns else None
+    twist = None if definition.twist_paragraph is None else at(definition.twist_paragraph)
+    disclosure = None
+    if isinstance(definition, DraftDefinitionV3):
+        first = definition.inference_paragraph
+        disclosure = (None if first is None else at(first), twist)
+        twist = None
     return Reading(
         scenes=[(at(s.first_paragraph), s.function) for s in definition.scenes],
         climax=at(definition.climax_paragraph),
-        main_turn=at(main.paragraph),
+        main_turn=at(main.paragraph) if main else None,
         reveals=[at(r.paragraph) for r in definition.key_reveals],
         details=[(at(p.planted_paragraph), at(p.payoff_paragraph)) for p in definition.payoffs],
         ending=ending_code(ending),
@@ -265,8 +327,9 @@ def read_draft(
         question=(question.kind, question.opposition),
         answered_at=at(question.answered_paragraph),
         answers={key: str(value) for key, value in ending.model_dump().items()},
-        main_kind=main.kind,
-        twist=None if definition.twist_paragraph is None else at(definition.twist_paragraph),
+        main_kind=main.kind if main else None,
+        twist=twist,
+        disclosure=disclosure,
         turns=[at(turn.paragraph) for turn in definition.turns],
     )
 
@@ -337,7 +400,15 @@ def agreement(a: Reading, b: Reading) -> dict[str, float]:
         fields["opposition"] = float(a.question[1] == b.question[1])
         fields["question answered at"] = float(_near(a.answered_at, b.answered_at))
         fields["main turn kind"] = float(a.main_kind == b.main_kind)
-        fields["twist"] = float((a.twist is None and b.twist is None) or _near(a.twist, b.twist))
+        if a.disclosure is None and b.disclosure is None:
+            fields["twist"] = float(
+                (a.twist is None and b.twist is None) or _near(a.twist, b.twist)
+            )
+        elif a.disclosure is not None and b.disclosure is not None:
+            for label, x, y in zip(
+                ("inference", "confirmation"), a.disclosure, b.disclosure, strict=True
+            ):
+                fields[label] = float((x is None and y is None) or _near(x, y))
     if a.turns is not None and b.turns is not None:
         fields["all turns"] = _both_ways(a.turns, b.turns, _near)
     return fields
@@ -412,6 +483,14 @@ def meaning_lines(
     elif ending.late_recast:
         answers.append("something revealed at the end makes the earlier events read differently")
     lines.append("The ending: " + "; ".join(answers) + ".")
+    if isinstance(definition, DraftDefinitionV3):
+        for label, paragraph in (
+            ("First supported inference", definition.inference_paragraph),
+            ("Confirmation", definition.twist_paragraph),
+        ):
+            lines.append(
+                f"{label} {where(paragraph)}." if paragraph else f"{label} not established."
+            )
     for turn in sorted(definition.turns, key=lambda t: t.paragraph):
         lines.append(
             f"A turn {where(turn.paragraph)}: {_TURNS[turn.kind]}, "
