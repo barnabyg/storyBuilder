@@ -88,7 +88,7 @@ def _receipt(folder: Path, batch: str, paragraphs: list[str]) -> str:
     )
 
 
-def _verify(folder: Path, batch: str, paragraphs: list[str], version: int) -> None:
+def verify_saved(folder: Path, batch: str, paragraphs: list[str], version: int) -> None:
     try:
         if (folder / "receipt.json").read_text(encoding="utf-8") != _receipt(
             folder, batch, paragraphs
@@ -205,7 +205,7 @@ def run(
     for source in sources:
         folder = root / source.id
         if folder.exists():
-            _verify(
+            verify_saved(
                 folder,
                 batch.digest,
                 story_paragraphs(source, batch.raw),
