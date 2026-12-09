@@ -26,9 +26,9 @@ into thousandths, as for SBF1, and compares two encodings of the same text field
 
 from collections.abc import Callable, Sequence
 from itertools import pairwise
-from typing import Any, Literal, Self, cast
+from typing import Annotated, Any, Literal, Self, cast
 
-from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
+from pydantic import BaseModel, ConfigDict, Field, GetPydanticSchema, create_model, model_validator
 
 from nde.llm.config import Strict
 from nde.patterns.structure import MAX_TENSION, Positions, StructuralDefinition, Viewpoint
@@ -206,6 +206,20 @@ class DraftDefinitionV3(DraftDefinitionV2):
         return self
 
 
+class ExplainedPayoff(Payoff):
+    explanation: str = Field(
+        pattern=r"\S", description="How the planted detail enables or explains the later event"
+    )
+
+
+class DraftDefinitionV4(DraftDefinitionV3):
+    # Keep the inherited mutable list interface while requiring the richer wire format.
+    payoffs: Annotated[
+        list[Payoff],
+        GetPydanticSchema(lambda _, handler: handler.generate_schema(list[ExplainedPayoff])),
+    ]
+
+
 def schema(version: int) -> type[DraftDefinition | DraftDefinitionV2]:
     match version:
         case 1:
@@ -214,6 +228,8 @@ def schema(version: int) -> type[DraftDefinition | DraftDefinitionV2]:
             return DraftDefinitionV2
         case 3:
             return DraftDefinitionV3
+        case 4:
+            return DraftDefinitionV4
         case _:
             raise ValueError(f"unknown draft version {version}")
 

@@ -24,6 +24,22 @@ def sample() -> dict[str, Any]:
     )
 
 
+def test_explanation_required_only_in_draft_four() -> None:
+    data = sample()
+    model = draft.bounded(4, 4)
+    draft.bounded(4, 3).model_validate(data)
+    with pytest.raises(ValidationError, match="explanation"):
+        model.model_validate(data)
+    data["payoffs"][0]["explanation"] = "  "
+    with pytest.raises(ValidationError, match="explanation"):
+        model.model_validate(data)
+    data["payoffs"][0]["explanation"] = "The hairpin lets her open the lock."
+    saved = model.model_validate(data).model_dump_json()
+    assert model.model_validate_json(saved).model_dump(mode="json") == data
+    data["payoffs"] = []
+    model.model_validate(data)
+
+
 def test_uncapped_round_trip_and_distinct_citations() -> None:
     data = sample()
     data["turns"].extend([data["turns"][0]] * 5)
