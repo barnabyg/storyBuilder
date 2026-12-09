@@ -59,8 +59,10 @@ without independent human ratings.
   becomes the tool used to wall up the niche.
 - Miss Brill, 17 to 18, connects skipping the usual cake to the loss of
   her Sunday ritual.
-- Hands, 5 to 25, claims quiet hands concealed in darkness. Paragraph 25
-  describes fingers moving rapidly in and out of light.
+- Correction after rereading the full paragraph in Hands, 5 to 25.
+  His hands do become quiet in darkness. Later he lights a lamp and moves
+  his fingers rapidly. The explanation overstates how the quiet enables
+  eating and rest. The two descriptions are compatible.
 - Araby, 24 to 36, treats the remaining coins as proof the boy chose to
   buy nothing. They cannot establish his motive or what he could afford.
 
@@ -68,6 +70,8 @@ Keep the explanation for auditability. Next, hold the scene map fixed
 while extracting payoffs separately. Check each claim against both passages,
 flag interpretation and contradictions, and count lost links as well as
 unsupported additions before testing on unfamiliar discovery stories.
+
+See the [separate extraction and review results](discovery-screen.md).
 
 ## Replay
 
