@@ -51,8 +51,24 @@ All 22 local calls completed first try. Extraction added 19.5 minutes and
 144,586 total tokens. Pooled review added 11.4 minutes and 105,276 tokens.
 These exclude the reused baseline. Qwen settings matched the combined
 config, temperature zero, seed 2600, xhigh, 24,000 output limit. Local
-responses, origin mappings and runner remain under runs/blueprints/discovery
-in screen/ and screen.py. No paid inference or held-out authors were used.
+responses and origin mappings remain under `runs/blueprints/discovery/screen/`.
+No paid inference or held-out authors were used.
+
+## Reproduce the local screen
+
+From the repository root with the pilot sources restored and
+[local Qwen](../local-llm.md) running, use PowerShell 7 to prepare the
+11 combined Draft 4 readings and complete missing extraction and review calls.
+
+```powershell
+uv run --locked nde blueprints draft-define configs/local/trial-combined.yaml --batch-seconds 21600 && uv run --locked python -m nde.blueprints.discovery_screen --complete-local
+```
+
+The [runner](../../src/nde/blueprints/discovery_screen.py) saves one extraction
+and one review per story. Keep these files with their original combined readings.
+For offline replay with all saved inputs restored, run
+`uv run --locked python -m nde.blueprints.discovery_screen`. Expect combined
+30/7/0 and separate 35/24/1 for keep/revise/reject. Fresh generations may differ.
 
 ## Paid comparison
 
