@@ -12,6 +12,7 @@ from nde.files import write_text_lf
 from nde.patterns import define
 from nde.patterns.sources import PatternSource, read_manifest, story_paragraphs
 from nde.patterns.structure import Positions
+from nde.runs.prompts import load_template
 
 
 @dataclass(frozen=True)
@@ -29,14 +30,18 @@ def load(config: str, local: bool) -> tuple[dict[str, Entry], str]:
     cfg = profile.config
     version = cfg.prompt.version
     root = profile.resolve(cfg.out_dir)
+    manifest = read_manifest(profile.resolve(cfg.manifest))
     digest = ""
     if local:
         header = (root / "batch.json").read_bytes()
-        if json.loads(header)["config"] != cfg.model_dump(mode="json"):
-            raise ValueError(f"Batch configuration changed for {root}")
+        saved = json.loads(header)
+        template = load_template(profile.resolve(cfg.prompts_dir), cfg.prompt.template, version)
+        for key, expected in bulk.offline_identity(cfg, template, manifest).items():
+            if saved.get(key) != expected:
+                raise ValueError(f"Batch {key} changed for {root}")
         digest = sha256(header).hexdigest()
     entries: dict[str, Entry] = {}
-    for source in read_manifest(profile.resolve(cfg.manifest)).stories:
+    for source in manifest.stories:
         folder = root / source.id
         text = story_paragraphs(source, profile.resolve(cfg.raw_dir))
         raw = json.loads((folder / define.DEFINITION).read_text(encoding="utf-8"))

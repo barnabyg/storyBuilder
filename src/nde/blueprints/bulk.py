@@ -20,9 +20,15 @@ from nde.llm.errors import ProviderError
 from nde.llm.gateway import Gateway
 from nde.llm.structured import StructuredOutputError
 from nde.patterns import define
-from nde.patterns.sources import PatternSource, SourceError, read_manifest, story_paragraphs
+from nde.patterns.sources import (
+    PatternManifest,
+    PatternSource,
+    SourceError,
+    read_manifest,
+    story_paragraphs,
+)
 from nde.runs.config import ConfigError
-from nde.runs.prompts import load_template
+from nde.runs.prompts import PromptTemplate, load_template
 
 
 def _hash(value: bytes) -> str:
@@ -125,6 +131,19 @@ class Batch:
         stage.rename(self.root / source.id)
 
 
+def offline_identity(
+    cfg: define.DefineConfig, template: PromptTemplate, manifest: PatternManifest
+) -> dict[str, object]:
+    """Batch inputs that can be verified without resolving a live endpoint."""
+    return {
+        "version": 1,
+        "config": cfg.model_dump(mode="json"),
+        "prompt_sha256": template.sha256,
+        "schema_sha256": _hash(_json(draft.schema(template.version).model_json_schema()).encode()),
+        "sources": manifest.model_dump(mode="json"),
+    }
+
+
 def _prepare(
     loaded: define.LoadedDefine, options: define.DefineOptions, root: Path
 ) -> tuple[Batch, list[PatternSource]]:
@@ -151,14 +170,8 @@ def _prepare(
         raise ConfigError("batch needs distinct, portable story directory names")
     identity = _json(
         {
-            "version": 1,
-            "config": cfg.model_dump(mode="json"),
+            **offline_identity(cfg, template, manifest),
             "endpoint_sha256": _hash(provider.resolved_base_url(options.environ).encode()),
-            "prompt_sha256": template.sha256,
-            "schema_sha256": _hash(
-                _json(draft.schema(template.version).model_json_schema()).encode()
-            ),
-            "sources": manifest.model_dump(mode="json"),
         }
     )
     _initialise(root, identity)
