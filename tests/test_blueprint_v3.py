@@ -85,7 +85,8 @@ def test_comparison_omits_missing_turn_and_legacy_twist(version: int) -> None:
         Path(__file__).resolve().parents[1] / "data/manifest.discovery.yaml"
     ).stories[0]
     model = draft.DraftDefinitionV3 if version == 3 else draft.DraftDefinitionV4
-    data = sample() | {"payoffs": []}
+    data = sample()
+    data["payoffs"] = []
     a = Entry(source, ["word"] * 4, model.model_validate(data))
     b = Entry(source, a.text, model.model_validate(data | {"turns": []}))
     for left, right in ((a, b), (b, a), (b, b)):
