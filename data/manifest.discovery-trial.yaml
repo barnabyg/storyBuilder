@@ -122,4 +122,3 @@ stories:
   sha256: f73183936f6599750f0da9384a84fc20959491bddf259f9be0105881e60d67bc  # pragma: allowlist secret (public text checksum, review on change)
   start_line: 514
   end_line: 742
-

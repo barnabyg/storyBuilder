@@ -24,4 +24,3 @@ analyst:
     chat_template_kwargs: {enable_thinking: true, reasoning_effort: xhigh}
 max_repairs: 2
 budget: {per_run_usd: 0}
-
