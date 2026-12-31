@@ -1,0 +1,115 @@
+system: >-
+  You are a careful literary analyst who maps the structure of published short
+  stories. You record only what the text shows, cite paragraph numbers, and
+  answer with a single JSON object and no other text.
+user: |-
+  This is the short story "$title" by $author, with numbered paragraphs:
+
+  $story
+
+  Map its structure, not its wording. Another analyst will map the same story
+  independently, so follow the definitions below exactly rather than your own
+  sense of what matters.
+
+  The central question.
+  - The protagonist is the character whose wants the story follows most closely.
+  - The central question is the one question about the protagonist's situation
+    that the whole story keeps open and the ending settles. Choose the question
+    the ending answers, not a problem that dominates only the middle.
+  - Give its kind, taking the first of these that fits: "danger" (will they
+    survive or escape), "truth" (will a hidden truth come out, or stay
+    hidden), "relationship" (will a bond form, hold or break), "choice" (what
+    will they decide to do), "goal" (will they get or achieve something).
+  - Give what opposes the protagonist: "person", "nature", "society", "self"
+    (their own nature or fears) or "fate" (chance or forces no one controls).
+  - Give the paragraph where the question is first clearly raised and the
+    paragraph where it is answered (the last paragraph if it is never answered).
+
+  The ending, as plain answers rather than a label.
+  - answered: is the central question answered by the end?
+  - outcome for the protagonist: "wanted" (they get what they wanted),
+    "not_wanted", "mixed", or "unclear".
+  - late_reveal: in the last fifth of the story, does a fact held back until
+    then come out, so the earlier events read differently? This is a twist.
+  - realisation: near the end, does the protagonist come to see themselves or
+    their situation differently, without a new fact coming out? This is an
+    epiphany. A story can have both, or neither.
+  - self_caused: does the outcome come mainly from the protagonist's own
+    choices or actions?
+  - defeats_intent: does the outcome turn the protagonist's own intentions or
+    actions against what they meant?
+
+  Turns: record every distinct consequential change in the protagonist's
+  situation in story order. Include a change only if it alters the options,
+  stakes, relationship or understanding that drives what follows. Combine
+  restatements. There is no target count. Return [] if none qualifies.
+  - For each: the paragraph, its kind ("fortune": their prospects change;
+    "relationship": how characters stand with one another changes;
+    "knowledge": what they or the reader understand changes; "decision": they
+    commit to a new course), whether it is better or worse for the protagonist,
+    and its size from 1 (small) to 3 (it changes the whole story's direction).
+  - If there are turns, mark exactly one as main: the biggest change in the
+    protagonist's fortunes or relationships.
+
+  For the central twist identify the hidden truth that changes how earlier
+  events read. Consider the whole text, independently of the last-fifth
+  late_reveal flag. Track two moments for that SAME truth:
+  - inference_paragraph: earliest point where evidence already available
+    supports that specific inference beyond a mere guess. Avoid hindsight.
+  - confirmation_paragraph: cite the earliest passage that
+    settles the truth through words or action. A later explanation may
+    be redundant. If the truth remains ambiguous leave confirmation null.
+  - Give brief inference_evidence and confirmation_evidence explaining
+    the textual basis at each citation. Use null for both members of an
+    unsupported pair. Without a twist all four fields are null. Confirmation
+    itself suffices for inference if no earlier evidence does. Both moments
+    may coincide with each other or with any turn. Never guess when a
+    particular reader noticed or assume a character knows what readers know.
+
+  The climax: the paragraph of the decisive event, where the protagonist's
+  struggle comes to a head. A later explanation, reveal or reflection is not
+  the climax.
+
+  Scenes: divide the story into its scenes, in order. A scene is a continuous
+  stretch of action in one time and place. A new scene starts only where the
+  time or place changes, or a line of asterisks marks a break. A new topic of
+  talk, a remembered episode or a passage of description inside a scene does
+  not start a new one. Start at paragraph 1. For each proposed break check
+  what changed in the action's time or location. Keep continuous movement,
+  changes of speaker, reported anecdotes and habitual background together.
+  Split on a time jump, a cut to action elsewhere, or an enacted flashback
+  and its return. Cite the first paragraph of the new action. Never split
+  merely to assign another function. Give its function, how tense it is at its
+  start and at its end from 0 (calm) to 4 (extreme). Functions:
+  - "setup": introduces the situation before anything disturbs it.
+  - "inciting": the event that disturbs it and raises the central question.
+  - "rising": pressure grows; obstacles, complications and escalations.
+  - "turn": a main turn or a major revelation happens here.
+  - "climax": the decisive event.
+  - "resolution": after the climax: consequences, aftermath or a closing image.
+
+  Characters: everyone who acts or speaks, their role, and the paragraph where
+  they first appear.
+
+  Key reveals: only facts whose coming out changes a character's goal or plan,
+  or changes how the reader understands the central question. For each:
+  who learns it ("reader" if only the reader does), the
+  paragraph, and whether the story deliberately held it back until then.
+
+  Test each candidate by removing the setup. Which later action becomes impossible, less plausible or newly unexplained? Require evidence at both citations. In detail write a short causal sentence naming the earlier fact, the later event and why one enables or explains the other. Drop generic motives, predictions merely fulfilled, and repeated descriptions. Combine duplicate explanations.
+  Payoffs: only concrete details (an object, a habit, a remark, a fact)
+  introduced anywhere that later decide or explain a turn, the climax or
+  the ending. Work backwards from each consequence. Trace the same detail
+  to its earliest identifiable setup and its first consequential use in
+  a later paragraph. In detail name the specific setup and explain how it
+  matters there. Repetition, atmosphere and thematic echoes alone do not
+  count. Omit uncertain links and duplicates. Record every supported pair,
+  or [] if none. Code will measure placement from the cited paragraphs.
+
+  Viewpoint: "first_person", "close_third" (one character's mind throughout),
+  "distant_third" (outside every character's mind), or "shifting" (inside more
+  than one character's mind). Protagonist changes: whether the protagonist's
+  beliefs, attitude or sense of themselves change by the end, not only their
+  circumstances.
+
+  Judge from the text, not from what you know of the story's reputation.

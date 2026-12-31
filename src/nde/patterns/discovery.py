@@ -1,8 +1,9 @@
-"""Rebuild and screen the reviewed discovery texts before Draft 2 encoding."""
+"""Rebuild and screen the reviewed discovery texts before encoding."""
 
 import hashlib
 import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import httpx
@@ -68,7 +69,7 @@ def _tokens(
     prompt = template.render(
         {"title": source.title, "author": source.author, "story": render_numbered(paragraphs)}
     )
-    messages = with_schema_instruction(prompt, bounded(len(paragraphs), 2))
+    messages = with_schema_instruction(prompt, bounded(len(paragraphs), template.version))
     # Match the framing allowance in KoboldThinkingClient. No generation request.
     return sum(
         _value(client.post("tokencount", json={"prompt": m["content"]})) + 32 for m in messages
@@ -86,14 +87,21 @@ def _screen(text: str, review: Review) -> list[str]:
     return reasons
 
 
+@dataclass(frozen=True)
+class Screening:
+    report: Path
+    version: int
+
+
 def audit(
     manifest: PatternManifest,
     evidence: dict[str, Review],
     raw: Path,
     client: httpx.Client,
-    report: Path,
+    screening: Screening,
 ) -> int:
-    template = load_template(Path("prompts"), "blueprint_draft", 2)
+    report = screening.report
+    template = load_template(Path("prompts"), "blueprint_draft", screening.version)
     try:
         limit = min(CONTEXT, _value(client.get("true_max_context_length")))
     except (httpx.HTTPError, KeyError, ValueError, TypeError) as error:
@@ -136,10 +144,12 @@ def audit(
     return int(bool(excluded))
 
 
-def prepare(manifest_path: Path, review_path: Path, raw: Path, report: Path) -> int:
+def prepare(
+    manifest_path: Path, review_path: Path, raw: Path, report: Path, version: int = 2
+) -> int:
     manifest = read_manifest(manifest_path)
     evidence = reviews(review_path, manifest)
     with httpx.Client(
         base_url="http://localhost:5001/api/extra/", timeout=120, trust_env=False
     ) as client:
-        return audit(manifest, evidence, raw, client, report)
+        return audit(manifest, evidence, raw, client, Screening(report, version))

@@ -36,7 +36,10 @@ def _call_options(parser: argparse.ArgumentParser) -> None:
 
 def configure(parser: argparse.ArgumentParser) -> None:
     sub = parser.add_subparsers(dest="patterns_command", required=True)
-    prepare = sub.add_parser("prepare-discovery", help="fetch and screen reviewed Draft 2 sources")
+    prepare = sub.add_parser(
+        "prepare-discovery", help="fetch and screen reviewed discovery sources"
+    )
+    prepare.add_argument("--draft-version", type=int, choices=(2, 3), default=2)
     prepare.add_argument("--manifest", type=Path, default=discovery.MANIFEST)
     prepare.add_argument("--review", type=Path, default=discovery.REVIEW)
     prepare.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
@@ -162,7 +165,9 @@ def _analyse(args: argparse.Namespace) -> int:
 def run(args: argparse.Namespace) -> int:
     try:
         if args.patterns_command == "prepare-discovery":
-            return discovery.prepare(args.manifest, args.review, args.raw_dir, args.report)
+            return discovery.prepare(
+                args.manifest, args.review, args.raw_dir, args.report, args.draft_version
+            )
         if args.patterns_command == "fetch":
             fetched = fetch(read_manifest(args.manifest), args.raw_dir)
             print(f"fetched {len(fetched)} files; every source matches its checksum")

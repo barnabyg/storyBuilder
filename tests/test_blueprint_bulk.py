@@ -10,6 +10,7 @@ import pytest
 import yaml
 
 from nde.blueprints.bulk import deadline
+from nde.blueprints.discovery_report import load
 from nde.blueprints.study import readings
 from nde.cli import main
 from nde.llm.client import ChatRequest, ChatResult
@@ -75,6 +76,18 @@ def valid() -> str:
             }
         )
     )
+
+
+@pytest.mark.parametrize("field", ["prompt_sha256", "schema_sha256", "sources"])
+def test_replay_checks_current_inputs_before_receipts(replies: list[str], field: str) -> None:
+    replies.extend([valid(), valid()])
+    assert main(COMMAND) == 0
+    header = ROOT / "batch.json"
+    saved = json.loads(header.read_bytes())
+    saved[field] = "different"
+    header.write_text(json.dumps(saved), encoding="utf-8")
+    with pytest.raises(ValueError, match=field):
+        load(str(CONFIG.resolve()), local=True)
 
 
 def test_invalid_output_is_bounded_and_retried_only_on_resume(

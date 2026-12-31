@@ -1,0 +1,35 @@
+# Longer discovery texts for model comparison.
+stories:
+- id: the-black-cat
+  title: The Black Cat
+  author: Edgar Allan Poe
+  published: 1843
+  kind: horror
+  ebook: 2148
+  source: https://www.gutenberg.org/cache/epub/2148/pg2148.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 159989d413c3240447627d0964a15ad10e4535ba1d25e0468c02f9ecdab9e12e  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 3343
+  end_line: 3734
+- id: the-birthmark
+  title: The Birthmark
+  author: Nathaniel Hawthorne
+  published: 1843
+  kind: allegory
+  ebook: 512
+  source: https://www.gutenberg.org/cache/epub/512/pg512.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: d9a0cc1df0c41f87ffe61076e23383a4223369105223318542dca83914b156d4  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 1037
+  end_line: 1715
+- id: the-adventure-of-the-speckled-band
+  title: The Adventure of the Speckled Band
+  author: Arthur Conan Doyle
+  published: 1892
+  kind: mystery
+  ebook: 1661
+  source: https://www.gutenberg.org/cache/epub/1661/pg1661.txt
+  licence_basis: Project Gutenberg, public domain in the USA
+  sha256: 922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0  # pragma: allowlist secret (public text checksum, review on change)
+  start_line: 6783
+  end_line: 7922
