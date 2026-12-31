@@ -86,6 +86,21 @@ and measure whether independent readings still select the same events.
 Repeat affected checks on discovery material before scaling. Keep old
 formats readable and do not fold revised results into this baseline.
 
+## Focused verification
+
+From the repository root in PowerShell 7 with uv 0.8.14, run the offline
+tests for blueprint formats, batch recovery, discovery, replay and verification.
+They use fixtures and require neither model access nor archived runs.
+
+```powershell
+uv run --locked pytest -q tests/test_blueprint_bulk.py tests/test_blueprint_draft.py tests/test_blueprint_study_spec.py tests/test_blueprint_v3.py tests/test_blueprints.py tests/test_discovery_report.py tests/test_discovery_screen.py tests/test_discovery.py tests/test_patterns.py tests/test_verify.py
+```
+
+The pilot branch passed all 98 tests. The saved-input checks below reproduced
+the committed baseline and [Draft 3 evidence](evidence/discovery-draft3.md).
+See the [local screen](evidence/discovery-screen.md) for the separate payoff
+experiment and its expected totals.
+
 ## Replay
 
 From the repository root in PowerShell 7 with the pinned uv, the
