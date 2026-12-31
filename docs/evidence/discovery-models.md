@@ -1,5 +1,10 @@
 # Choosing a blueprint model
 
+This separately authorised follow-up used a $15 budget after the
+[local-only pilot for issue 150](../discovery-reliability.md). The pilot
+decision stands independently. Paid calls remain paused pending confirmation
+of account funding. Replaying the pilot requires no paid calls.
+
 **Use GPT-6.2 Sol as the working default for the next experiment.**
 Compare its single pass with separate payoff extraction. Try Astra as
 a reviewer on disputed examples if its corrections justify the cost.

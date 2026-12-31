@@ -9,6 +9,18 @@ map of where important events tend to fall. For a rulebook about exact scene
 sequences, numbers of turns or how plants pay off, revise the measurements
 and repeat the affected pilot checks first. Keep the original readings.
 
+## Scope of issue 150
+
+The 50-story pilot and its independent repeats used local Qwen 4 xhigh.
+The Claude and OpenAI comparisons below reuse saved readings. The
+[Draft 3 rerun](discovery-draft3.md) also used local Qwen and kept the
+decision to defer wider encoding.
+
+The later [paid model comparison](evidence/discovery-models.md) had separate
+authorisation. It explored model choice for a future experiment. Its costs,
+partial repeats and recommendations are outside issue 150 and do not
+contribute to the pilot metrics or authorise further inference.
+
 ## What worked
 
 Local Qwen 4 xhigh saved all 50 stories by 15 authors in 2 h 36 min of
