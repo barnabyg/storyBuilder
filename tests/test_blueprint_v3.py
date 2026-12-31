@@ -6,7 +6,7 @@ import yaml
 from pydantic import ValidationError
 
 from nde.blueprints import draft
-from nde.blueprints.discovery_report import Entry
+from nde.blueprints.discovery_report import Entry, compare
 from nde.blueprints.revision_report import disclosure, early, metrics
 from nde.patterns.sources import read_manifest
 
@@ -77,6 +77,23 @@ def test_same_point_unconfirmed_and_no_turn() -> None:
 def test_invalid_evidence(changes: dict[str, Any]) -> None:
     with pytest.raises(ValidationError):
         draft.bounded(4, 3).model_validate(sample() | changes)
+
+
+@pytest.mark.parametrize("version", [3, 4])
+def test_comparison_omits_missing_turn_and_legacy_twist(version: int) -> None:
+    source = read_manifest(
+        Path(__file__).resolve().parents[1] / "data/manifest.discovery.yaml"
+    ).stories[0]
+    model = draft.DraftDefinitionV3 if version == 3 else draft.DraftDefinitionV4
+    data = sample() | {"payoffs": []}
+    a = Entry(source, ["word"] * 4, model.model_validate(data))
+    b = Entry(source, a.text, model.model_validate(data | {"turns": []}))
+    for left, right in ((a, b), (b, a), (b, b)):
+        scores = compare(left, right)
+        assert scores["Exact main turn"] is None
+        assert scores["Twist presence"] is None
+        assert scores["Twist timing when both present"] is None
+    assert compare(a, a)["Exact main turn"] == 1
 
 
 def test_comparison_keeps_disclosure_separate_and_filters_late_plants() -> None:

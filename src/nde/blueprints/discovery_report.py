@@ -111,7 +111,8 @@ def compare(a: Entry, b: Entry) -> dict[str, float | None]:
         raise ValueError(f"Different texts for {a.source.id}")
     x, y = a.definition, b.definition
     u, v = a.reading(), b.reading()
-    both = x.twist_paragraph is not None and y.twist_paragraph is not None
+    legacy = u.disclosure is None and v.disclosure is None
+    both = u.twist is not None and v.twist is not None
     return {
         "Identical definition": float(x == y),
         "Same scene count": float(len(x.scenes) == len(y.scenes)),
@@ -122,11 +123,13 @@ def compare(a: Entry, b: Entry) -> dict[str, float | None]:
             [r.paragraph for r in x.key_reveals], [r.paragraph for r in y.key_reveals]
         ),
         "Exact climax": float(x.climax_paragraph == y.climax_paragraph),
-        "Exact main turn": float(x.main_turn().paragraph == y.main_turn().paragraph),
+        "Exact main turn": float(x.main_turn().paragraph == y.main_turn().paragraph)
+        if x.turns and y.turns
+        else None,
         "Exact question onset": float(
             x.central_question.raised_paragraph == y.central_question.raised_paragraph
         ),
-        "Twist presence": float((u.twist is None) == (v.twist is None)),
+        "Twist presence": float((u.twist is None) == (v.twist is None)) if legacy else None,
         "Twist timing when both present": draft.agreement(u, v)["twist"] if both else None,
         "Answer timing when both answered": draft.agreement(u, v)["question answered at"]
         if x.ending.answered and y.ending.answered
